@@ -32,10 +32,10 @@ block_bin/
 
 | File | The author writes | Read by | Detail |
 |---|---|---|---|
-| `config/init.yaml` | stage path, robot articulations, cameras, dataset features, scene limits | `SceneOrchestrator.__init__` at registration | `init.md` *(planned)* |
-| `config/reset.yaml` | a list of `instructions` run before every episode | `SceneOrchestrator.parse_instruction`, executed on `Reset` | `instructions.md` *(planned)* |
-| `config/randomize.yaml` | a list of `instructions` with pose distributions and an optional zone grid | same, executed on `Randomize` | `instructions.md` *(planned)* |
-| `config/success.yaml` | a list of `instructions` whose results decide success | same, executed on `IsSuccess` | `instructions.md` *(planned)* |
+| `config/init.yaml` | stage path, robot articulations, cameras, dataset features, scene limits | `SceneOrchestrator.__init__` at registration | [init.md](init.md) |
+| `config/reset.yaml` | a list of `instructions` run before every episode | `SceneOrchestrator.parse_instruction`, executed on `Reset` | [instructions.md](instructions.md) |
+| `config/randomize.yaml` | a list of `instructions` with pose distributions and an optional zone grid | same, executed on `Randomize` | [instructions.md](instructions.md) |
+| `config/success.yaml` | a list of `instructions` whose results decide success | same, executed on `IsSuccess` | [instructions.md](instructions.md) |
 | `<pkg>/scene.py` | `class Scene(SceneOrchestrator)` with the eight per-episode hooks | `SceneManager.add_scene` on `Register` | `scene.md` *(planned)* |
 | `<pkg>/solve_task.py` | the solver node: a `guide_ex` tree plus the recording loop | `launch/bringup.launch.py` | [guide_ex](../guide_ex/execution-model.md) |
 | `launch/bringup.launch.py` | the ROS 2 side of the scene: MoveIt, `ros2_control`, state publishers, the solver — one set per scene | `ros2 launch block_bin bringup.launch.py` | below |
@@ -246,8 +246,24 @@ ros2 service call /Sim_0/Scene_0/generate_demonstration guide_msgs/srv/Demonstra
 ```
 
 Step 2 is not done by any launch file: the robot's topics only exist after registration, so
-MoveIt in step 3 has nothing to attach to until then. `bringup.launch.py` takes `num_env:=N`
-to bring up N scenes; each one is registered first.
+MoveIt in step 3 has nothing to attach to until then.
+
+### Launch arguments and flags
+
+Everything the two launch files and the two executables accept:
+
+| Where | Flag | Default | Effect |
+|---|---|---|---|
+| `ros2 launch guide_core bringup.launch.py` | `camera_topics:=` | `false` (or `$GUIDE_CAMERA_TOPICS`) | force ROS 2 image topics on for every task, overriding `publish_camera_topics` in `init.yaml` |
+| | `python_executable:=` | `~/ros2_ws/.venv/bin/python` (or `$ISAACSIM_PYTHON`) | the interpreter GUIDE runs under |
+| the `GUIDE` executable it starts | `--id` | `0` | the simulator id: services live under `/Sim_<id>` |
+| | `--debug`, `-d` | `false` | debug logging in the simulator and its ROS node |
+| `ros2 launch block_bin bringup.launch.py` | `num_env:=` | `1` | bring up MoveIt and a solver for `Scene_0` … `Scene_N-1`; register each scene first |
+| `eval_servo.launch.py`, `eval_pink.launch.py` | `num_env:=` | `1` | the same for the evaluation stacks |
+| the `solve_task` executable | `--namespace` | `""` | the scene namespace (`/Sim_*/Scene_*`); the launch file sets it per scene |
+
+`ISAACSIM_PYTHON` is also what `block_bin`'s launch uses to run `solve_task` under the venv
+interpreter, since the console script's own shebang is the system Python without lerobot.
 
 ## Keep these consistent
 

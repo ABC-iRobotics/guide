@@ -15,17 +15,47 @@ ends with **Known gaps** when the code and the intended surface still disagree.
 | I want to… | Read |
 |---|---|
 | write a new task and run demonstrations | [block_bin — Writing and running a task](block_bin/block_bin.md) *(User)* |
-| understand how a task's node tree executes | [guide_ex — Execution model](guide_ex/execution-model.md) *(Developer)* |
+| know every key `init.yaml` accepts | [block_bin — init.yaml](block_bin/init.md) *(User)* |
+| know every key and command the instruction files accept | [block_bin — instruction files](block_bin/instructions.md) *(User)* |
+| understand how a task's node tree executes | [guide_ex — GUIDE-EX, the execution model](guide_ex/execution-model.md) *(Developer)* |
 | install the framework | [../INSTALLATION.md](../INSTALLATION.md) |
 | understand zoned randomization | [design/zoned-randomization.md](design/zoned-randomization.md) |
 | debug a hanging service reply | [troubleshooting/service-reply-hang.md](troubleshooting/service-reply-hang.md) |
+
+## Page map
+
+Every page and the links between them. Shaded by what changed in the round that produced
+this commit; the `/guide-docs` refresh regenerates it.
+
+```mermaid
+flowchart LR
+    classDef new fill:#dce7d3,stroke:#456f2e,color:#131a1d
+    classDef modified fill:#f0e3ce,stroke:#96601b,color:#131a1d
+    classDef unchanged fill:#e9edee,stroke:#c9d3d4,color:#131a1d
+
+    README[README · index]:::modified
+    sidebar[_Sidebar]:::modified
+    bb[block_bin/block_bin · User]:::modified
+    init[block_bin/init · User]:::new
+    instr[block_bin/instructions · User]:::new
+    exec[guide_ex/execution-model · Developer]:::modified
+    zoned[design/zoned-randomization]:::unchanged
+    hang[troubleshooting/service-reply-hang]:::unchanged
+
+    README --> bb & init & instr & exec & zoned & hang
+    sidebar --> bb & init & instr & exec & zoned & hang
+    bb --> init & instr & exec & zoned
+    init --> bb
+    instr --> bb & zoned
+    exec --> hang
+```
+
+Legend: green = new this round, amber = modified, grey = untouched.
 
 ## Planned pages
 
 Not written yet; listed so cross-references have a stable target name.
 
-- `block_bin/init.md` — `init.yaml` reference *(User)*
-- `block_bin/instructions.md` — `reset` / `randomize` / `success` files *(User)*
 - `block_bin/scene.md` — the `scene.py` contract *(User)*
 - `block_bin/evaluation.md` — evaluating a policy in the scene *(User)*
 - `block_bin/solver.md` — inside `solve_task.py` *(Developer)*
@@ -38,6 +68,8 @@ Not written yet; listed so cross-references have a stable target name.
 ## Conventions
 
 - Contracts are tables; usage is one short real snippet. Never a whole file.
+- Every file a page documents gets a complete key or flag table: name, type, required, default,
+  who reads it, what it controls.
 - Code is referenced by path and symbol (`SceneOrchestrator.parse_instruction`), not line number.
 - Links, not repetition: a concept lives on one page and is linked from the others.
 - Diagrams are Mermaid, so they render here and on the wiki, and read as text.

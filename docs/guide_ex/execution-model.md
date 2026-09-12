@@ -70,6 +70,30 @@ No `guide_ex` class carries level 0, 1, 6 or 7: the two below `STEP` are what a 
 for* rather than what it is, and the two above `TASK` organise tasks rather than execute them.
 They are in the enum so the ordering rules below can name them.
 
+### Constructor parameters
+
+Every knob the three classes take. A leaf step takes the `BaseNode` set (its own `__init__`
+fixes `name`); a composite takes both sets; a recovery adds two more.
+
+| Class | Parameter | Type | Default | Effect |
+|---|---|---|---|---|
+| `BaseNode` | `name` | str | — | the node *type* name; what `node_type` reports |
+| | `alias` | str | `None` → `name` | the node's identity in the tree: `fallbacks` keys and `resume_target` refer to it |
+| | `dynamic_map` | `{kwarg: context key}` | `{}` | inputs taken from the parent context at run time |
+| | `static_args` | `{kwarg: value}` | `{}` | inputs fixed at implementation |
+| | `output_map` | `{output key: context key}` | `{}` | renames outputs on the way out; filters them for `UTILITY` nodes |
+| | `logger` | logging.Logger | module logger | where `[STARTING]`, `[WARN]`, `[FATAL]` lines go |
+| `CompositeNode` | `level` | `Layer` | — | the layer; validated against every child, fallback and branch |
+| | `children` | `list[BaseNode]` | `[]` | run in order |
+| | `fallbacks` | `{child name: RecoveryNode}` | `{}` | what runs when that child fails |
+| | `overrides` | `{dotted path: BaseNode}` | `None` | replaces nodes by path after construction |
+| | `mode` | `normal` \| `condition` \| `loop` | `normal` | what happens after the children |
+| | `condition_expr` | str | `None` | evaluated on the local context (`condition`: branch test; `loop`: exit test) |
+| | `true_branch`, `false_branch` | `BaseNode` | `None` | run after a `condition` composite's children, by the expression's value |
+| | `max_loops` | int | `10` | `loop` mode: how many times the children may run before `FAILURE` |
+| `RecoveryNode` | `resume_target` | str | — | the sibling (by alias) the parent continues from after a successful recovery |
+| | `max_retries` | int | `3` | how often the parent may run this recovery for the same child |
+
 ## One execution: map in, run, map out
 
 `BaseNode.execute(context)` is a template. It never changes, and it is what a composite calls
@@ -148,7 +172,7 @@ A child returning `DemoStatus.FAILURE` is handled by the composite that owns it:
 flowchart TD
     fail[child fails] --> has{"child.name in fallbacks?"}
     has -- no --> abort[composite returns FAILURE]
-    has -- yes --> retries{"retries < max_retries?"}
+    has -- yes --> retries{"retries left for this child?"}
     retries -- no --> abort
     retries -- yes --> run[run the RecoveryNode]
     run --> ok{recovered?}

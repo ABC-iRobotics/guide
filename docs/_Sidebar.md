@@ -2,6 +2,8 @@
 
 *Tasks — for authors*
 - [Writing and running a task](block_bin/block_bin.md)
+- [init.yaml — every key](block_bin/init.md)
+- [Instruction files — every key](block_bin/instructions.md)
 
 *GUIDE-EX — for developers*
 - [The execution model](guide_ex/execution-model.md)
