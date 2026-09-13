@@ -51,24 +51,26 @@ classDiagram
 | `CompositeNode` | an ordered list of children with a mode and fallbacks | executes the children, then evaluates the mode |
 | `RecoveryNode` | a composite that runs when a named sibling fails | the same, plus tells the parent where to resume |
 
-Every node carries a `Layer` (an `IntEnum`). The ladder runs from what the world does to what
-an organisation asks for; the tree a task builds occupies its middle.
+Every node carries a `Layer` (an `IntEnum`). The ladder runs from what the world does up to
+what an organisation offers; GUIDE-EX owns the middle — the levels a single task decomposes
+into.
 
 | Layer | Value | Carried out by | Meaning |
 |---|---|---|---|
-| `SERVICE` | 7 | an organisation | a collection of workflows that together form a capability |
-| `PROCEDURE` | 6 | a workflow | a long-horizon job described as separate tasks in order |
-| `TASK` | 5 | the tree root | one job with a success criterion (pick the block, place it) |
-| `SUBTASK` | 4 | a `CompositeNode` | a phase of the task (Pick, Place) |
-| `SEQUENCE` | 3 | a `CompositeNode` | steps that only make sense together |
-| `STEP` | 2 | a leaf node | one robot or simulator action |
-| `PRIMITIVE` | 1 | basic software — MoveIt, the robot's built-in controller | a motion plan, a gripper command |
+| `SERVICE` | 7 | an organisation | the catalogue of procedures it can perform — a capability |
+| `PROCEDURE` | 6 | an organisation | a long-horizon workflow across tasks, with the space and logistics that implies |
+| `TASK` | 5 | GUIDE-EX | one complete job with a success criterion — operating a machine, transferring a load |
+| `SUBTASK` | 4 | GUIDE-EX | a meaningful part of a task — the pick, the place |
+| `SEQUENCE` | 3 | GUIDE-EX | a coherent motion or manoeuvre — a trajectory, an evasion |
+| `STEP` | 2 | GUIDE-EX | one action or one query |
+| `PRIMITIVE` | 1 | basic software — MoveIt, the robot's own controller | a motion plan, a gripper command |
 | `PHYSICAL_PROCESS` | 0 | reality, or the simulator standing in for it | contact, gravity, the object actually moving |
-| `UTILITY` | −1 | a leaf node | a pure calculation — may sit at any level |
+| `UTILITY` | −1 | GUIDE-EX | a pure calculation — may sit at any level |
 
-No `guide_ex` class carries level 0, 1, 6 or 7: the two below `STEP` are what a step *asks
-for* rather than what it is, and the two above `TASK` organise tasks rather than execute them.
-They are in the enum so the ordering rules below can name them.
+Levels −1 to 5 are the hierarchical decomposition of a task, and the tree a task builds spans
+them. Below `STEP` is what a step *asks for*; above `TASK` is the organisation of tasks rather
+than their execution. No `guide_ex` class carries level 0, 1, 6 or 7 — they are in the enum so
+the ordering rules below can name them.
 
 ### Constructor parameters
 
@@ -97,7 +99,8 @@ fixes `name`); a composite takes both sets; a recovery adds two more.
 ## One execution: map in, run, map out
 
 `BaseNode.execute(context)` is a template. It never changes, and it is what a composite calls
-on each child:
+on each child. The context it draws from is the context it writes back to — one execution is
+one refresh of the parent's context:
 
 ```mermaid
 flowchart LR
@@ -105,7 +108,7 @@ flowchart LR
     static[static_args] --> inputs
     inputs --> run["run(**inputs)"]
     run --> out[result.outputs]
-    out -->|output_map| ctx2[(back to parent)]
+    out -->|output_map| ctx
 ```
 
 | Attribute | Maps | Fixed when | Rule |

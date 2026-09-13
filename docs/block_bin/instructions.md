@@ -23,8 +23,25 @@ what the scene does with the results:
 | `randomize.yaml` | `Randomize` service, once per episode | `randomize_preprocess(randomizer)` → pose draws → `randomize_postprocess(results)` | `Randomize.Response.message` |
 | `success.yaml` | `IsSuccess` service, at the end of an episode | `is_success_preprocess(instructions)` → `is_success_postprocess(results)` | `CheckSuccess.Response.success` |
 
-The pre-hooks receive the parsed list and may rewrite it; block_bin's `is_success_preprocess`
-rewrites `success.yaml`'s wildcard to the one block and bin the episode chose.
+Each file is parsed once, at registration, and then wrapped by the scene's two hooks every
+time it runs:
+
+```mermaid
+flowchart LR
+    yaml[(the .yaml)] -->|parse_instruction,<br/>once at registration| parsed[parsed instructions]
+    parsed --> pre[scene pre-hook<br/>may rewrite the list]
+    pre --> exec[runtime runs each cmd,<br/>in order]
+    exec --> results[one result per instruction]
+    results --> post[scene post-hook<br/>reduces them to the reply]
+    post --> reply[service response]
+```
+
+For `randomize.yaml` the pose draws happen between the pre-hook and the run, which is why
+`randomize_preprocess` receives the randomizer rather than the list: what it draws there
+(block_bin picks the colour and the side) is known when `zone_target()` is asked which prim the
+zone applies to. The other two pre-hooks receive the parsed list itself; block_bin's
+`is_success_preprocess` rewrites `success.yaml`'s wildcard to the one block and bin the episode
+chose.
 
 ## The instruction record
 
@@ -156,61 +173,60 @@ instructions:
 
 Every runtime command an instruction may name, from the `_cmd_*` signatures. Kwargs are listed
 as `name: type = default`; `prim_path` accepts a string or a list wherever the type says so.
-**Used** marks the commands block_bin's three files call.
 
 ### Prim poses and scales
 
-| `cmd` | kwargs | Returns | Used |
-|---|---|---|---|
-| `set_local_poses` | `prim_path: str \| list[str]`, `pose: Pose \| list[Pose]` (the `pose` schema above) | — | reset, randomize |
-| `set_world_poses` | `prim_path: str \| list[str]`, `pose: Pose \| list[Pose]` | — | |
-| `get_local_poses` | `prim_path: str \| list[str]` | `Pose \| list[Pose]` | |
-| `get_world_poses` | `prim_path: str \| list[str]` | `Pose \| list[Pose]` | |
-| `set_local_scales` | `prim_path: str \| list[str]`, `scales: list \| ndarray` | — | |
-| `get_local_scales` | `prim_path: str \| list[str]` | `ndarray` | |
-| `get_world_scales` | `prim_path: str \| list[str]` | `ndarray` | |
+| `cmd` | kwargs | Returns |
+|---|---|---|
+| `set_local_poses` | `prim_path: str \| list[str]`, `pose: Pose \| list[Pose]` (the `pose` schema above) | — |
+| `set_world_poses` | `prim_path: str \| list[str]`, `pose: Pose \| list[Pose]` | — |
+| `get_local_poses` | `prim_path: str \| list[str]` | `Pose \| list[Pose]` |
+| `get_world_poses` | `prim_path: str \| list[str]` | `Pose \| list[Pose]` |
+| `set_local_scales` | `prim_path: str \| list[str]`, `scales: list \| ndarray` | — |
+| `get_local_scales` | `prim_path: str \| list[str]` | `ndarray` |
+| `get_world_scales` | `prim_path: str \| list[str]` | `ndarray` |
 
 ### Visibility and attributes
 
-| `cmd` | kwargs | Returns | Used |
-|---|---|---|---|
-| `set_prim_visibility` | `prim_path: str`, `visibility: bool` | `bool` | |
-| `set_visibilities` | `prim_path: str \| list[str]`, `visibilities: bool \| list[bool]` | — | |
-| `get_visibilities` | `prim_path: str \| list[str]` | `list[bool]` | |
-| `get_prim_attribute_names` | `prim_path: str` | list of names | |
-| `get_prim_attribute_value` | `prim_path: str`, `attribute_name: str` | the value | |
-| `set_prim_attribute_value` | `prim_path: str`, `attribute_name: str`, `value` | — | |
-| `create_prim` | `prim_path: str`, `prim_type: str = 'Xform'`, `position`, `translation`, `orientation`, `scale`, `usd_path: str`, `semantic_label: str`, `semantic_type: str = 'class'`, `attributes: dict` | — | |
-| `delete_prim` | `prim_path: str` | — | |
+| `cmd` | kwargs | Returns |
+|---|---|---|
+| `set_prim_visibility` | `prim_path: str`, `visibility: bool` | `bool` |
+| `set_visibilities` | `prim_path: str \| list[str]`, `visibilities: bool \| list[bool]` | — |
+| `get_visibilities` | `prim_path: str \| list[str]` | `list[bool]` |
+| `get_prim_attribute_names` | `prim_path: str` | list of names |
+| `get_prim_attribute_value` | `prim_path: str`, `attribute_name: str` | the value |
+| `set_prim_attribute_value` | `prim_path: str`, `attribute_name: str`, `value` | — |
+| `create_prim` | `prim_path: str`, `prim_type: str = 'Xform'`, `position`, `translation`, `orientation`, `scale`, `usd_path: str`, `semantic_label: str`, `semantic_type: str = 'class'`, `attributes: dict` | — |
+| `delete_prim` | `prim_path: str` | — |
 
 ### Physics
 
-| `cmd` | kwargs | Returns | Used |
-|---|---|---|---|
-| `set_linear_velocities` | `prim_path: str \| list[str]`, `velocities: list \| ndarray` | — | |
-| `get_linear_velocities` | `prim_path: str \| list[str]` | `ndarray` | |
-| `set_angular_velocities` | `prim_path: str \| list[str]`, `velocities: list \| ndarray` | — | |
-| `get_angular_velocities` | `prim_path: str \| list[str]` | `ndarray` | |
-| `apply_force` | `prim_path: str \| list[str]`, `forces: ndarray`, `is_global: bool` | — | |
-| `set_masses` | `prim_path: str \| list[str]`, `masses: float \| ndarray` | — | |
-| `get_masses` | `prim_path: str \| list[str]` | `float \| ndarray` | |
-| `enable_rigid_body_physics` / `disable_rigid_body_physics` | `prim_path: str \| list[str]` | — | |
-| `enable_gravities` / `disable_gravities` | `prim_path: str \| list[str]` | — | |
+| `cmd` | kwargs | Returns |
+|---|---|---|
+| `set_linear_velocities` | `prim_path: str \| list[str]`, `velocities: list \| ndarray` | — |
+| `get_linear_velocities` | `prim_path: str \| list[str]` | `ndarray` |
+| `set_angular_velocities` | `prim_path: str \| list[str]`, `velocities: list \| ndarray` | — |
+| `get_angular_velocities` | `prim_path: str \| list[str]` | `ndarray` |
+| `apply_force` | `prim_path: str \| list[str]`, `forces: ndarray`, `is_global: bool` | — |
+| `set_masses` | `prim_path: str \| list[str]`, `masses: float \| ndarray` | — |
+| `get_masses` | `prim_path: str \| list[str]` | `float \| ndarray` |
+| `enable_rigid_body_physics` / `disable_rigid_body_physics` | `prim_path: str \| list[str]` | — |
+| `enable_gravities` / `disable_gravities` | `prim_path: str \| list[str]` | — |
 
 ### Robot
 
-| `cmd` | kwargs | Returns | Used |
-|---|---|---|---|
-| `set_joint` | `articulation_root: str = ''`, `joint_positions: list[float]`, `joint_velocities: list[float]`, `joint_efforts: list[float]`, `joint_indices: list[int]` — each group optional, applied as its own articulation action | — | reset |
+| `cmd` | kwargs | Returns |
+|---|---|---|
+| `set_joint` | `articulation_root: str = ''`, `joint_positions: list[float]`, `joint_velocities: list[float]`, `joint_efforts: list[float]`, `joint_indices: list[int]` — each group optional, applied as its own articulation action | — |
 
 ### Queries — the success criteria
 
-| `cmd` | kwargs | Returns | Used |
-|---|---|---|---|
-| `is_prim_contained` | `prim_path: str`, `scope: str = the runtime's scope`, `tolerance: float = 0.0` | `bool` — the prim's bounding box lies inside a prim under `scope` | success |
-| `is_prim_clashing` | `prim_path: str`, `scope: str = the runtime's scope`, `tolerance: float = 0.0` | `bool` — the prim's bounding box intersects one under `scope` | |
-| `check_bounding_box_collision` | `prim_path: str`, `target_scope: str`, `tol: float = 0.01`, `check_containment: bool = false` | `bool` — the primitive behind the two above | |
-| `set_scope` / `get_scope` | `scope: str` / — | — / `str` | the default `scope` for the queries |
+| `cmd` | kwargs | Returns |
+|---|---|---|
+| `is_prim_contained` | `prim_path: str`, `scope: str = the runtime's scope`, `tolerance: float = 0.0` | `bool` — the prim's bounding box lies inside a prim under `scope` |
+| `is_prim_clashing` | `prim_path: str`, `scope: str = the runtime's scope`, `tolerance: float = 0.0` | `bool` — the prim's bounding box intersects one under `scope` |
+| `check_bounding_box_collision` | `prim_path: str`, `target_scope: str`, `tol: float = 0.01`, `check_containment: bool = false` | `bool` — the primitive behind the two above |
+| `set_scope` / `get_scope` | `scope: str` / — | — / `str` |
 
 Both queries are box tests: a block pushed against a bin's wall can register as contained.
 
