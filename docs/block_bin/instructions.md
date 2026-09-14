@@ -102,8 +102,8 @@ pose:
   orientation:
     value: [0.0, 0.0, 0.0]           # base Euler XYZ, degrees
     random:
-      axis: [0.0, 0.0, 1.0]          # unit axis in the base frame
-      angle: 180                     # maximum rotation about it, degrees
+      axis: [0.0, 0.0, 1.0]          # any non-zero direction; normalised
+      angle: [-180, 180]             # [min, max] degrees about it
 ```
 
 | Key | Type | Default | Meaning |
@@ -113,8 +113,8 @@ pose:
 | `position.grid.enabled` | bool | `false` | makes this instruction's range the scene's zone grid. `ValueError` without `random`; `ValueError` if two instructions enable it |
 | `position.grid.resolution` | float, m | `0.1` | cell size; cells are counted row-major from the minimum corner. `ValueError` if ≤ 0 |
 | `orientation.value` | `[rx, ry, rz]` ° | `[0, 0, 0]` | base orientation, Euler XYZ |
-| `orientation.random.axis` | `[x, y, z]` | `[0, 0, 1]` | rotation axis |
-| `orientation.random.angle` | float, ° | `0` | draws a rotation of up to this angle about `axis`, composed onto the base |
+| `orientation.random.axis` | `[x, y, z]` | `[0, 0, 1]` | rotation axis — any non-zero direction, normalised on load |
+| `orientation.random.angle` | `[min, max]` ° | `[0, 0]` | the delta is drawn uniformly in this range about `axis` and composed onto the base; `[-180, 180]` is any yaw, `[0, 90]` a quarter turn one way. A scalar is rejected |
 
 Draws are seeded per episode and recorded, so a layout can be reproduced — see
 [design/zoned-randomization.md](../design/zoned-randomization.md).
@@ -144,7 +144,7 @@ instructions:
           random: [[-0.25, 0.25], [0.0, 0.4], [0.0, 0.0]]
           grid: { enabled: true, resolution: 0.1 }
         orientation:
-          random: { axis: [0.0, 0.0, 1.0], angle: 180 }
+          random: { axis: [0.0, 0.0, 1.0], angle: [-180, 180] }
 ```
 
 `reset.yaml` — a `set_joint` entry, alongside `set_local_poses` entries with fixed `value`s:
@@ -251,5 +251,7 @@ re-enters the scene lifecycle.
   `scope` and `tolerance` (to `0.05`) every episode, so the file alone does not state the
   criterion.
 - An unknown `cmd` is only detected when the file runs.
+- A `RandomizationRecord` stored by an older dataset (`meta/guide_info.json`) carries the
+  former scalar `max_angle`; injecting such a record to reproduce a layout no longer decodes.
 - The parsed lists are cached on the scene and mutated in place by every draw; a pattern
   `prim_path` survives because `draw_instructions` stashes the original under `_prim_pattern`.

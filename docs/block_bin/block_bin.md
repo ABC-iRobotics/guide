@@ -139,7 +139,7 @@ instructions:
             - [0.0, 0.0]
           grid: { enabled: true, resolution: 0.1 }   # optional: makes this range the zone grid
         orientation:
-          random: { axis: [0.0, 0.0, 1.0], angle: 180 }   # degrees about axis
+          random: { axis: [0.0, 0.0, 1.0], angle: [-180, 180] }   # [min, max] degrees about axis
 ```
 
 `success.yaml` is the same shape with a query command (`is_prim_contained`); the scene's
