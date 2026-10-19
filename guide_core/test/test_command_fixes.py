@@ -7,6 +7,7 @@ imported under stubs, and every module imported meanwhile is dropped again after
 """
 
 import importlib
+import math
 import sys
 from types import MethodType, SimpleNamespace
 from unittest.mock import MagicMock
@@ -140,3 +141,236 @@ def test_the_end_effector_is_recorded_relative_to_the_robot_base(isaac_import):
 
     assert np.allclose([obs[k] for k in ("x", "y", "z")], [0.4, 0.0, 0.4])
     assert np.allclose([obs[k] for k in ("wx", "wy", "wz")], 0.0, atol=1e-9)
+
+
+def test_robot_graphs_carry_the_motion_layer(isaac_import):
+    orchestrator = isaac_import("guide_core.scene.scene_orchestrator").SceneOrchestrator
+    config = {"robots": {"franka": {"path": "/fr3", "default_joint_states": [0.0] * 9,
+                                    "controller": "oscbf", "oscbf": {"mode": "velocity"}},
+                         "other": {"path": "/ur", "default_joint_states": [0.0] * 6}}}
+
+    franka, other = orchestrator.create_robot_graphs(SimpleNamespace(_config=config))
+
+    assert (franka["controller"], franka["oscbf"]) == ("oscbf", {"mode": "velocity"})
+    assert (other["controller"], other["oscbf"]) == ("moveit", {})
+
+
+def test_an_oscbf_robot_gets_a_host_and_no_joint_command_subscriber(command_module, monkeypatch):
+    module = command_module("_cmd_simulator")
+    made = []
+
+    class FakeHost:
+        def __init__(self, *args, **kwargs):
+            made.append((args, kwargs))
+
+    monkeypatch.setitem(sys.modules, "guide_core.control.oscbf_host", SimpleNamespace(OscbfHost=FakeHost))
+    robots = [{"namespace": "/franka", "articulation_root": "/fr3", "path": "/franka",
+               "default_joint_states": list(range(9)), "controller": "oscbf",
+               "oscbf": {"robot": "fr3", "mode": "velocity", "rate": 60}}]
+    manager = SimpleNamespace(
+        get_scene_usd_path=lambda i: None, get_scene_robot_graphs=lambda i: robots,
+        get_scene_camera_graphs=lambda i: None, _scenes=[SimpleNamespace(replicator_files=None)],
+    )
+    controls = []
+    runtime = host(
+        _simulator=SimpleNamespace(_add_scene_to_manager=lambda p: (0, (0, 0, 0), {}), _scene_manager=manager, _sim_path="/Sim_0"),
+        _cmd_add_scene=lambda **kwargs: None,
+        _cmd_set_world_poses=lambda **kwargs: None,
+        _cmd_create_robot_control=lambda **kwargs: controls.append(kwargs),
+        _cmd_create_tf_graph=lambda **kwargs: None,
+    )
+
+    module._cmd_register_scene(runtime, "block_bin")
+
+    assert controls[0]["subscribe"] is False
+    (args, kwargs), = made
+    assert args == ("/Scene_0/fr3",) and (kwargs["robot"], kwargs["mode"], kwargs["rate"]) == ("fr3", "velocity", 60)
+    assert kwargs["q_rest"] == list(range(7))
+    assert runtime._motion_hosts[0][0].topic == "/Sim_0/Scene_0/franka/motion_target"
+
+
+def test_motion_targets_are_subscribed_depth_one_and_converted(isaac_import):
+    from guide_motion.targets import TargetHolder
+    from guide_msgs.msg import MotionTarget
+
+    ros = isaac_import("guide_core.ros.guide_ros")
+    subscriptions = []
+    me = SimpleNamespace(_logger=MagicMock(), _reentrant_group=None,
+                         create_subscription=lambda *args, **kwargs: subscriptions.append(args))
+    target_host = SimpleNamespace(topic="/Sim_0/Scene_0/franka/motion_target", holder=TargetHolder(), reset_time=None,
+                                  model=SimpleNamespace(base_link="fr3_link0"))
+
+    ros.GUIDEROS2Interface._subscribe_motion_target(me, target_host)
+
+    (msg_type, topic, put, qos), = subscriptions
+    assert msg_type is MotionTarget and topic == target_host.topic and qos.depth == 1
+    msg = MotionTarget(mode=MotionTarget.MODE_POSE, frame_id="fr3_link0", gripper_width=0.08)
+    msg.pose.position.x, msg.pose.orientation.z, msg.pose.orientation.w = 0.4, 1.0, 0.0  # 180 deg about z
+    put(msg)
+    target, stale = target_host.holder.get(0.0)
+    assert not stale and target.position[0] == 0.4 and target.gripper_width == 0.08
+    assert abs(target.rotation[0, 0] + 1.0) < 1e-12
+    put(MotionTarget(frame_id="Scene_0"))  # not the base frame: dropped
+    broken = MotionTarget(frame_id="fr3_link0")
+    broken.pose.position.x, broken.pose.orientation.w = float("nan"), 1.0
+    put(broken)  # a NaN from a buggy publisher: dropped
+    assert target_host.holder.get(0.0)[0] is target
+
+
+def test_a_motion_target_with_a_zero_quaternion_is_dropped_with_a_warning(isaac_import):
+    from guide_motion.targets import TargetHolder
+    from guide_msgs.msg import MotionTarget
+
+    ros = isaac_import("guide_core.ros.guide_ros")
+    subscriptions = []
+    me = SimpleNamespace(_logger=MagicMock(), _reentrant_group=None,
+                         create_subscription=lambda *args, **kwargs: subscriptions.append(args))
+    target_host = SimpleNamespace(topic="/Sim_0/Scene_0/franka/motion_target", holder=TargetHolder(), reset_time=None,
+                                  model=SimpleNamespace(base_link="fr3_link0"))
+    ros.GUIDEROS2Interface._subscribe_motion_target(me, target_host)
+    (_, _, put, _), = subscriptions
+
+    msg = MotionTarget(mode=MotionTarget.MODE_POSE, frame_id="fr3_link0")
+    msg.pose.orientation.w = 0.0  # (0, 0, 0, 0); ROS 2 defaults w to 1. scipy refuses a zero quaternion
+    put(msg)
+
+    assert target_host.holder.get(0.0) == (None, True)
+    me._logger.warning.assert_called_once()
+
+
+ARM_JOINTS = [f"fr3_joint{i}" for i in range(1, 8)]
+
+
+def test_a_nan_gripper_width_passes_through_to_leave_the_gripper(isaac_import):
+    """FIX B1: NaN means "leave the gripper" (Target's convention). rosidl cannot default the
+    field to NaN, so publishers set it; the ROS boundary must hand it to the holder unchanged."""
+    from guide_motion.targets import JOINTS, TargetHolder
+    from guide_msgs.msg import MotionTarget
+
+    ros = isaac_import("guide_core.ros.guide_ros")
+    subscriptions = []
+    me = SimpleNamespace(_logger=MagicMock(), _reentrant_group=None,
+                         create_subscription=lambda *args, **kwargs: subscriptions.append(args))
+    target_host = SimpleNamespace(topic="/Sim_0/Scene_0/franka/motion_target", holder=TargetHolder(), reset_time=None,
+                                  model=SimpleNamespace(base_link="fr3_link0", arm_joints=ARM_JOINTS))
+    ros.GUIDEROS2Interface._subscribe_motion_target(me, target_host)
+    (_, _, put, _), = subscriptions
+
+    put(MotionTarget(mode=MotionTarget.MODE_JOINTS, frame_id="fr3_link0", joints=[0.1] * 7, gripper_width=float("nan")))
+
+    target, stale = target_host.holder.get(0.0)
+    assert not stale and target.mode == JOINTS and math.isnan(target.gripper_width)
+
+
+def test_reset_homes_the_oscbf_robots_of_that_scene(command_module):
+    module = command_module("_cmd_simulator")
+    homed = []
+    scene = SimpleNamespace(reset_fire=lambda: None)
+    manager = SimpleNamespace(reset_preprocess=lambda i: [], reset_postprocess=lambda i, results: True,
+                              _scenes=[scene, scene])
+    runtime = host(
+        _simulator=SimpleNamespace(_scene_manager=manager),
+        _execute_instructions_directly=lambda instructions: [],
+        _motion_hosts={0: [SimpleNamespace(home=lambda: homed.append(0))], 1: [SimpleNamespace(home=lambda: homed.append(1))]},
+    )
+
+    assert module._cmd_reset_scene(runtime, 1) is True
+    assert homed == [1]
+
+
+def motion_subscription(isaac_import):
+    """GUIDE's motion_target callback for an FR3 host, on a fake node: (node, host, put)."""
+    from guide_motion.targets import TargetHolder
+
+    ros = isaac_import("guide_core.ros.guide_ros")
+    subscriptions = []
+    me = SimpleNamespace(_logger=MagicMock(), _reentrant_group=None,
+                         create_subscription=lambda *args, **kwargs: subscriptions.append(args))
+    target_host = SimpleNamespace(topic="/Sim_0/Scene_0/franka/motion_target", holder=TargetHolder(), reset_time=None,
+                                  model=SimpleNamespace(base_link="fr3_link0", arm_joints=ARM_JOINTS))
+    ros.GUIDEROS2Interface._subscribe_motion_target(me, target_host)
+    (_, _, put, _), = subscriptions
+    return me, target_host, put
+
+
+def test_a_motion_target_stamped_at_or_before_the_last_reset_is_dropped(isaac_import):
+    """FIX C2-2: a target already in flight when GUIDE's Reset homed the arm must not undo the
+    homing. The Reset at 12.5 s of sim time, the /clock the solver stamps its targets from."""
+    from builtin_interfaces.msg import Time
+    from guide_msgs.msg import MotionTarget
+
+    me, target_host, put = motion_subscription(isaac_import)
+    target_host.reset_time = 12.5
+
+    def stamped(sec, nanosec):
+        return MotionTarget(mode=MotionTarget.MODE_JOINTS, frame_id="fr3_link0", joints=[0.1] * 7,
+                            gripper_width=float("nan"), stamp=Time(sec=sec, nanosec=nanosec))
+
+    put(stamped(12, 400_000_000))  # before the Reset
+    put(stamped(12, 500_000_000))  # at it
+    assert target_host.holder.get(0.0) == (None, True)
+    me._logger.warning.assert_called_with(
+        f"{target_host.topic}: target stamped before the last Reset: dropped", throttle_duration_sec=5.0)
+    put(stamped(12, 500_000_001))  # after it
+    assert target_host.holder.get(0.0)[0] is not None
+
+
+def test_a_joints_target_of_the_wrong_length_is_dropped_with_a_warning(isaac_import):
+    """REVIEWER C B3: an empty (the message default) or wrong-length joints array would raise in
+    Controller.step on every physics substep; it is dropped at the ROS boundary instead."""
+    from guide_msgs.msg import MotionTarget
+
+    me, target_host, put = motion_subscription(isaac_import)
+    for n in (0, 3, 12):
+        put(MotionTarget(mode=MotionTarget.MODE_JOINTS, frame_id="fr3_link0", joints=[0.1] * n))
+    assert target_host.holder.get(0.0) == (None, True) and me._logger.warning.call_count == 3
+    put(MotionTarget(mode=MotionTarget.MODE_JOINTS, frame_id="fr3_link0", joints=[0.1] * 7))
+    assert len(target_host.holder.get(0.0)[0].joints) == 7
+
+
+def test_a_motion_target_of_an_unknown_mode_is_dropped_with_a_warning(isaac_import):
+    """REVIEWER C B3: Controller.step reads any mode it does not know as POSE, with the default
+    position (the base origin) as the goal; such a message is dropped at the ROS boundary."""
+    from guide_msgs.msg import MotionTarget
+
+    me, target_host, put = motion_subscription(isaac_import)
+    put(MotionTarget(mode=9, frame_id="fr3_link0"))
+    assert target_host.holder.get(0.0) == (None, True)
+    me._logger.warning.assert_called_once()
+
+
+def test_reset_runs_reset_yaml_before_homing(command_module):
+    """Ruling 2 pin (controller, B3b; FINAL-B I1/M2): reset.yaml places the objects and drives the fingers
+    first, in either dialect (instructions, or the Replicator file reset_fire runs); the oscbf hosts are
+    homed after both."""
+    module = command_module("_cmd_simulator")
+    calls = []
+    manager = SimpleNamespace(reset_preprocess=lambda i: ["reset.yaml"], reset_postprocess=lambda i, results: True,
+                              _scenes=[SimpleNamespace(reset_fire=lambda: calls.append("reset_fire"))])
+    runtime = host(
+        _simulator=SimpleNamespace(_scene_manager=manager),
+        _execute_instructions_directly=lambda instructions: calls.extend(instructions) or [],
+        _motion_hosts={0: [SimpleNamespace(home=lambda: calls.append("home"))]},
+    )
+
+    module._cmd_reset_scene(runtime, 0)
+
+    assert calls == ["reset.yaml", "reset_fire", "home"]
+
+
+def test_register_scene_reports_refused_robots_in_its_message(isaac_import):
+    """FINAL-B M7: a robot refused at registration (missing overrides, unsafe q_rest) answered success=True
+    with an empty message; the solver then timed out. The message names it; success keeps its meaning."""
+    from guide_msgs.srv import RegisterScene
+
+    ros = isaac_import("guide_core.ros.guide_ros")
+    refused = SimpleNamespace(topic="/Sim_0/Scene_0/franka/motion_target", diagnostics={"refused": "q_rest breaks a barrier"})
+    fine = SimpleNamespace(topic="/Sim_0/Scene_0/ur/motion_target", diagnostics={"refused": None})
+    backend = SimpleNamespace(stop=lambda: None, play=lambda: None, call=lambda name: None,
+                              register_scene=lambda path: (0, (0.0, 0.0, 0.0)), motion_hosts=lambda i: [refused, fine])
+    me = SimpleNamespace(_backend=backend, _logger=MagicMock(), _has_clock=True, _subscribe_motion_target=lambda host: None)
+
+    response = ros.GUIDEROS2Interface._register_callback(me, RegisterScene.Request(path="block_bin"), RegisterScene.Response())
+
+    assert response.success and "/Sim_0/Scene_0/franka" in response.message and "q_rest breaks a barrier" in response.message
+    assert "/ur" not in response.message

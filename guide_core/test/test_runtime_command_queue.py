@@ -45,3 +45,4 @@ def test_runtime_call_timeout():
     # Do not process queue -> should timeout
     with pytest.raises(TimeoutError):
         rt.call("echo", 0.01, "x")
+
