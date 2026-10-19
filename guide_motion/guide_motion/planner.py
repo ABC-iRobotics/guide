@@ -21,7 +21,7 @@ from guide_motion.targets import JOINTS, POSE, Target
 
 DT = 0.05  # one target step, s (20 Hz)
 MAX_SPEED = 0.5  # m/s: the cruise speed at GUIDE-EX speed 1.0
-SPEED = 0.1  # m/s: the cruise speed at the default speed 0.2
+SPEED = 0.1  # m/s: the cruise speed at plan()'s default speed 0.2
 ANGULAR_SPEED = 1.0  # rad/s of hand turn at SPEED; scales with speed like the line
 JOINT_SPEED = 1.0  # rad/s of the fastest joint at SPEED, joint goals; scales likewise
 OMEGA = math.sqrt(GAINS["torque"]["kp"])  # rad/s, the task-space PD's natural frequency
@@ -87,6 +87,8 @@ def plan(model, goal: Target, q, speed: float = SPEED / MAX_SPEED) -> list:
     if not speed > 0:
         raise ValueError(f"speed must be > 0, got {speed}")
     q = np.asarray(q, float)
+    if not all(np.all(np.isfinite(v)) for v in (q, goal.position, goal.rotation, goal.twist, goal.joints)):
+        raise PlanningError(f"non-finite goal or configuration q={np.round(q, 4).tolist()}")  # a NaN length never ends
     v_max, width = speed * MAX_SPEED, goal.gripper_width
     if goal.mode == JOINTS:
         goal_q = np.asarray(goal.joints, float)
