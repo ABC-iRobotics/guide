@@ -47,6 +47,23 @@ robots:
       mode: torque     # torque | velocity; both run once per rendered frame (60 Hz, physics 120 Hz); rate: <Hz> overrides
       gains: {}        # overrides of guide_motion.control.GAINS[mode]
       barriers: {}     # overrides of guide_motion.control.BARRIERS
+      # obstacles: []  # this robot's own, added to the scene's `obstacles` below (same entries)
+      # obstacle_update_hz: 0  # overrides the scene's
+
+# Objects that must not move, as OSCBF barriers of every robot with controller: oscbf. Each entry:
+#   path:      prim path relative to the scene root, as dataset.tracked_objects (one prim, no pattern)
+#   shape:     collision (one box per collider gprim under it, one barrier each: the bin's 9 Cubes keep its inside free) | obb (one box)
+#   margin:    m kept clear of the boxes, default 0.01
+#   kinematic: true makes its rigid body kinematic at registration (never an articulation); default false
+# A bad entry, or a path with no prim, fails the registration. The poses are read at registration, on play,
+# and after every Randomize and Reset; obstacle_update_hz > 0 also reads them that often while playing
+# (2 bins: 0.25-0.29 ms a read in Isaac, S2b obstacles report).
+# margin 0.03: driven into a bin's inner corner at 0.01 the arm still shoved the bin 12 mm (geometry the FR3's
+# collision spheres do not cover, 1-3 cm out); at 0.03, 0 mm (S2b obstacles review, Isaac push test).
+obstacles:
+  - {path: '/bin_0', shape: collision, margin: 0.03}
+  - {path: '/bin_1', shape: collision, margin: 0.03}
+# obstacle_update_hz: 0
 
 # `rgb`, `depth` and `instance` are independent streams off one render product (no
 # extra RTX pass). They decide the dataset feature names: <key>, <key>_depth and
