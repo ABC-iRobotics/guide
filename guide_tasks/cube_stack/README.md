@@ -51,7 +51,10 @@ and the subtask (`Pick up the red cube.`) as language annotations (see [Dataset]
 
 ## Tree
 
-Built from reusable GUIDE-EX nodes only; nothing in it is specific to cubes or towers.
+Written as GUIDE-EX recipes in `config/recipes/` (`Episode.yaml`, the root, down to
+`StackPick.yaml` and `LocateCube.yaml`) on guide_ex's library (`PlaceOn` with `CarryToSupport` and
+`Release`, and the gripper, home and recording presets), and loaded by `solve_task.py`. Its
+leaves are reusable GUIDE-EX nodes; nothing in them is specific to cubes or towers.
 Its layers are GUIDE-EX's: the procedure stacks the cubes, each placement is a TASK (one
 job with a success criterion), the pick and the place are its SUBTASKs. Every TASK and
 SUBTASK announces its prompt (`SetPrompt`) as it starts; a TASK sets its first subtask in
@@ -59,13 +62,13 @@ the same call, so no frame pairs a new task with the last task's subtask:
 
 ```
 StackingDemonstration (PROCEDURE "Stack the cubes.", condition: not done)
-  Unclutch, LocateScene, AnnounceFirst (task + subtask), StartRecording,
+  Unclutch, LocateScene, AnnounceFirst (task + subtask), StartEpisode,
   MeasureTower, TowerHeight
   -> BuildTower (PROCEDURE, loop until the tower is done)
        NextCube (TASK, condition: done?)
          MeasureTower (GetPrimPoses), TowerHeight (ChainLength)   -> built, done
          done -> Finish (TASK "Return home."): AnnounceFinish (task + subtask),
-                   GoHome (SUBTASK "Return home."), CheckSuccess, StopRecording
+                   GoHome (SUBTASK "Return home."), CheckSuccess, StopEpisode
          else -> PutOn (TASK "Put the red cube on the blue cube.")
                    NextTop, NextSupport, NextTask, ... (GetItem: order[built], ...)
                    AnnounceTask (task + pick), LocateCube (SEQUENCE)
@@ -101,7 +104,7 @@ The five failures judged most likely, most likely first:
 | # | Failure | Detected by | Route |
 |---|---------|-------------|-------|
 | 1 | Grasp misses (block_bin's only failure mode in 300 episodes) | finger/cube contact after the lift (`Pick` condition) | `Regrasp`: open, measure the cube again, grasp the other pair of faces, retry `Pick` (2x) |
-| 2 | An arm motion fails: no path, an aborted trajectory, or a straight-line path MoveIt can only partly compute (executed, it stopped short or ended in self-collision) | the move fails; `MoveToCartesianPose` refuses a path under 95% before moving | `*ViaHome`: detour through the home joints, retry the move (2x per move) |
+| 2 | An arm motion fails: no path, or an aborted trajectory; under `controller: moveit` also a straight-line path MoveIt can only partly compute (executed, it stopped short or ended in self-collision) | the move fails; under `controller: moveit` `MoveToCartesianPose` refuses a path under 95% before moving (OSCBF plans straight lines or refuses) | `*ViaHome`: detour through the home joints, retry the move (2x per move) |
 | 3 | The Place subtask fails: the cube slips out, or the arm finds no way there or down onto it | finger/cube contact above the tower (`CarryToSupport` condition), or the moves' own detours run out | `RepickDropped` (subtask "Set it down."): set it down where it was picked (opening anywhere else drops it from height), pick it up again from wherever it is (2x) |
 | 4 | A placed cube does not stay, or the tower is knocked | every loop pass measures the whole tower | the loop itself: rebuild from the lowest layer out of place (3 spare passes) |
 | 5 | Anything beyond that (cube off the table, retries used up) | the tree fails | the episode is discarded; generation redraws a layout and tries again (8 attempts, then the run stops) |
@@ -110,6 +113,9 @@ Cubes spawned too close to grasp are prevented rather than recovered (assumption
 `test/test_solve_task.py` runs the real tree against a fake world through each route.
 
 ## Usage
+
+The arm moves under OSCBF (`robots.franka.controller: oscbf` in `config/init.yaml`, as block_bin's;
+`moveit` brings MoveIt up instead), with every pose in the robot's base frame, `fr3_link0`.
 
 ```bash
 ros2 launch guide_core bringup.launch.py
