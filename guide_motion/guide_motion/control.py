@@ -22,6 +22,7 @@ BARRIERS = {
     "softmin_beta": 1000.0,  # 1/m; the soft minimum undershoots the true gap by <= ln(pairs)/beta
 }
 INFEASIBLE_TOL = 1e-2  # a QP row the relaxed solution breaks by more than this = infeasible
+SDF_EPS = 1e-12  # m^2 under the outside norm's root: finite gradients on the box surface, a 1 um bias
 CACHE_DIR = Path.home() / ".cache" / "guide_motion" / "jax"
 
 
@@ -41,7 +42,8 @@ def enable_compilation_cache(path=CACHE_DIR) -> None:
 class Controller:
     """step(target, q, qd) -> joint torques (torque mode) or joint velocities (velocity mode)."""
 
-    def __init__(self, model, mode: str = "torque", gains=None, barriers=None, q_rest=None):
+    def __init__(self, model, mode: str = "torque", gains=None, barriers=None, q_rest=None, obstacle_boxes: int = 0):
+        """obstacle_boxes: how many obstacle boxes, one barrier row each; set_obstacles places them."""
         assert mode in GAINS, mode
         self.model, self.mode = model, mode
         self.gains = {**GAINS[mode], **(gains or {})}
@@ -49,7 +51,22 @@ class Controller:
         self.q_rest = np.asarray(model.home if q_rest is None else q_rest, float)
         self.limit = model.max_effort if mode == "torque" else model.max_velocity
         self.events = {"infeasible": 0}
-        self._fn, self._h, self.gravity = _build(model, mode, self.gains, self.barriers)
+        self.obstacle_boxes = int(obstacle_boxes)
+        # one row per box: rotation (9, row-major), centre (3), half extents (3), margin; far away until set
+        self.obstacles = np.zeros((self.obstacle_boxes, 16))
+        self.obstacles[:, [0, 4, 8]], self.obstacles[:, 9] = 1.0, 1e3
+        self._fn, self._h, self.gravity = _build(model, mode, self.gains, self.barriers, self.obstacle_boxes)
+
+    def set_obstacles(self, poses, half_extents, margins) -> None:
+        """Every obstacle box in the base frame: poses (B, 4, 4), half extents (B, 3), margins (B,).
+
+        An input of the compiled step, same shape every time: a new pose never recompiles.
+        """
+        poses = np.asarray(poses, float)
+        self.obstacles[:] = np.c_[poses[:, :3, :3].reshape(-1, 9), poses[:, :3, 3], half_extents, margins]
+
+    def _args(self) -> tuple:
+        return (self.obstacles,) if self.obstacle_boxes else ()  # none: the step compiled as before obstacles
 
     def warm_up(self) -> float:
         """Compile the step (seconds taken). Without it the first physics step stalls."""
@@ -78,7 +95,7 @@ class Controller:
             # carried q1 into its limit on block_bin's place moves.
             if len(target.joints) == len(des_q):
                 des_q = np.asarray(target.joints, float)
-        u, violation = self._fn(q, qd, position, rotation, twist[:3], twist[3:], des_q)
+        u, violation = self._fn(q, qd, position, rotation, twist[:3], twist[3:], des_q, *self._args())
         u = np.asarray(u)
         if not np.all(np.isfinite(u)) or float(violation) > INFEASIBLE_TOL:
             self.events["infeasible"] += 1
@@ -92,7 +109,18 @@ class Controller:
 
     def barrier_values(self, q) -> np.ndarray:
         """Every barrier h(q); all > 0 means q is inside the safe set."""
-        return np.asarray(self._h(np.asarray(q, float)))
+        return np.asarray(self._h(np.asarray(q, float), *self._args()))
+
+
+def box_sdf(points, boxes):
+    """Signed distance (m) of points (..., 3) to boxes (..., 16) laid out as Controller.obstacles."""
+    import jax.numpy as jnp
+
+    R = boxes[..., :9].reshape(*boxes.shape[:-1], 3, 3)
+    local = jnp.einsum("...j,...ji->...i", points - boxes[..., 9:12], R)
+    q = jnp.abs(local) - boxes[..., 12:15]
+    outside = jnp.sqrt(jnp.sum(jnp.maximum(q, 0.0) ** 2, axis=-1) + SDF_EPS)  # never sqrt(0): its gradient is NaN
+    return outside + jnp.minimum(jnp.max(q, axis=-1), 0.0)
 
 
 def _barrier_fn(model, man, b):
@@ -109,25 +137,33 @@ def _barrier_fn(model, man, b):
     index = [(np.array([p[0] for p in v]), np.array([p[1] for p in v])) for v in pairs.values()]
     lo, hi = np.array(man.joint_lower_limits), np.array(man.joint_upper_limits)
     box, beta = np.asarray(b["workspace"], float), float(b["softmin_beta"])
+    moving = group >= 1  # the base's spheres never move
+    rm = jnp.asarray(r[moving])
 
-    def h(q):
+    def h(q, *obstacles):
         T = jnp.concatenate([jnp.eye(4)[None], man.joint_to_world_transforms(q)])  # [base, joint 1..7]
         p = jnp.einsum("sij,sj->si", T[group], C)[:, :3]
         # One barrier per pair of link groups: a smooth minimum of their sphere gaps (never above the true one).
         selfcol = [-jax.nn.logsumexp(-beta * (jnp.linalg.norm(p[i] - p[j], axis=1) - r[i] - r[j])) / beta for i, j in index]
         tool = man.ee_position(q)
         sigma = jax.lax.linalg.svd(man.ee_jacobian(q), compute_uv=False)
-        return jnp.concatenate([
+        rows = [
             jnp.stack(selfcol) if selfcol else jnp.zeros(0),
             hi - q, q - lo,
             tool - box[:, 0], box[:, 1] - tool,
             jnp.array([jnp.prod(sigma) - b["singularity"]]),
-        ])
+        ]
+        if obstacles:  # one barrier per obstacle box, the same smooth minimum over the moving spheres' gaps to it.
+            # Never several boxes in one row: at a concave edge (a bin's wall and floor) its gradient jumps at the
+            # bisector, only one face is constrained, and the QP slides the hand along it into the other (S2b review).
+            (o,) = obstacles
+            rows.append(-jax.nn.logsumexp(-beta * (box_sdf(p[moving][:, None], o[None]) - rm[:, None] - o[None, :, 15]), axis=0) / beta)
+        return jnp.concatenate(rows)
 
     return h
 
 
-def _build(model, mode, gains, barriers):
+def _build(model, mode, gains, barriers, obstacle_boxes=0):
     import jax
     import jax.numpy as jnp
     import qpax
@@ -138,21 +174,22 @@ def _build(model, mode, gains, barriers):
     man = model.manipulator
     n = man.num_joints
     h = _barrier_fn(model, man, barriers)
+    seed = (np.zeros((obstacle_boxes, 16)),) if obstacle_boxes else ()  # cbfpy sizes the barrier rows with it
     z3 = jnp.zeros(3)
     if mode == "torque":
 
         @jax.tree_util.register_static
         class Config(OSCBFTorqueConfig):
             def __init__(self):
-                super().__init__(man, rot_obj_weight=0.1)
+                super().__init__(man, rot_obj_weight=0.1, init_args=seed)
 
-            def h_2(self, z, **kwargs):
-                return h(z[:n])
+            def h_2(self, z, *args, **kwargs):
+                return h(z[:n], *args)
 
-            def alpha(self, x):
+            def alpha(self, x, *args, **kwargs):
                 return 10.0 * x
 
-            def alpha_2(self, x):
+            def alpha_2(self, x, *args, **kwargs):
                 return 10.0 * x
 
         task = PoseTaskTorqueController(n, gains["kp"], gains["kd"], gains["kp_null"], gains["kd_null"], None, None)
@@ -167,12 +204,12 @@ def _build(model, mode, gains, barriers):
         @jax.tree_util.register_static
         class Config(OSCBFVelocityConfig):
             def __init__(self):
-                super().__init__(man, rot_obj_weight=0.1)
+                super().__init__(man, rot_obj_weight=0.1, init_args=seed)
 
-            def h_1(self, z, **kwargs):
-                return h(z)
+            def h_1(self, z, *args, **kwargs):
+                return h(z, *args)
 
-            def alpha(self, x):
+            def alpha(self, x, *args, **kwargs):
                 return 10.0 * x
 
         kp = np.r_[np.full(3, gains["kp_pos"]), np.full(3, gains["kp_rot"])]
@@ -185,11 +222,11 @@ def _build(model, mode, gains, barriers):
     cbf = CBF.from_config(Config())
 
     @jax.jit
-    def fn(q, qd, p, R, v, w, des_q):
+    def fn(q, qd, p, R, v, w, des_q, *obstacles):
         z, u_nom = nominal(q, qd, p, R, v, w, des_q)
         # CBF.safety_filter's relaxed QP, spelled out so the step also reports how far the
         # solution breaks a row (the relaxed QP never says "infeasible" by itself).
-        P, c, _, _, G, hq = cbf.qp_data(z, u_nom)
+        P, c, _, _, G, hq = cbf.qp_data(z, u_nom, *obstacles)
         penalty = jnp.asarray(cbf.constraint_relaxation_penalties)
         u = qpax.solve_qp_elastic_primal(P, c, G, hq, penalty=penalty, solver_tol=cbf.solver_tol)
         return u, jnp.max(G @ u - hq)
