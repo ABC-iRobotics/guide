@@ -14,6 +14,7 @@ from scipy.spatial.transform import Rotation as R
 from scipy.spatial.transform import Slerp
 
 from guide_core.scene import robot_profile
+from guide_core.scene.predicates import PREDICATE_PATHS
 from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition
 from guide_core.types.geometry import Point, Pose, Rotation
 from guide_core.types.randomization import replicator_guide
@@ -199,6 +200,8 @@ class SceneOrchestrator(ABC):
 
     #: dataset.camera_transition, checked (scene_recorder.camera_transition); None: off.
     camera_transition: Optional[dict] = None
+    #: config/scene.yaml where the task has one (set by __init__; None for scenes built without it).
+    scene_recipe: Optional[Path] = None
     #: The transition under way: the cameras it moves, their mounts, the step of frame 0.
     _transition: Optional[dict] = None
 
@@ -275,6 +278,12 @@ class SceneOrchestrator(ABC):
 
         # Getting randomize.yaml
         self.randomize_instructions = instructions("randomize", randomize_path)
+
+        # config/scene.yaml, the scene recipe: create.* calls build_stage runs once at registration.
+        recipe = Path(str(self._path)) / "config" / "scene.yaml"
+        self.scene_recipe = recipe if recipe.is_file() else None
+        if self.scene_recipe is not None:
+            replicator_guide.check_scene_recipe(yaml.safe_load(recipe.read_text()) or {}, recipe)
 
         # At most one grid-enabled instruction per scene (raises on a second).
         self._grid = single_grid(self.randomize_instructions)
@@ -555,8 +564,9 @@ class SceneOrchestrator(ABC):
         instructions = file.get("instructions") or []
         instruction_list = []
         for instruction in instructions:
+            paths = PREDICATE_PATHS.get(instruction.get("cmd"), ())  # a success predicate's prim kwargs
             for key, value in instruction.get("kwargs", {}).items():
-                if key in relative_path_keywords:
+                if key in relative_path_keywords or key in paths:
                     if isinstance(value, list):
                         instruction["kwargs"][key] = [f"/Scene_{self._scene_id}{v}" for v in value]
                     else:
@@ -713,9 +723,10 @@ class SceneOrchestrator(ABC):
 
     def build_stage(self) -> None:
         """At registration, once the scene USD is referenced and placed: each profile robot at its
-        mount with its wrist camera (robot_profile.mount). Waits for what that references to load."""
+        mount with its wrist camera (robot_profile.mount), then config/scene.yaml
+        (replicator_guide.run_scene_recipe). Waits for what they reference to load."""
         profiled = [r for r in (self._config.get("robots") or {}).values() if "profile" in r]
-        if not profiled:  # ponytail: plan C's scene recipe joins this check; no omni import for legacy tasks
+        if not profiled and self.scene_recipe is None:  # no omni import for legacy tasks
             return
         import omni.kit.app
         import omni.usd
@@ -725,6 +736,8 @@ class SceneOrchestrator(ABC):
         prefix = f"/Scene_{self._scene_id}"
         for robot in profiled:
             robot_profile.mount(stage, prefix, robot)
+        if self.scene_recipe is not None:
+            replicator_guide.run_scene_recipe(self.scene_recipe, prefix)
         app = omni.kit.app.get_app()
         app.update()
         while is_stage_loading():
