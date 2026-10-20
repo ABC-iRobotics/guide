@@ -24,7 +24,7 @@ from guide_ex.steps.simulation.isaac.prim import GetPrimPose, IsPrimClashing
 from guide_ex.steps.simulation.success import IsTaskSuccessful
 from guide_ex.utility import recording
 from guide_ex.utility.exception import NodeException
-from guide_ex.utility.pose import InvertPose, TransformPose
+from guide_ex.utility.pose import TransformPose
 from guide_ex.utility.rotation import ProjectRotationToBaseZ, ReduceRotationToSymmetry
 from guide_ex.utility.wait import WaitForSeconds
 from guide_msgs.srv import (
@@ -55,15 +55,18 @@ def solveTask(scene_id, robot, zone=None, path=""):
     target = task_dict["target"]
     goal = task_dict["goal"]
 
-    # Allow the (now scene-level, seeded) randomization to settle before solving.
-    time.sleep(5)
+    # Allow the (now scene-level, seeded) randomization to settle before solving (sim time).
+    robot.sleep(5)
 
     # rest_pose is the only pose fed into the GUIDE-EX graph as context; every
-    # other pose (scene/cube/bin/approach/retreat) is computed inside the node
-    # tree (GetPrimPose / InvertPose / TransformPose), so no imperative pose
-    # math lives here.
+    # other pose (cube/bin/approach/retreat) is computed inside the node tree
+    # (GetPrimPose / TransformPose), so no imperative pose math lives here.
+    # All of them are in the robot's base frame, fr3_link0 (S2b Ruling 4), the frame
+    # GetPrimPose answers in. The rest pose stays where the arm has always had it:
+    # (0, 0, 0.5) of Scene_0 with the base at (-0.3, 0, 0) there, as MoveIt mounts it
+    # (launch/bringup.launch.py) and as the base-frame datasets of 2026-10-10 end.
     rest_pose = PoseType(
-        position=PointType([0.0, 0.0, 0.5]),
+        position=PointType([0.3, 0.0, 0.5]),
         orientation=RotationType(R.from_euler("xyz", [np.pi, 0.0, 0.0])),
     )
 
@@ -78,7 +81,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
         "robot_prim": "/fr3/fr3_rightfinger",
         "target": target,
         "goal": goal,
-        "scene_path": "",
         "rest_pose": rest_pose,
         "dataset_path": path,
     }
@@ -94,24 +96,8 @@ def solveTask(scene_id, robot, zone=None, path=""):
             "sim_namespace": "sim_namespace",
             "scene_namespace": "scene_namespace",
             "target": "target",
-            "scene_path": "scene_path",
         },
         children=[
-            GetPrimPose(
-                alias="GetScenePose",
-                dynamic_map={
-                    "robot": "robot",
-                    "sim_namespace": "sim_namespace",
-                    "scene_namespace": "scene_namespace",
-                    "prim_path": "scene_path",
-                },
-                output_map={"pose": "scene_pose"},
-            ),
-            InvertPose(
-                alias="InvertScenePose",
-                dynamic_map={"pose": "scene_pose"},
-                output_map={"pose": "scene_pose_inv"},
-            ),
             GetPrimPose(
                 alias="GetCubePose",
                 dynamic_map={
@@ -120,11 +106,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
                     "scene_namespace": "scene_namespace",
                     "prim_path": "target",
                 },
-                output_map={"pose": "cube_pose"},
-            ),
-            TransformPose(
-                alias="TransformCubePose",
-                dynamic_map={"l_pose": "scene_pose_inv", "r_pose": "cube_pose"},
                 output_map={"pose": "cube_pose"},
             ),
             # Flatten the cube's orientation to a pure base-Z rotation so the grasp
@@ -152,8 +133,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
             ),
         ],
         output_map={
-            "scene_pose": "scene_pose",
-            "scene_pose_inv": "scene_pose_inv",
             "cube_pose": "cube_pose",
         },
     )
@@ -168,7 +147,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
             "scene_namespace": "scene_namespace",
             "robot_prim": "robot_prim",
             "target": "target",
-            "scene_path": "scene_path",
             "cube_pose": "cube_pose",
             "rest_pose": "rest_pose",
         },
@@ -206,7 +184,7 @@ def solveTask(scene_id, robot, zone=None, path=""):
                 dynamic_map={"robot": "robot"},
                 static_args={"gripper_goal_pos": {robot.config.gripper_joint_names[0]: 0.01}},
             ),
-            WaitForSeconds(alias="WaitAfterClose", static_args={"seconds": 2.0}),
+            WaitForSeconds(alias="WaitAfterClose", dynamic_map={"timer": "robot"}, static_args={"seconds": 0.5}),
             # Lift 28 cm straight up before heading for the bin. 20 cm taught policies a
             # lift too shallow to clear the bin walls (their main failure mode).
             TransformPose(
@@ -293,7 +271,7 @@ def solveTask(scene_id, robot, zone=None, path=""):
                 dynamic_map={"robot": "robot"},
                 static_args={"gripper_goal_pos": {robot.config.gripper_joint_names[0]: 0.04}},
             ),
-            WaitForSeconds(alias="WaitAfterOpen", static_args={"seconds": 2.0}),
+            WaitForSeconds(alias="WaitAfterOpen", dynamic_map={"timer": "robot"}, static_args={"seconds": 0.5}),
         ],
     )
 
@@ -306,7 +284,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
             "sim_namespace": "sim_namespace",
             "scene_namespace": "scene_namespace",
             "goal": "goal",
-            "scene_pose_inv": "scene_pose_inv",
         },
         children=[
             # Get bin approach pose
@@ -318,11 +295,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
                     "scene_namespace": "scene_namespace",
                     "prim_path": "goal",
                 },
-                output_map={"pose": "bin_pose"},
-            ),
-            TransformPose(
-                alias="TransformBinPose",
-                dynamic_map={"l_pose": "scene_pose_inv", "r_pose": "bin_pose"},
                 output_map={"pose": "bin_pose"},
             ),
             # Same treatment for the bin: drop straight in, minimal wrist rotation.
@@ -362,7 +334,7 @@ def solveTask(scene_id, robot, zone=None, path=""):
                 dynamic_map={"robot": "robot"},
                 static_args={"gripper_goal_pos": {robot.config.gripper_joint_names[0]: 0.04}},
             ),
-            WaitForSeconds(alias="WaitAfterOpen", static_args={"seconds": 2.0}),
+            WaitForSeconds(alias="WaitAfterOpen", dynamic_map={"timer": "robot"}, static_args={"seconds": 0.5}),
         ],
     )
 
@@ -382,7 +354,7 @@ def solveTask(scene_id, robot, zone=None, path=""):
                 static_args={"speed": 1.0},
             ),
             # Wait for scene to settle
-            WaitForSeconds(alias="WaitAfterTask", static_args={"seconds": 5.0}),
+            WaitForSeconds(alias="WaitAfterTask", dynamic_map={"timer": "robot"}, static_args={"seconds": 1.0}),  # the stationary end of "go home"
         ],
     )
 
@@ -443,13 +415,16 @@ def solveTask(scene_id, robot, zone=None, path=""):
                             "gripper_goal_pos": {robot.config.gripper_joint_names[0]: 0.04}
                         },
                     ),
-                    WaitForSeconds(alias="WaitAfterOpenRecovery", static_args={"seconds": 2.0}),
+                    WaitForSeconds(alias="WaitAfterOpenRecovery", dynamic_map={"timer": "robot"}, static_args={"seconds": 0.5}),
                     TransformPose(
                         alias="RotateCubePose",
                         dynamic_map={"l_pose": "cube_pose"},
                         static_args={
                             "r_pose": PoseType(
-                                orientation=RotationType(R.from_euler("z", np.pi / 2))
+                                # -90 deg, not +90: the same pair of faces with the hand turned 180 deg. From the
+                                # FR3's home wrist (q7 = +45 deg) the +90 turn pushed joint 7 into its limit for
+                                # left-of-centre cubes (offline sweep: 25/25 reached at -90 vs 19/25 at +90).
+                                orientation=RotationType(R.from_euler("z", -np.pi / 2))
                             )
                         },
                         output_map={"pose": "cube_pose"},
@@ -459,7 +434,6 @@ def solveTask(scene_id, robot, zone=None, path=""):
                     "robot": "robot",
                     "sim_namespace": "sim_namespace",
                     "scene_namespace": "scene_namespace",
-                    "scene_path": "scene_path",
                     "target": "target",
                 },
                 output_map={
@@ -626,6 +600,7 @@ def main():
         description="block_bin demonstration generator."
     )
     argparser.add_argument("--namespace", type=str, default="")
+    argparser.add_argument("--controller", choices=["moveit", "oscbf"], default="moveit")
     args = argparser.parse_known_args()
     global namespace_base
     namespace_base = args[0].namespace if args[0].namespace else ""
@@ -634,13 +609,13 @@ def main():
     scene_id = int(match.group()) if match else 0
 
     config = FR3RobotConfig(
-        frame_id=namespace_base.split("/")[-1] if namespace_base else "world",
         namespace=f"{namespace_base}/franka",
         planner_id="BiESTkConfigDefault",
         fallback_planner_id="PRMstarkConfigDefault",
         max_velocity=1.0,
         max_acceleration=1.0,
         gripper_action_type=ActionType.JOINT_POSITION,
+        controller=args[0].controller,
     )
     config.cameras = {
         "cam_base": ROS2CameraConfig(
