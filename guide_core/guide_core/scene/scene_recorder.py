@@ -12,6 +12,8 @@ from threading import Event, Thread
 
 import numpy as np
 
+from guide_core.scene.extra_features import POSE, with_info
+
 # Schema version for the GUIDE metadata sidecar (guide_info.json / guide_episodes.jsonl).
 GUIDE_META_SCHEMA = 1
 
@@ -157,6 +159,11 @@ class SceneRecorder(Thread):
         self._saved_language: dict = {}
         # The camera transition's label, which ends with its frames (see _process_frame).
         self._transition_label = (camera_transition(config) or {}).get("label")
+
+        # The old opt-in flags are gone: .vel / .eff joint keys and vx..wz / fx..tz keys are listed like joint1.pos.
+        if {"velocity", "tcp_wrench"} & set(config.get("dataset", {})):
+            raise ValueError("dataset.velocity / dataset.tcp_wrench are removed: list <joint>.vel, <joint>.eff, "
+                             "vx..wz and fx..tz under dataset.observations / dataset.action (extra_features.py)")
 
         self.dataset = None
         self.LeRobotDataset = None
@@ -347,15 +354,7 @@ class SceneRecorder(Thread):
                 else:
                     obs_features[k] = float
 
-            obs_features = {
-                **obs_features,
-                "x": float,
-                "y": float,
-                "z": float,
-                "wx": float,
-                "wy": float,
-                "wz": float,
-            }
+            obs_features = {**obs_features, **dict.fromkeys(POSE, float)}
 
         # ~~~~~~~~~~~~~~~~ Actions ~~~~~~~~~~~~~~~~ #
         action_features = {}
@@ -363,20 +362,17 @@ class SceneRecorder(Thread):
             for k in first_item["action"].keys():
                 action_features[k] = float
 
-            action_features = {
-                **action_features,
-                "x": float,
-                "y": float,
-                "z": float,
-                "wx": float,
-                "wy": float,
-                "wz": float,
-            }
+            action_features = {**action_features, **dict.fromkeys(POSE, float)}
 
         from lerobot.utils.feature_utils import hw_to_dataset_features
 
         obs_features = hw_to_dataset_features(obs_features, "observation", use_video=True)
         action_features = hw_to_dataset_features(action_features, "action", use_video=True)
+        # each key's unit and frame go into the feature's info
+        if "action" in action_features:
+            action_features["action"] = with_info(action_features["action"], action=True)
+        if "observation.state" in obs_features:
+            obs_features["observation.state"] = with_info(obs_features["observation.state"])
         features = {**action_features, **obs_features}
 
         self._logger.info(f"Creating LeRobotDataset with features: {list(features)}")
@@ -414,11 +410,12 @@ class SceneRecorder(Thread):
 
         from lerobot.utils.feature_utils import build_dataset_frame
 
+        features = self.dataset.features
         observation_frame = build_dataset_frame(
-            self.dataset.features, item.get("observation", {}), prefix="observation"
+            features, item.get("observation", {}), prefix="observation"
         )
         action_frame = build_dataset_frame(
-            self.dataset.features, item.get("action", {}), prefix="action"
+            features, item.get("action", {}), prefix="action"
         )
 
         task_str = item.pop("task", self.task_name)

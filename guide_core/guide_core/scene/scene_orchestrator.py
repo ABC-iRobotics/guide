@@ -14,6 +14,7 @@ from scipy.spatial.transform import Rotation as R
 from scipy.spatial.transform import Slerp
 
 from guide_core.scene import robot_profile
+from guide_core.scene.extra_features import CARTESIAN, POSE, TWIST, WRENCH, check_layout, listed, tcp_wrench
 from guide_core.scene.predicates import PREDICATE_PATHS
 from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition
 from guide_core.types.geometry import Point, Pose, Rotation
@@ -1023,10 +1024,9 @@ class SceneOrchestrator(ABC):
 
         def parse_mapping(cfg_list):
             mapping = {}
-            cartesian_keys = {"x", "y", "z", "wx", "wy", "wz"}
             for item in cfg_list:
                 for ds_key, target in item.items():
-                    if ds_key in cartesian_keys:
+                    if ds_key in CARTESIAN:
                         continue
                     parts = target.split(".")
                     if len(parts) >= 3:
@@ -1111,9 +1111,81 @@ class SceneOrchestrator(ABC):
         self._logger.info(f"obs_masks: {self.obs_masks}")
         self._logger.info(f"act_masks: {self.act_masks}")
 
+        check_layout(dataset_cfg)
+        twist, wrench = listed(dataset_cfg, TWIST), listed(dataset_cfg, WRENCH)
+        self._extras = self._setup_extras(dataset_cfg, bool(twist), bool(wrench)) if twist or wrench else None
+        if self._extras:
+            # the keys each of observation.state and action takes from this tick's extras
+            self._extras.update(obs=listed({"observations": obs_cfg}, TWIST + WRENCH), act=listed({"action": act_cfg}, TWIST + WRENCH))
+
+    def _setup_extras(self, dataset_cfg: dict, twist: bool, wrench: bool) -> dict:
+        """The readers behind the vx..wz / fx..tz keys (extra_features.py): the robot they read,
+        guide_motion's model of it, and, for the wrench, the hand link and the bodies below it."""
+        from guide_motion.model import Model
+
+        r = dataset_cfg.get("cartesian_velocity_robot") or next(iter(self.ee_views), None)
+        if r not in self.robots_views or r not in self.ee_views:
+            raise ValueError(f"dataset vx..wz / fx..tz keys: robot {r!r} has no articulation view and end_effector_name")
+        cfg = self._config["robots"][r]
+        model = Model.load((cfg.get("oscbf") or {}).get("robot") or cfg.get("profile") or "fr3")
+        view = self.robots_views[r]
+        ex = {"robot": r, "model": model, "arm": [view.dof_names.index(j) for j in model.arm_joints], "twist": twist}
+        if wrench:
+            from isaacsim.core.experimental.prims import Articulation
+
+            prefix = model.arm_joints[0].rsplit("_joint", 1)[0]
+            path = f"/Scene_{self._scene_id}{cfg.get('path', f'/{r}')}"
+            art = Articulation(path)
+            names = list(art.link_names)
+            hand = cfg["end_effector_name"].removesuffix("_tcp")
+            if hand not in names:
+                raise ValueError(f"dataset fx..tz keys: no link {hand!r} in {path}; links: {names}")
+            # the hand and everything below it: every link but the arm's own chain
+            below = [n for n in names if n not in {f"{prefix}_link{i}" for i in range(8)}]
+            idx = art.get_link_indices(below).numpy().astype(int).reshape(-1).tolist()
+            ex.update(
+                art=art, path=path, hand=names.index(hand), hand_i=below.index(hand), link_idx=idx,
+                mass=art.get_link_masses(link_indices=idx).numpy()[0],
+                com=art.get_link_coms(link_indices=idx)[0].numpy()[0],
+            )
+            self._logger.info(f"tcp wrench: joint force at {hand}, tare from {below}, {ex['mass'].sum():.3f} kg")
+        return ex
+
+    def _record_extras(self) -> dict:
+        """This tick's TCP twist (vx..wz) and wrench (fx..tz), by key; only those the config lists are computed."""
+        ex = self._extras
+        view, out = self.robots_views[ex["robot"]], {}
+        flat = lambda v: np.asarray(v, float).reshape(-1)  # noqa: E731
+        if ex["twist"]:
+            q = flat(view.get_joint_positions(joint_indices=ex["arm"]))
+            qd = flat(view.get_joint_velocities(joint_indices=ex["arm"]))
+            out.update(zip(TWIST, ex["model"].tcp_twist(q, qd)))
+        if "art" in ex:
+            art = ex["art"]
+            if not art.is_physics_tensor_entity_valid():  # physics was stopped and replayed: rebuild the view
+                from isaacsim.core.experimental.prims import Articulation
+
+                art = ex["art"] = Articulation(ex["path"])
+            f, tau = (flat(a.numpy()[0, 0]) for a in art.get_link_incoming_joint_force(link_indices=[ex["hand"]]))
+            world = lambda v: tuple(np.asarray(x, float).reshape(-1) for x in v.get_world_poses())  # noqa: E731
+            # link poses from the physics tensor, the same step as the force. ponytail: the experimental
+            # Articulation (6.0.1) has no get_link_poses, so read the tensor view under it (x y z qx qy qz qw).
+            tf = art._physics_articulation_view.get_link_transforms().numpy().reshape(-1, 7)[ex["link_idx"]].astype(float)
+            poses = [(t[:3], np.r_[t[6], t[3:6]]) for t in tf]  # quaternion to wxyz
+            rots = [R.from_quat(q, scalar_first=True) for _, q in poses]
+            coms = np.array([p + r.apply(c) for (p, _), r, c in zip(poses, rots, ex["com"])])
+            m = ex["mass"]
+            wrench = tcp_wrench(
+                f, tau, rots[ex["hand_i"]].as_matrix(), poses[ex["hand_i"]][0], world(self.ee_views[ex["robot"]])[0],
+                R.from_quat(world(self.ee_views[ex["robot"]])[1], scalar_first=True).as_matrix(),
+                m.sum(), (m[:, None] * coms).sum(0) / m.sum(),
+            )
+            out.update(zip(WRENCH, wrench))
+        return {k: float(v) for k, v in out.items()}
+
     def record_step(self, current_step: int):
-        observation = {"x": 0.0, "y": 0.0, "z": 0.0, "wx": 0.0, "wy": 0.0, "wz": 0.0}
-        action = {"x": 0.0, "y": 0.0, "z": 0.0, "wx": 0.0, "wy": 0.0, "wz": 0.0}
+        observation = dict.fromkeys(POSE, 0.0)
+        action = dict.fromkeys(POSE, 0.0)
 
         # ~~~~~~~~~~~~~~ Observations ~~~~~~~~~~~~~ #
         # Images
@@ -1150,6 +1222,7 @@ class SceneOrchestrator(ABC):
             transition["start"] = current_step
 
         # Joint states
+        measured = {}  # (robot, attr, dof index) -> value of this frame's read; the action's .vel / .eff copy it
         if hasattr(self, "obs_masks"):
             for r_name, attr_masks in self.obs_masks.items():
                 view = self.robots_views[r_name]
@@ -1162,7 +1235,7 @@ class SceneOrchestrator(ABC):
                     elif attr == "acc":
                         vals = view.get_joint_accelerations(joint_indices=joint_indices)
                     elif attr == "eff":
-                        vals = view.get_joint_efforts(joint_indices=joint_indices)
+                        vals = view.get_measured_joint_efforts(joint_indices=joint_indices)  # SingleArticulation has no get_joint_efforts
                     else:
                         continue
 
@@ -1171,8 +1244,9 @@ class SceneOrchestrator(ABC):
                             vals = vals[0]
                         elif not hasattr(vals, "__iter__"):
                             vals = [vals]
-                        for val, key in zip(vals, mask["keys"]):
+                        for val, key, i in zip(vals, mask["keys"], joint_indices):
                             observation[key] = float(val)
+                            measured[(r_name, attr, i)] = float(val)
 
         # ~~~~~~~~~~~~~~~~ Actions ~~~~~~~~~~~~~~~~ #
         if hasattr(self, "act_masks"):
@@ -1182,15 +1256,20 @@ class SceneOrchestrator(ABC):
                     joint_indices = mask["indices"]
 
                     vals = None
-                    if hasattr(view, "get_applied_action"):
+                    # .vel and .eff copy the measured value, as x y z rx ry rz copy the measured delta below
+                    if attr in ("vel", "eff"):
+                        # the observation's read of this frame, not a second Isaac call; only a joint it did not list is read here
+                        new = [i for i in joint_indices if (r_name, attr, i) not in measured]
+                        if new:
+                            got = (view.get_joint_velocities if attr == "vel" else view.get_measured_joint_efforts)(joint_indices=new)
+                            got = np.asarray(got, dtype=float).reshape(-1)
+                            measured.update({(r_name, attr, i): float(v) for i, v in zip(new, got)})
+                        vals = [measured[(r_name, attr, i)] for i in joint_indices]
+                    elif hasattr(view, "get_applied_action"):
                         action_obj = view.get_applied_action()
                         if action_obj is not None:
                             if attr == "pos":
                                 vals = action_obj.joint_positions
-                            elif attr == "vel":
-                                vals = action_obj.joint_velocities
-                            elif attr == "eff":
-                                vals = action_obj.joint_efforts
 
                             if vals is not None:
                                 vals = np.asarray(vals)
@@ -1255,9 +1334,9 @@ class SceneOrchestrator(ABC):
                     observation["y"] = float(curr_pos[1])
                     observation["z"] = float(curr_pos[2])
 
-                    observation["wx"] = float(abs_rotvec[0])
-                    observation["wy"] = float(abs_rotvec[1])
-                    observation["wz"] = float(abs_rotvec[2])
+                    observation["rx"] = float(abs_rotvec[0])
+                    observation["ry"] = float(abs_rotvec[1])
+                    observation["rz"] = float(abs_rotvec[2])
 
                     # Without kinematics solver, we don't have the target pose.
                     # We copy the actual execution delta to the action.
@@ -1265,10 +1344,15 @@ class SceneOrchestrator(ABC):
                     action["y"] = float(obs_delta_pos[1])
                     action["z"] = float(obs_delta_pos[2])
 
-                    action["wx"] = float(obs_delta_rotvec[0])
-                    action["wy"] = float(obs_delta_rotvec[1])
-                    action["wz"] = float(obs_delta_rotvec[2])
+                    action["rx"] = float(obs_delta_rotvec[0])
+                    action["ry"] = float(obs_delta_rotvec[1])
+                    action["rz"] = float(obs_delta_rotvec[2])
 
+        ex = getattr(self, "_extras", None)
+        if ex:
+            extras = self._record_extras()
+            observation.update({k: extras[k] for k in ex["obs"]})
+            action.update({k: extras[k] for k in ex["act"]})
         return {
             "timestamp": current_step,
             "observation": observation,
