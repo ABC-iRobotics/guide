@@ -64,14 +64,22 @@ class SceneManager:
         runs per ``app.update()`` and re-publishes the last frame regardless. That rate
         is a static ``frameSkipCount`` on the camera helper, set once when the graph is
         built -- see ``_set_publish_rate``.
+
+        In production this gate is effectively off: since f5048ea every scene with a render
+        product records, and such a scene renders every frame (``set_render_products_enabled``
+        keeps its products on). The gating code stays for a scene with no recorder annotators.
+        ponytail: gate only while the recorder is idle (between episodes, after a run), if
+        Isaac allows toggling the texture there without starving the annotators.
         """
         for scene in self._scenes:
             interval = max(1, round(step_hz / getattr(scene, "record_frequency", DEFAULT_FPS)))
             on = enabled if enabled is not None else (frame_index + 1) % interval == 0
-            # A segmentation annotator stalls every stream of a render product whose
-            # updates are switched per frame (Isaac 6.0.1: rgb, depth and segmentation all
-            # return empty data). Such a scene renders every frame; measured no slower here.
-            if getattr(scene, "instance_annotators", None):
+            # Any recorder annotator (rgb, depth or segmentation) starves when its render
+            # product's updates are switched per frame (Isaac 6.0.1: empty data at the record
+            # tick; Plan C Task 18: an rgb-only scene dropped all 312 frames, forcing on
+            # recorded 324 with 0 drops). Such a scene renders every frame; measured no
+            # slower here. Only a scene with no recorder annotators is gated.
+            if scene._recorded_annotators():
                 on = True
             scene.set_render_products_enabled(on)
 
@@ -256,12 +264,14 @@ class SceneManager:
         except NotImplementedError:
             return True
 
-    def randomize_preprocess(self, scene_id: int, seed=None, inject=None, zone=None):
+    def randomize_preprocess(self, scene_id: int, seed=None, inject=None, zone=None, arrangement=None):
         # Drawing now happens inside the scene's randomize() lifecycle (seeded +
         # captured). It mutates randomize_instructions in place with concrete,
         # drawn poses and records every value; we just return the instructions.
-        # `zone` (>=0) places the scene's zone target in that grid cell.
-        self._scenes[scene_id].randomize(seed=seed, inject=inject, zone=zone)
+        # `zone` (>=0) places the scene's zone target in that grid cell; `arrangement` names a
+        # fixed start, passed only when asked: cube_stack's randomize() override predates it.
+        extra = {"arrangement": arrangement} if arrangement else {}
+        self._scenes[scene_id].randomize(seed=seed, inject=inject, zone=zone, **extra)
         return self._scenes[scene_id].randomize_instructions
 
     def randomize_postprocess(self, scene_id: int, result):
@@ -292,6 +302,8 @@ class SceneManager:
             ctx = getattr(scene, "_last_context", None)
             if ctx is not None:
                 meta["draw_index"] = int(ctx.episode_index)
+                if getattr(ctx, "arrangement", None):
+                    meta["arrangement"] = ctx.arrangement
                 if ctx.record is not None:
                     meta["seed"] = int(ctx.record.seed)
                     meta["values"] = ctx.record.to_dict().get("values", {})

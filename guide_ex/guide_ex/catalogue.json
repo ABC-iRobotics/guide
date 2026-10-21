@@ -21,6 +21,29 @@
       "used_by": []
     },
     {
+      "doc": "Put the target (top, once held) on a support (support): announce the pick, locate the target as a top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`). No recording: the episode around it is the task's. A task fits the grasp to its object by overriding GetTargetPose's TransformCubePoseForGripper, Pick's CloseGripper and Place's CarryToSupport.SupportGripperDown.",
+      "inputs": [
+        "pick",
+        "place",
+        "rest_pose",
+        "robot",
+        "robot_prim",
+        "scene_id",
+        "scene_namespace",
+        "scene_pose_inv",
+        "sim_namespace",
+        "support",
+        "target",
+        "top"
+      ],
+      "kind": "recipe",
+      "level": "TASK",
+      "name": "PutOn",
+      "outputs": [],
+      "source": "tasks/PutOn.yaml",
+      "used_by": []
+    },
+    {
       "doc": "Pick the target up from above (cube_pose): approach 10 cm over it, grasp 1 cm above its centre, close, lift 20 cm, and fail (NoGrasp) unless the fingers hold it.",
       "inputs": [
         "cube_pose",
@@ -39,7 +62,8 @@
       ],
       "source": "subtasks/Pick.yaml",
       "used_by": [
-        "PickAndPlace"
+        "PickAndPlace",
+        "PutOn"
       ]
     },
     {
@@ -96,7 +120,9 @@
       "name": "PlaceOn",
       "outputs": [],
       "source": "subtasks/PlaceOn.yaml",
-      "used_by": []
+      "used_by": [
+        "PutOn"
+      ]
     },
     {
       "doc": "Go back to the rest pose and stay still for 1 s, the stationary end of going home.",
@@ -165,7 +191,8 @@
       "source": "sequences/GetTargetPose.yaml",
       "used_by": [
         "PickAndPlace",
-        "PickRecovery"
+        "PickRecovery",
+        "PutOn"
       ]
     },
     {
@@ -448,6 +475,30 @@
       "used_by": []
     },
     {
+      "doc": "Pick, for a top-down grasp of a square-footprint block, the one of its two distinct finger axes (the pose's yaw psi, or psi + 90 deg) whose finger pads stay farther from the other blocks.",
+      "inputs": [
+        "pose",
+        "others",
+        "block_size=0.0515",
+        "finger_gap=0.08",
+        "pad_depth=0.018",
+        "pad_width=0.02",
+        "q7_home=0.7853981633974483",
+        "q7_limit=2.8",
+        "same_block=0.01",
+        "enough=0.02"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "ChooseClearanceYaw",
+      "outputs": [
+        "clearance",
+        "pose"
+      ],
+      "source": "utility/rotation.py",
+      "used_by": []
+    },
+    {
       "doc": "``items[index + shift]``: pick from a list by an index another node computed.",
       "inputs": [
         "items",
@@ -564,7 +615,8 @@
       "outputs": [],
       "source": "utility/recording.py",
       "used_by": [
-        "PlaceOn"
+        "PlaceOn",
+        "PutOn"
       ]
     },
     {
