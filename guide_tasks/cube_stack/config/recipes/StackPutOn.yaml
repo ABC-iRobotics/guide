@@ -29,6 +29,9 @@ children:
     alias: AnnounceTask
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, task: task_prompt, subtask: pick}
   - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+  # The episode's grasp tilt about the fingers' free axis (the solver's --grasp-tilt; 0 = straight down),
+  # after every LocateCube.
+  - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
   - ref: StackPick
   - ref: PlaceOn
 fallbacks:
@@ -44,6 +47,7 @@ fallbacks:
       - {ref: SetGripperState, alias: OpenForRegrasp, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
       - {ref: WaitForSeconds, alias: OpenForRegraspSettle, static_args: {seconds: 1.0}}
       - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+      - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
       - ref: TransformPose
         alias: TurnGrasp
         dynamic_map: {l_pose: cube_pose}
@@ -78,3 +82,4 @@ fallbacks:
       - {ref: WaitForSeconds, alias: OpenForRepickSettle, static_args: {seconds: 1.0}}
       - {ref: MoveToCartesianPose, alias: LeaveCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.2, cartesian: true}}
       - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+      - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
