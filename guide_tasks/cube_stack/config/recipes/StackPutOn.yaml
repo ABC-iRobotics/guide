@@ -33,7 +33,24 @@ children:
   # after every LocateCube.
   - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
   - ref: StackPick
+  # grasp_pose: the hand's yaw at the grasp, kept while carrying (place.free_yaw, MeasureSupport's keep_turn)
   - ref: PlaceOn
+    dynamic_map: {grasp_pose: grasp_pose}
+overrides:
+  # place.free_yaw (unset = off): the support measured with the held cube's yaw (copy_yaw), not its own,
+  # so the cube is set down at any turn (it only has to face the one below), and of its 4 equivalent yaws
+  # the one the hand already has (keep_turn), so a grasp turned by 90 deg (FaceNarrowSide, Regrasp) is
+  # not turned back in the air.
+  PlaceOn.MeasureSupport:
+    ref: TopDownPose
+    alias: MeasureSupport
+    dynamic_map: {prim: support, frame_inv: scene_pose_inv, like: top, near: grasp_pose}
+    static_args:
+      in_frame: true
+      heading_axis: auto
+      copy_yaw: "${oc.select:place.free_yaw,false}"
+      keep_turn: "${oc.select:place.free_yaw,false}"
+    output_map: {pose: support_pose}
 fallbacks:
   # Route 1: the other pair of faces, on a freshly measured cube.
   Pick:
