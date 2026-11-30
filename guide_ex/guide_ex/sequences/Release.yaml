@@ -36,7 +36,19 @@ children:
     dynamic_map: {robot: robot, target_pose: over_support_pose}
     static_args: {speed: 0.2, cartesian: true}
 fallbacks:
-  MoveToPrePlace: {ref: RetryViaHome, alias: PrePlaceViaHome, resume_target: MoveToPrePlace}
+  MoveToPrePlace:
+    node_type: RecoveryNode
+    name: PrePlaceViaHome
+    level: SEQUENCE
+    dynamic_map: {robot: robot, over_support_pose: over_support_pose}
+    resume_target: MoveToPrePlace
+    max_retries: 2
+    children:
+      - {ref: MoveHome, alias: PrePlaceViaHomeToHome}
+      - ref: MoveToCartesianPose
+        alias: BackOverSupportPrePlace
+        dynamic_map: {robot: robot, target_pose: over_support_pose}
+        static_args: {speed: 0.5, cartesian: true}
   LowerOntoSupport:
     node_type: RecoveryNode
     name: LowerViaHome
