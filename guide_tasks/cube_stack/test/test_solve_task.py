@@ -221,8 +221,8 @@ def test_route_2_a_failed_move_detours_through_home(world):
 
     assert run(world).status == DemoStatus.PERFECT
     assert world.tower()
-    # Release keeps its own LowerViaHome; Pick's fallbacks are RetryViaHome (its MoveHome is ToHome).
-    assert {"LowerViaHomeToHome", "ToHome"} <= set(world.moves)
+    # Pick's and Release's fallbacks are all RetryViaHome (its MoveHome is ToHome).
+    assert "ToHome" in world.moves
 
 
 def test_route_3_a_cube_dropped_on_the_way_is_picked_up_again(world):
