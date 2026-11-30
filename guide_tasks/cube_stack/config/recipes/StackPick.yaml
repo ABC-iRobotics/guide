@@ -70,39 +70,7 @@ mode: condition
 condition_expr: holding
 false_branch: {ref: NodeException, alias: NotHolding}
 fallbacks:
-  MoveOverCube:
-    node_type: RecoveryNode
-    name: OverCubeViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverCube
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: OverCubeViaHomeToHome}
-  MoveToPreGrasp:
-    node_type: RecoveryNode
-    name: PreGraspViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverCube
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: PreGraspViaHomeToHome}
-  MoveToGrasp:
-    node_type: RecoveryNode
-    name: GraspViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverCube
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: GraspViaHomeToHome}
-  LiftCube:
-    node_type: RecoveryNode
-    name: LiftViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: CheckHolding
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: LiftViaHomeToHome}
+  MoveOverCube: {ref: RetryViaHome, alias: OverCubeViaHome, resume_target: MoveOverCube}
+  MoveToPreGrasp: {ref: RetryViaHome, alias: PreGraspViaHome, resume_target: MoveOverCube}
+  MoveToGrasp: {ref: RetryViaHome, alias: GraspViaHome, resume_target: MoveOverCube}
+  LiftCube: {ref: RetryViaHome, alias: LiftViaHome, resume_target: CheckHolding}
