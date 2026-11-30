@@ -2,11 +2,11 @@ node_type: CompositeNode
 name: PickAndPlace
 level: TASK
 children:
-  - ref: Unclutch
+  - {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
   - ref: GetTargetPose
   - ref: Pick
   - ref: Place
-  - ref: Return
+  - {ref: GoToRest, alias: Return}
 fallbacks:
   Pick:
     node_type: RecoveryNode

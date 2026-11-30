@@ -1,0 +1,38 @@
+# Go to the rest pose and stay still for `settle` s. With `release`, also go `drop` lower (which moves the
+# arm even if it already was at rest) and open the hand: the free, open start of an episode (`Unclutch`);
+# without, the stationary end of going home (`Return`).
+# A Cartesian move keeps the arm's posture: from a wrist at its limits (a failed Turn left joint 6 at 4.517
+# rad, or the rack's tilted release) the straight line to rest has no IK, so a refused MoveToRest goes home
+# in joint space and retries once. Run before StartEpisode, that detour is never recorded.
+node_type: CompositeNode
+name: GoToRest
+level: SUBTASK
+dynamic_map: {robot: robot, rest_pose: rest_pose}
+static_args:
+  release: false
+  drop: {position: [0.0, 0.0, -0.1]}
+  settle: 1.0
+children:
+  - ref: MoveToCartesianPose
+    alias: MoveToRest
+    dynamic_map: {robot: robot, target_pose: rest_pose}
+    static_args: {speed: 1.0}
+  - ref: TransformPose
+    alias: TransformUnclutchPose
+    when: ${...static_args.release}
+    dynamic_map: {r_pose: rest_pose}
+    static_args: {l_pose: "${....static_args.drop}"}
+    output_map: {pose: unclutch_pose}
+  - ref: MoveToCartesianPose
+    alias: MoveToUnclutch
+    when: ${...static_args.release}
+    dynamic_map: {robot: robot, target_pose: unclutch_pose}
+    static_args: {speed: 1.0}
+  - ref: OpenGripper
+    when: ${...static_args.release}
+  - ref: WaitForSeconds
+    alias: Settle
+    dynamic_map: {timer: robot}
+    static_args: {seconds: "${....static_args.settle}"}
+fallbacks:
+  MoveToRest: {ref: RetryViaHome, alias: RestViaHome, resume_target: MoveToRest, max_retries: 1}

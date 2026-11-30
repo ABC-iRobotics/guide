@@ -44,6 +44,24 @@
       "used_by": []
     },
     {
+      "doc": "Go to the rest pose and stay still for `settle` s. With `release`, also go `drop` lower (which moves the arm even if it already was at rest) and open the hand: the free, open start of an episode (`Unclutch`); without, the stationary end of going home (`Return`). A Cartesian move keeps the arm's posture: from a wrist at its limits (a failed Turn left joint 6 at 4.517 rad, or the rack's tilted release) the straight line to rest has no IK, so a refused MoveToRest goes home in joint space and retries once. Run before StartEpisode, that detour is never recorded.",
+      "inputs": [
+        "rest_pose",
+        "robot",
+        "${....static_args.drop}",
+        "${....static_args.settle}",
+        "${...static_args.release}"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "GoToRest",
+      "outputs": [],
+      "source": "subtasks/GoToRest.yaml",
+      "used_by": [
+        "PickAndPlace"
+      ]
+    },
+    {
       "doc": "Pick the target up from above (cube_pose): approach 10 cm over it, grasp 1 cm above its centre, close, lift 20 cm, and fail (NoGrasp) unless the fingers hold it.",
       "inputs": [
         "cube_pose",
@@ -122,36 +140,6 @@
       "source": "subtasks/PlaceOn.yaml",
       "used_by": [
         "PutOn"
-      ]
-    },
-    {
-      "doc": "Go back to the rest pose and stay still for 1 s, the stationary end of going home. A Cartesian move keeps the arm's posture: from a wrist at its limits (after Turn, or the rack's tilted release) the straight line to rest has no IK, so a refused MoveToRest goes home in joint space and retries.",
-      "inputs": [
-        "rest_pose",
-        "robot"
-      ],
-      "kind": "recipe",
-      "level": "SUBTASK",
-      "name": "Return",
-      "outputs": [],
-      "source": "subtasks/Return.yaml",
-      "used_by": [
-        "PickAndPlace"
-      ]
-    },
-    {
-      "doc": "Free the arm and open the hand at rest: to the rest pose, 10 cm down (which moves the arm even if it already was at rest), open. An attempt that broke off can leave the wrist at its limits (a failed Turn left joint 6 at 4.517 rad), where the straight line to rest has no IK and every later attempt failed here: a refused MoveToRest goes home in joint space first. Unclutch runs before StartEpisode, so the detour is never recorded.",
-      "inputs": [
-        "rest_pose",
-        "robot"
-      ],
-      "kind": "recipe",
-      "level": "SUBTASK",
-      "name": "Unclutch",
-      "outputs": [],
-      "source": "subtasks/Unclutch.yaml",
-      "used_by": [
-        "PickAndPlace"
       ]
     },
     {
@@ -238,9 +226,8 @@
       "source": "sequences/RetryViaHome.yaml",
       "used_by": [
         "CarryToSupport",
-        "Release",
-        "Return",
-        "Unclutch"
+        "GoToRest",
+        "Release"
       ]
     },
     {
@@ -387,12 +374,11 @@
       "source": "steps/manipulation/cartesian_move.py",
       "used_by": [
         "CarryToSupport",
+        "GoToRest",
         "Pick",
         "Place",
         "Release",
-        "RetreatViaRest",
-        "Return",
-        "Unclutch"
+        "RetreatViaRest"
       ]
     },
     {
@@ -436,10 +422,10 @@
       "outputs": [],
       "source": "steps/OpenGripper.yaml",
       "used_by": [
+        "GoToRest",
         "PickRecovery",
         "Place",
-        "Release",
-        "Unclutch"
+        "Release"
       ]
     },
     {
@@ -722,11 +708,11 @@
       "used_by": [
         "CarryToSupport",
         "GetTargetPose",
+        "GoToRest",
         "Pick",
         "PickRecovery",
         "Place",
-        "Release",
-        "Unclutch"
+        "Release"
       ]
     },
     {
@@ -742,12 +728,11 @@
       "source": "utility/wait.py",
       "used_by": [
         "CameraHold",
+        "GoToRest",
         "Pick",
         "PickRecovery",
         "Place",
-        "Release",
-        "Return",
-        "Unclutch"
+        "Release"
       ]
     }
   ]
