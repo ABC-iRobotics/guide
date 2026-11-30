@@ -62,12 +62,4 @@ mode: condition
 condition_expr: holding
 false_branch: {ref: NodeException, alias: DroppedInTransit}
 fallbacks:
-  MoveOverSupport:
-    node_type: RecoveryNode
-    name: CarryViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverSupport
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: CarryViaHomeToHome}
+  MoveOverSupport: {ref: RetryViaHome, alias: CarryViaHome, resume_target: MoveOverSupport}

@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation as R
 from guide_ex.core.composite_node import RecoveryNode
 from guide_ex.core.states import Layer
 from guide_ex.recipe import RecipeError, load
-from guide_ex.recipe.registry import LIBRARY
+from guide_ex.recipe.registry import LIBRARY, read_spec
 
 FIG3 = Path(__file__).parent / "data" / "fig3_pick_and_place.yaml"
 VALUES = {  # what the library interpolates (see CATALOGUE.md's inputs)
@@ -36,7 +36,9 @@ def test_the_papers_fig3_loads_verbatim():
 
 @pytest.mark.parametrize("path", sorted(p for folder in LIBRARY for p in folder.rglob("*.yaml")), ids=lambda p: p.stem)
 def test_every_library_recipe_loads_at_the_level_of_its_folder(path):
-    node = load(path, values=VALUES)
+    spec = read_spec(path)
+    caller_resumes = spec.get("node_type") == "RecoveryNode" and "resume_target" not in spec  # RetryViaHome
+    node = load({"ref": path.stem, "resume_target": "Probe"} if caller_resumes else path, values=VALUES)
 
     assert node.level == Layer[path.parent.name.removesuffix("s").upper()]  # steps/ -> STEP, utility/ -> UTILITY
 

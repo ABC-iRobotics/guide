@@ -27,12 +27,4 @@ children:
     dynamic_map: {timer: robot}
     static_args: {seconds: 0.5}
 fallbacks:
-  MoveToRest:
-    node_type: RecoveryNode
-    name: UnclutchViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveToRest
-    max_retries: 1
-    children:
-      - {ref: MoveHome, alias: UnclutchViaHomeToHome}
+  MoveToRest: {ref: RetryViaHome, alias: UnclutchViaHome, resume_target: MoveToRest, max_retries: 1}

@@ -38,12 +38,4 @@ fallbacks:
         alias: BackOverSupport
         dynamic_map: {robot: robot, target_pose: over_support_pose}
         static_args: {speed: 0.5, cartesian: true}
-  RetreatFromTower:
-    node_type: RecoveryNode
-    name: RetreatViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: RetreatFromTower
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: RetreatViaHomeToHome}
+  RetreatFromTower: {ref: RetryViaHome, alias: RetreatViaHome, resume_target: RetreatFromTower}

@@ -1,0 +1,10 @@
+# Recover a refused move by going home in joint space, then retry it: the caller names the move to retry
+# (`resume_target`, a sibling of the failed child) and may lower `max_retries`. Home is the one well-posed
+# 7-DoF start, so a Cartesian move refused from a wrist at its limits usually has IK again from there.
+node_type: RecoveryNode
+name: RetryViaHome
+level: SEQUENCE
+dynamic_map: {robot: robot}
+max_retries: 2
+children:
+  - {ref: MoveHome, alias: ToHome}

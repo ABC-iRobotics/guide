@@ -227,6 +227,23 @@
       ]
     },
     {
+      "doc": "Recover a refused move by going home in joint space, then retry it: the caller names the move to retry (`resume_target`, a sibling of the failed child) and may lower `max_retries`. Home is the one well-posed 7-DoF start, so a Cartesian move refused from a wrist at its limits usually has IK again from there.",
+      "inputs": [
+        "robot"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "RetryViaHome",
+      "outputs": [],
+      "source": "sequences/RetryViaHome.yaml",
+      "used_by": [
+        "CarryToSupport",
+        "Release",
+        "Return",
+        "Unclutch"
+      ]
+    },
+    {
       "doc": "Ask the scene whether the task is done: task_success (StopEpisode saves on it) and task_reason.",
       "inputs": [
         "robot",
@@ -350,10 +367,8 @@
       "outputs": [],
       "source": "steps/MoveHome.yaml",
       "used_by": [
-        "CarryToSupport",
         "Release",
-        "Return",
-        "Unclutch"
+        "RetryViaHome"
       ]
     },
     {
