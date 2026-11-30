@@ -214,7 +214,7 @@ reports `PERFECT`.
 Construct → `execute(context)` → `ExecutionResult` → discard. `block_bin` builds the whole tree
 inside `solveTask()` for every episode; nothing persists between episodes, nothing runs
 asynchronously, and there is no shutdown hook. A node instance may appear in two places of the
-same tree (block_bin reuses its `GetTargetPose` sequence inside `PickRecovery`) because `run()`
+same tree (block_bin reuses its `TopDownPose` sequence inside `RegraspTurned`) because `run()`
 keeps no state between calls.
 
 `overrides` replaces nodes by dotted path after construction — `{"Pick.MoveToCube": other}`
