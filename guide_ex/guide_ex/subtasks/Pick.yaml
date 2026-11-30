@@ -24,10 +24,11 @@ children:
     dynamic_map: {r_pose: cube_pose}
     static_args: {l_pose: "${....static_args.approach}"}
     output_map: {pose: cube_approach_pose}
+  # The grasp hover ends precise (the descent starts from it); the approach is free space, so perturbed.
   - ref: MoveToCartesianPose
     alias: MoveToCubeApproach
     dynamic_map: {robot: robot, target_pose: cube_approach_pose}
-    static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
+    static_args: {speed: 0.5, cartesian: true, perturb: true}
   - ref: TransformPose
     alias: TransformCubeGraspPose
     dynamic_map: {r_pose: cube_pose}
@@ -52,7 +53,7 @@ children:
   - ref: MoveToCartesianPose
     alias: MoveToCubeRetreat
     dynamic_map: {robot: robot, target_pose: cube_retreat_pose}
-    static_args: {speed: 0.5, cartesian: true, perturb: true}
+    static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
   - ref: IsPrimClashing
     alias: CheckClash
     dynamic_map:
