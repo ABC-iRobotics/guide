@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.spatial.transform import Rotation as R
 
 from guide_core.types.geometry import Point, Pose, Transform
 from guide_ex.core import events
@@ -166,3 +167,55 @@ class MissPose(BaseNode):
         events.emit(f"miss:{events.where(self.name)}" + (f":{key}" if key else ""))
         return ExecutionResult(status=DemoStatus.PERFECT, outputs={
             "pose": Pose(position=Point.from_numpy(goal + offset), orientation=pose.orientation)})
+
+
+@node()
+class FaceNarrowSide(BaseNode):
+    """
+    A top-down grasp near an obstacle, turned about the vertical (in steps of 2 pi / symmetry, the
+    grasped object's symmetry) so the hand's narrow side faces the obstacle: the pose's own x axis
+    (the fingers' free axis) points at it and the fingers close tangentially, the hand's 20 cm body
+    along y kept clear of it. A cube that fell next to the tower is then re-picked without touching
+    the tower. Farther than `near` (horizontally) the pose comes back unchanged.
+    """
+
+    level = Layer.UTILITY
+
+    def __init__(self, alias=None, dynamic_map=None, static_args=None, output_map=None):
+        super().__init__("FaceNarrowSide", alias, dynamic_map, static_args, output_map)
+
+    def run(self, pose: Pose, obstacle: Pose, near: float = 0.15, symmetry: int = 4,
+            q7_home: float = np.pi / 4, q7_limit: float = 2.8) -> ExecutionResult:
+        """
+        Args:
+            pose (Pose): The grasp, in the robot base frame, same frame as `obstacle` (z up).
+            obstacle (Pose): What to keep clear of (its centre).
+            near (float): Metres: farther than this the grasp is not turned.
+            symmetry (int): Turns allowed: multiples of 2 pi / symmetry.
+            q7_home (float): Joint 7 at hand yaw 0 and q1 = 0 (FR3 home: pi/4).
+            q7_limit (float): Largest |q7| allowed (FR3: 2.8973, less a margin).
+        Returns:
+            ExecutionResult: outputs `pose`.
+        """
+        p = pose.position.to_numpy()
+        d = obstacle.position.to_numpy()[:2] - p[:2]
+        dist = np.linalg.norm(d)
+        if dist > near or dist < 1e-6:
+            return ExecutionResult(status=DemoStatus.PERFECT, outputs={"pose": pose})
+
+        def turned(k):
+            return R.from_euler("z", 2 * np.pi * k / symmetry) * pose.orientation.rot
+
+        def facing(k):  # |cos| between the hand's x (horizontal part) and the way to the obstacle
+            x = turned(k).as_matrix()[:2, 0]
+            return abs(x @ d) / (np.linalg.norm(x) * dist + 1e-9)
+
+        def q7(k):  # joint 7 for a down-pointing hand: q7_home + q1 - yaw of the hand's x (pose in the base frame)
+            x = turned(k).as_matrix()[:2, 0]
+            a = np.arctan2(p[1], p[0]) - np.arctan2(x[1], x[0])
+            return abs(q7_home + (a + np.pi) % (2 * np.pi) - np.pi)
+
+        # Two turns 180 deg apart face it equally: take one joint 7 can reach, then the smaller turn.
+        k = max(range(symmetry), key=lambda k: (round(facing(k), 3), q7(k) <= q7_limit,
+                                                -min(k, symmetry - k), -q7(k)))
+        return ExecutionResult(status=DemoStatus.PERFECT, outputs={"pose": Pose.from_numpy(p, turned(k))})

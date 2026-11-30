@@ -225,7 +225,7 @@
       ]
     },
     {
-      "doc": "A prim's pose (prim) as a top-down grasp (pose): measured, with `in_frame` taken into the frame whose inverse is frame_inv (the caller maps it), its tilt dropped about `heading_axis` (\"auto\": its flattest axis, for an object that may lie on any face), its yaw reduced by `symmetry` identical sides, then turned by `grip` (default: the gripper facing down).",
+      "doc": "A prim's pose (prim) as a top-down grasp (pose): measured, with `in_frame` taken into the frame whose inverse is frame_inv (the caller maps it), its tilt dropped about `heading_axis` (\"auto\": its flattest axis, for an object that may lie on any face), its yaw reduced by `symmetry` identical sides, then turned by `grip` (default: the gripper facing down). Off by default: `copy_yaw` takes another prim's yaw (like), `keep_turn` the equivalent yaw nearest a pose's (near); the caller maps like / near.",
       "inputs": [
         "prim",
         "robot",
@@ -234,7 +234,9 @@
         "${....static_args.grip}",
         "${....static_args.heading_axis}",
         "${....static_args.symmetry}",
-        "${...static_args.in_frame}"
+        "${...static_args.copy_yaw}",
+        "${...static_args.in_frame}",
+        "${...static_args.keep_turn}"
       ],
       "kind": "recipe",
       "level": "SEQUENCE",
@@ -480,6 +482,43 @@
       "used_by": []
     },
     {
+      "doc": "Give `pose` the base-Z rotation of `like` (its flattest axis' heading, as ProjectRotationToBaseZ \"auto\"), keeping `pose`'s position: e.g. a support's place target turned to the held object, so it is set down at whatever yaw it is held and the wrist need not turn while carrying.",
+      "inputs": [
+        "pose",
+        "like"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "CopyYaw",
+      "outputs": [
+        "pose",
+        "yaw"
+      ],
+      "source": "utility/rotation.py",
+      "used_by": [
+        "TopDownPose"
+      ]
+    },
+    {
+      "doc": "A top-down grasp near an obstacle, turned about the vertical (in steps of 2 pi / symmetry, the grasped object's symmetry) so the hand's narrow side faces the obstacle: the pose's own x axis (the fingers' free axis) points at it and the fingers close tangentially, the hand's 20 cm body along y kept clear of it. A cube that fell next to the tower is then re-picked without touching the tower. Farther than `near` (horizontally) the pose comes back unchanged.",
+      "inputs": [
+        "pose",
+        "obstacle",
+        "near=0.15",
+        "symmetry=4",
+        "q7_home=0.7853981633974483",
+        "q7_limit=2.8"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "FaceNarrowSide",
+      "outputs": [
+        "pose"
+      ],
+      "source": "utility/pose.py",
+      "used_by": []
+    },
+    {
       "doc": "``items[index + shift]``: pick from a list by an index another node computed.",
       "inputs": [
         "items",
@@ -531,6 +570,20 @@
       ]
     },
     {
+      "doc": "Fails once `value` falls below the highest it reached since the node was built (one episode's tree): a count that may only grow, e.g. the cubes standing in a tower, which drops only when the tower is knocked over.",
+      "inputs": [
+        "value"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "NoDrop",
+      "outputs": [
+        "peak"
+      ],
+      "source": "utility/collection.py",
+      "used_by": []
+    },
+    {
       "doc": "",
       "inputs": [
         "**kwargs"
@@ -568,7 +621,10 @@
       "inputs": [
         "pose",
         "symmetry=1",
-        "heading_axis='x'"
+        "heading_axis='x'",
+        "near=None",
+        "q7_home=0.7853981633974483",
+        "q7_limit=2.8"
       ],
       "kind": "leaf",
       "level": "UTILITY",

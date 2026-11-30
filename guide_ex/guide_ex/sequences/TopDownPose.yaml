@@ -1,7 +1,8 @@
 # A prim's pose (prim) as a top-down grasp (pose): measured, with `in_frame` taken into the frame whose
 # inverse is frame_inv (the caller maps it), its tilt dropped about `heading_axis` ("auto": its flattest
 # axis, for an object that may lie on any face), its yaw reduced by `symmetry` identical sides, then
-# turned by `grip` (default: the gripper facing down).
+# turned by `grip` (default: the gripper facing down). Off by default: `copy_yaw` takes another prim's
+# yaw (like), `keep_turn` the equivalent yaw nearest a pose's (near); the caller maps like / near.
 node_type: CompositeNode
 name: TopDownPose
 level: SEQUENCE
@@ -10,6 +11,8 @@ static_args:
   in_frame: false
   heading_axis: x
   symmetry: 4
+  copy_yaw: false
+  keep_turn: false
   grip: {orientation: {euler: ['x', 3.141592653589793]}}
 children:
   - ref: GetPrimPose
@@ -27,10 +30,36 @@ children:
     dynamic_map: {pose: pose}
     static_args: {heading_axis: "${....static_args.heading_axis}"}
     output_map: {pose: pose}
+  # copy_yaw: the yaw of another prim (like, the caller maps it), not prim's own; e.g. a support's place
+  # target turned to the held object, so the wrist need not turn. `like` is taken into frame_inv's frame,
+  # so copy_yaw needs in_frame.
+  - ref: GetPrimPose
+    alias: GetLikePose
+    when: ${...static_args.copy_yaw}
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: like}
+    output_map: {pose: like_pose}
+  - ref: TransformPose
+    alias: LikeInFrame
+    when: ${...static_args.copy_yaw}
+    dynamic_map: {l_pose: frame_inv, r_pose: like_pose}
+    output_map: {pose: like_pose}
+  - ref: CopyYaw
+    alias: CopyYaw
+    when: ${...static_args.copy_yaw}
+    dynamic_map: {pose: pose, like: like_pose}
+    output_map: {pose: pose}
   # Identical sides: the smallest equivalent wrist turn.
   - ref: ReduceRotationToSymmetry
     alias: Symmetrise
     dynamic_map: {pose: pose}
+    static_args: {symmetry: "${....static_args.symmetry}"}
+    output_map: {pose: pose}
+  # keep_turn: of the equivalent yaws, the one nearest near's (the caller maps it) that joint 7 can reach;
+  # e.g. the hand's grasp pose, so a carried object is not turned back in the air.
+  - ref: ReduceRotationToSymmetry
+    alias: KeepTurn
+    when: ${...static_args.keep_turn}
+    dynamic_map: {pose: pose, near: near}
     static_args: {symmetry: "${....static_args.symmetry}"}
     output_map: {pose: pose}
   - ref: TransformPose
