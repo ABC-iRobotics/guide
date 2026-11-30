@@ -38,6 +38,7 @@ class World:
         self.misses = self.slips = self.slides = 0
         self.failing_moves = []
         self.prompts, self.moves, self.saved = [], [], None
+        self.yaws = []  # (move, heading of the hand's x in degrees)
         self.scattered = 0  # cubes let go of from height
 
     def landing(self, cube, x, y):
@@ -72,6 +73,8 @@ def world(monkeypatch):
 
     def move(self, robot, target_pose, speed=1.0, cartesian=False, perturb=False, precise_end=True, jitter=None, aim=False):
         w.moves.append(self.name)
+        x = target_pose.orientation.to_scipy().as_matrix()[:2, 0]
+        w.yaws.append((self.name, round(float(np.degrees(np.arctan2(x[1], x[0]))) % 360, 3)))
         if self.name in w.failing_moves:
             w.failing_moves.remove(self.name)
             return ExecutionResult(DemoStatus.FAILURE, error_message="no path")
@@ -193,6 +196,11 @@ def test_route_1_a_missed_grasp_is_regrasped(world):
 
     assert run(world).status == DemoStatus.PERFECT
     assert world.tower() and world.moves.count("MoveToGrasp") == 4
+    # the regrasp turns the hand 90 deg; the carry keeps that turn (place.free_yaw): no wrist turn in the air
+    assert len({y for n, y in world.yaws if n == "MoveToGrasp"}) == 2
+    for i, (n, y) in enumerate(world.yaws):
+        if n == "MoveOverSupport":
+            assert y == next(g for m, g in reversed(world.yaws[:i]) if m == "MoveToGrasp")
 
 
 def test_route_2_a_failed_move_detours_through_home(world):
@@ -319,3 +327,52 @@ def test_scenarios_replace_a_failing_layout_and_redraw_a_failing_trajectory(monk
     lines = (tmp_path / "set.provenance.jsonl").read_text().splitlines()
     assert [json.loads(line)["saved"] for line in lines] == [False, True, True, False, True]
     assert not st._generating.locked()
+
+
+@pytest.mark.parametrize("name", ["flawless", "light_fail", "hard_fail"])
+def test_each_stacking_recipe_still_builds_the_tower(world, name):
+    """Every miss of the recipe on (p = 1), recoveries off but Regrasp (scenario mode): a first grasp
+    closes on air and is regrasped, a first release is picked again, and the tower stands."""
+    drawn = plan(COLOURS)
+    v = st.variant(name)
+    m = {k: {**x, "p": 1.0} for k, x in v["miss"].items()}
+    tree = st.build_tree(ROBOT, drawn, miss={**m, "seed": 3}, stacked=v.get("tower", {}).get("stacked"), tilt=0.05)
+    tree = st.without_recoveries(tree, keep=("Pick",) if m else ())
+
+    assert tree.execute(st.episode_context(ROBOT, "/Sim_0", 0, drawn)).status == DemoStatus.PERFECT
+    assert world.tower() and world.saved is True
+    if "place" in m:  # misplaced cubes are picked again
+        assert world.moves.count("MoveToGrasp") > len(ORDER) - 1
+
+
+def test_planned_misses_draw_distinct_cells_keyed_on_the_right_cube():
+    v = st.variant("retry")
+    for seed in range(50):
+        miss, cells = st.planned_misses(v, ORDER, np.random.default_rng(seed))
+        assert 1 <= len(cells) <= 3 and len(set(cells)) == len(cells)
+        for cell in cells:
+            stage, i = cell.split("@")
+            for target, spec in v["stages"][stage].items():
+                key = ORDER[int(i)] if target in st.PICK_TARGETS else ORDER[int(i) - 1]
+                assert miss[target]["at"][key] == spec
+        assert sum(len(t["at"]) for t in miss.values()) == sum(len(v["stages"][c.split("@")[0]]) for c in cells)
+
+
+def test_retry_mixed_draws_noise_only_episodes_and_no_aim_misses():
+    v = st.variant("retry_mixed")
+    counts = [len(st.planned_misses(v, ORDER, np.random.default_rng(s))[1]) for s in range(400)]
+    assert min(counts) == 0 and max(counts) == 3 and 0.3 < counts.count(0) / 400 < 0.5
+    assert not {"pick_aim", "place_aim"} & set(v["stages"])
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_a_retry_episode_recovers_from_its_failures_and_builds_the_tower(world, seed):
+    drawn = plan(COLOURS)
+    v = st.variant("retry")
+    v["failures"] = {"counts": [3], "weights": [1.0]}
+    miss, cells = st.planned_misses(v, drawn["order"], np.random.default_rng(seed))
+    tree = st.build_tree(ROBOT, drawn, miss={**miss, "seed": seed}, stacked=v["tower"]["stacked"])
+    tree = st.without_recoveries(tree, keep=("Pick",))
+
+    assert tree.execute(st.episode_context(ROBOT, "/Sim_0", 0, drawn)).status == DemoStatus.PERFECT, cells
+    assert world.tower() and world.saved is True
