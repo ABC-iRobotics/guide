@@ -1,4 +1,5 @@
 import omni.graph.core as og
+import omni.usd
 from isaacsim.core.api.robots import Robot
 from isaacsim.core.utils.types import ArticulationAction
 
@@ -200,6 +201,24 @@ def _set_rgb_encoding(graph_path: str, encoding: str) -> None:
         raise RuntimeError(f"'{attribute_path}' kept '{written}' after being set to '{encoding}'.")
 
 
+def _clear_tick_rate(camera_prim: str) -> None:
+    """Make a camera tick with the render loop, like a camera with no tick rate.
+
+    NVIDIA's RealSense D455 asset (the wrist camera) authors ``omni:sensor:tickRate =
+    90`` on its cameras; a plain camera has no tick rate and ticks once per rendered
+    frame (60 Hz). With the two rates mixed, Isaac 6.0's rgb_h264 path published one
+    camera's image on another camera's topic (2026-11-30, one bag: 328 of 2297 cam_wrist
+    messages were cam_top images, 40 of 1531 cam_top messages were the wrist frame one
+    90 Hz tick earlier; ~2-3% of cam_base frames in some eval runs). Every packet is an
+    IDR frame, so the stray image decodes cleanly and nothing downstream can tell.
+    Blocking the value removes the mix: all cameras then tick at 60 Hz, 0 copies.
+    """
+    prim = omni.usd.get_context().get_stage().GetPrimAtPath(camera_prim)
+    attribute = prim.GetAttribute("omni:sensor:tickRate") if prim.IsValid() else None
+    if attribute and attribute.HasAuthoredValue():
+        attribute.Block()
+
+
 def _set_publish_rate(graph_path: str, frame_skip: int, rgb: bool) -> None:
     """Publish one camera message every ``frame_skip + 1`` rendered frames.
 
@@ -288,6 +307,7 @@ def _cmd_create_camera(
     cp._depth_pub = False
 
     print("Creating camera")
+    _clear_tick_rate(camera_path)
     _finalize_graph(cp)
     # The graph is built with the node's own 1280x720 default until this runs.
     _set_render_resolution(cp._og_path, width, height)
