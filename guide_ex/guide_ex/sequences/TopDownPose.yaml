@@ -1,0 +1,40 @@
+# A prim's pose (prim) as a top-down grasp (pose): measured, with `in_frame` taken into the frame whose
+# inverse is frame_inv (the caller maps it), its tilt dropped about `heading_axis` ("auto": its flattest
+# axis, for an object that may lie on any face), its yaw reduced by `symmetry` identical sides, then
+# turned by `grip` (default: the gripper facing down).
+node_type: CompositeNode
+name: TopDownPose
+level: SEQUENCE
+dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim: prim}
+static_args:
+  in_frame: false
+  heading_axis: x
+  symmetry: 4
+  grip: {orientation: {euler: ['x', 3.141592653589793]}}
+children:
+  - ref: GetPrimPose
+    alias: GetPose
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: prim}
+    output_map: {pose: pose}
+  - ref: TransformPose
+    alias: InFrame
+    when: ${...static_args.in_frame}
+    dynamic_map: {l_pose: frame_inv, r_pose: pose}
+    output_map: {pose: pose}
+  # A pure base-Z turn, so the grasp comes straight down instead of tilting with the object.
+  - ref: ProjectRotationToBaseZ
+    alias: Flatten
+    dynamic_map: {pose: pose}
+    static_args: {heading_axis: "${....static_args.heading_axis}"}
+    output_map: {pose: pose}
+  # Identical sides: the smallest equivalent wrist turn.
+  - ref: ReduceRotationToSymmetry
+    alias: Symmetrise
+    dynamic_map: {pose: pose}
+    static_args: {symmetry: "${....static_args.symmetry}"}
+    output_map: {pose: pose}
+  - ref: TransformPose
+    alias: GripperDown
+    dynamic_map: {l_pose: pose}
+    static_args: {r_pose: "${....static_args.grip}"}
+    output_map: {pose: pose}

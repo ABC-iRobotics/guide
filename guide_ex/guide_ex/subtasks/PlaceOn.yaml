@@ -1,6 +1,7 @@
-# Place what is held on a support (support): announce the subtask (place), carry it over, release it.
+# Place what is held on a support (support): announce the subtask (place), measure the support in the
+# scene ("auto": a support that fell may lie on any face), carry it over, release it.
 node_type: CompositeNode
-name: Place
+name: PlaceOn
 level: SUBTASK
 dynamic_map:
   robot: robot
@@ -16,5 +17,10 @@ children:
   - ref: SetPrompt
     alias: AnnouncePlace
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: place}
+  - ref: TopDownPose
+    alias: MeasureSupport
+    dynamic_map: {prim: support, frame_inv: scene_pose_inv}
+    static_args: {in_frame: true, heading_axis: auto}
+    output_map: {pose: support_pose}
   - ref: CarryToSupport
   - ref: Release

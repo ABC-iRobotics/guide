@@ -1,6 +1,6 @@
-# Carry what is held (top) over the support: measure the support now (it may have been nudged), go
-# 10 cm over where the cube will rest, and fail (DroppedInTransit) unless it is still in the fingers.
-# A failed move detours through the home joints first.
+# Carry what is held (top) over the support's top-down pose (support_pose, measured just before: the
+# support may have been nudged): go 10 cm over where the cube will rest, and fail (DroppedInTransit)
+# unless it is still in the fingers. A failed move detours through the home joints first.
 node_type: CompositeNode
 name: CarryToSupport
 level: SEQUENCE
@@ -9,35 +9,9 @@ dynamic_map:
   sim_namespace: sim_namespace
   scene_namespace: scene_namespace
   robot_prim: robot_prim
-  scene_pose_inv: scene_pose_inv
   top: top
-  support: support
+  support_pose: support_pose
 children:
-  - ref: GetPrimPose
-    alias: GetSupportPose
-    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: support}
-    output_map: {pose: support_pose}
-  - ref: TransformPose
-    alias: SupportInScene
-    dynamic_map: {l_pose: scene_pose_inv, r_pose: support_pose}
-    output_map: {pose: support_pose}
-  # "auto": a support that fell may lie on any face; take its flattest axis.
-  - ref: ProjectRotationToBaseZ
-    alias: FlattenSupport
-    dynamic_map: {pose: support_pose}
-    static_args: {heading_axis: auto}
-    output_map: {pose: support_pose}
-  - ref: ReduceRotationToSymmetry
-    alias: MinimizeSupportTurn
-    dynamic_map: {pose: support_pose}
-    static_args: {symmetry: 4}
-    output_map: {pose: support_pose}
-  - ref: TransformPose
-    alias: SupportGripperDown
-    dynamic_map: {l_pose: support_pose}
-    static_args:
-      r_pose: {orientation: {euler: ['x', 3.141592653589793]}}
-    output_map: {pose: support_pose}
   # 0.1665 m: the release height (0.0665, see Release) plus 10 cm, so the carried cube clears the tower.
   - ref: TransformPose
     alias: OverSupportPose

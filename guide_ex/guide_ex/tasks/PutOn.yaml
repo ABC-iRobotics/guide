@@ -1,7 +1,7 @@
 # Put the target (top, once held) on a support (support): announce the pick, locate the target as a
 # top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`).
 # No recording: the episode around it is the task's. A task fits the grasp to its object by overriding
-# GetTargetPose's TransformCubePoseForGripper, Pick's CloseGripper and Place's CarryToSupport.SupportGripperDown.
+# GetTargetPose.GripperDown, Pick.CloseGripper and PlaceOn.MeasureSupport.GripperDown.
 node_type: CompositeNode
 name: PutOn
 level: TASK
@@ -23,6 +23,6 @@ children:
   - ref: SetPrompt
     alias: AnnouncePick
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: pick}
-  - ref: GetTargetPose
+  - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
   - ref: Pick
   - ref: PlaceOn

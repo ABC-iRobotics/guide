@@ -17,7 +17,7 @@ children:
   - {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
   # The episode starts once the arm is unclutched at rest, not at randomization.
   - ref: StartEpisode
-  - ref: GetTargetPose
+  - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
   - ref: CameraHold
   - ref: Pick
   - ref: Place

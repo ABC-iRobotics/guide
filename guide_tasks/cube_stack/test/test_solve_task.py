@@ -179,10 +179,10 @@ def test_the_layers_are_guide_exs():
     walk(root)
     L = Layer
     assert {k: found[k] for k in ("StackingDemonstration", "BuildTower", "NextCube", "PutOn", "Pick",
-                                  "Place", "Regrasp", "RepickDropped", "Finish", "GoHome", "LocateCube",
+                                  "PlaceOn", "Regrasp", "RepickDropped", "Finish", "GoHome", "LocateCube",
                                   "CarryToSupport", "Release")} == {
         "StackingDemonstration": L.PROCEDURE, "BuildTower": L.PROCEDURE, "NextCube": L.TASK,
-        "PutOn": L.TASK, "Pick": L.SUBTASK, "Place": L.SUBTASK, "Regrasp": L.SUBTASK,
+        "PutOn": L.TASK, "Pick": L.SUBTASK, "PlaceOn": L.SUBTASK, "Regrasp": L.SUBTASK,
         "RepickDropped": L.SUBTASK, "Finish": L.TASK, "GoHome": L.SUBTASK, "LocateCube": L.SEQUENCE,
         "CarryToSupport": L.SEQUENCE, "Release": L.SEQUENCE,
     }

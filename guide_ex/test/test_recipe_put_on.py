@@ -21,18 +21,18 @@ children:
   - ref: CheckSuccess
   - ref: StopEpisode
 overrides:
-  PutOn.GetTargetPose.TransformCubePoseForGripper:
+  PutOn.GetTargetPose.GripperDown:
     ref: TransformPose
-    alias: TransformCubePoseForGripper
-    dynamic_map: {l_pose: cube_pose}
+    alias: GripperDown
+    dynamic_map: {l_pose: pose}
     static_args: {r_pose: {position: [-0.05, 0.0, 0.03], orientation: {euler: [xz, 3.141592653589793, 1.5707963267948966]}}}
-    output_map: {pose: cube_pose}
-  PutOn.Place.CarryToSupport.SupportGripperDown:
+    output_map: {pose: pose}
+  PutOn.PlaceOn.MeasureSupport.GripperDown:
     ref: TransformPose
-    alias: SupportGripperDown
-    dynamic_map: {l_pose: support_pose}
+    alias: GripperDown
+    dynamic_map: {l_pose: pose}
     static_args: {r_pose: {position: [0.0, 0.0, 0.02]}}
-    output_map: {pose: support_pose}
+    output_map: {pose: pose}
   PutOn.Pick.CloseGripper:
     ref: SetGripperState
     alias: CloseGripper
@@ -44,7 +44,7 @@ overrides:
 def test_put_on_announces_locates_picks_and_places_on():
     tree = load(PUT_ON, values=VALUES)
     assert (tree.name, tree.level) == ("PutOn", Layer.TASK)
-    assert [c.name for c in tree.children] == ["AnnouncePick", "GetTargetPose", "Pick", "Place"]
+    assert [c.name for c in tree.children] == ["AnnouncePick", "GetTargetPose", "Pick", "PlaceOn"]
     assert tree.children[0].dynamic_map["subtask"] == "pick"
     assert {"target", "top", "support", "pick", "place", "scene_pose_inv", "rest_pose"} <= set(tree.dynamic_map)
 
@@ -53,10 +53,10 @@ def test_a_task_overrides_the_grasp_through_put_on(tmp_path):  # the shape guide
     (tmp_path / "Episode.yaml").write_text(EPISODE)
     tree = load(tmp_path / "Episode.yaml", values=VALUES, search_paths=[tmp_path])
     put_on = next(c for c in tree.children if c.name == "PutOn")
-    grasp = next(c for c in put_on.children[1].children if c.name == "TransformCubePoseForGripper")
+    grasp = next(c for c in put_on.children[1].children if c.name == "GripperDown")
     np.testing.assert_allclose(grasp.static_args["r_pose"].position.to_numpy(), [-0.05, 0.0, 0.03])
     close = next(c for c in put_on.children[2].children if c.name == "CloseGripper")
     assert close.static_args["gripper_goal_pos"] == {"fr3_finger_joint1": 0.0}
-    carry = next(c for c in put_on.children[3].children if c.name == "CarryToSupport")
-    down = next(c for c in carry.children if c.name == "SupportGripperDown")
+    measure = next(c for c in put_on.children[3].children if c.name == "MeasureSupport")
+    down = next(c for c in measure.children if c.name == "GripperDown")
     np.testing.assert_allclose(down.static_args["r_pose"].position.to_numpy(), [0.0, 0.0, 0.02])

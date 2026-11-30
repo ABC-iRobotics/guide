@@ -28,7 +28,7 @@ children:
   - ref: SetPrompt
     alias: AnnounceTask
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, task: task_prompt, subtask: pick}
-  - ref: LocateCube
+  - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
   - ref: StackPick
   - ref: PlaceOn
 fallbacks:
@@ -43,7 +43,7 @@ fallbacks:
     children:
       - {ref: OpenGripper, alias: OpenForRegrasp}
       - {ref: WaitForSeconds, alias: OpenForRegraspSettle, static_args: {seconds: 1.0}}
-      - ref: LocateCube
+      - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
       - ref: TransformPose
         alias: TurnGrasp
         dynamic_map: {l_pose: cube_pose}
@@ -52,7 +52,7 @@ fallbacks:
         output_map: {pose: cube_pose}
   # Route 3: the cube did not get to the tower. Set it down where it was picked (opening anywhere
   # else drops it from height), then pick it up again from wherever it is.
-  Place:
+  PlaceOn:
     node_type: RecoveryNode
     name: RepickDropped
     level: SUBTASK
@@ -77,4 +77,4 @@ fallbacks:
       - {ref: OpenGripper, alias: OpenForRepick}
       - {ref: WaitForSeconds, alias: OpenForRepickSettle, static_args: {seconds: 1.0}}
       - {ref: MoveToCartesianPose, alias: LeaveCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.2, cartesian: true}}
-      - ref: LocateCube
+      - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}

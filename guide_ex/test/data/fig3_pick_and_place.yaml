@@ -3,7 +3,7 @@ name: PickAndPlace
 level: TASK
 children:
   - {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
-  - ref: GetTargetPose
+  - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
   - ref: Pick
   - ref: Place
   - {ref: GoToRest, alias: Return}
@@ -14,7 +14,7 @@ fallbacks:
     level: SUBTASK
     resume_target: Pick
     children:
-      - ref: GetTargetPose
+      - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
       - ref: OpenGripper
         alias: OpenGripperRecovery
       - ref: TransformPose

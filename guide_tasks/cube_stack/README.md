@@ -52,7 +52,7 @@ and the subtask (`Pick up the red cube.`) as language annotations (see [Dataset]
 ## Tree
 
 Written as GUIDE-EX recipes in `config/recipes/` (`Episode.yaml`, the root, down to
-`StackPick.yaml` and `LocateCube.yaml`) on guide_ex's library (`PlaceOn` with `CarryToSupport` and
+`StackPick.yaml`) on guide_ex's library (`TopDownPose`, `PlaceOn` with `CarryToSupport` and
 `Release`, and the gripper, home and recording presets), and loaded by `solve_task.py`. Its
 leaves are reusable GUIDE-EX nodes; nothing in them is specific to cubes or towers.
 Its layers are GUIDE-EX's: the procedure stacks the cubes, each placement is a TASK (one
@@ -71,11 +71,11 @@ StackingDemonstration (PROCEDURE "Stack the cubes.", condition: not done)
                    GoHome (SUBTASK "Return home."), CheckSuccess, StopEpisode
          else -> PutOn (TASK "Put the red cube on the blue cube.")
                    NextTop, NextSupport, NextTask, ... (GetItem: order[built], ...)
-                   AnnounceTask (task + pick), LocateCube (SEQUENCE)
+                   AnnounceTask (task + pick), LocateCube (TopDownPose SEQUENCE)
                    Pick (SUBTASK "Pick up the red cube.")
-                   Place (SUBTASK "Place it on the blue cube."):
-                     CarryToSupport, Release (SEQUENCE)
-                   recoveries: Regrasp (Pick), RepickDropped "Set it down." (Place)
+                   PlaceOn (SUBTASK "Place it on the blue cube."):
+                     MeasureSupport (TopDownPose), CarryToSupport, Release (SEQUENCE)
+                   recoveries: Regrasp (Pick), RepickDropped "Set it down." (PlaceOn)
 ```
 
 A loop of TASKs is the procedure's own work, so `BuildTower` is a PROCEDURE-level branch

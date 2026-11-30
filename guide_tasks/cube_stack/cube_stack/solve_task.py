@@ -19,10 +19,10 @@ procedure is never a frame's task: after the last placement a closing TASK takes
                        CheckSuccess, StopEpisode (saved only on success)
              else -> PutOn (TASK "Put the red cube on the blue cube.")
                        NextTop, NextSupport, NextTask, ... (GetItem: order[built], ...)
-                       AnnounceTask, LocateCube (SEQUENCE)
+                       AnnounceTask, LocateCube (TopDownPose SEQUENCE)
                        Pick (SUBTASK "Pick up the red cube.")
-                       Place (SUBTASK "Place it on the blue cube.")
-                         CarryToSupport, Release (SEQUENCE)
+                       PlaceOn (SUBTASK "Place it on the blue cube.")
+                         MeasureSupport (TopDownPose), CarryToSupport, Release (SEQUENCE)
 
 A loop of TASKs is the procedure's own work, so BuildTower is a PROCEDURE-level branch of
 the root: a composite's children sit strictly below it, branches up to its level.

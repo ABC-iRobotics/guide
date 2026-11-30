@@ -1,6 +1,7 @@
-# The library's GetTargetPose, then the finger axis (the grasp yaw, or +90 deg) with more room to the
-# other blocks: a finger landing on a neighbouring block 5 cm away stalled the hand over its top.
-# Every block is measured; the target itself is the one at the grasp position and is skipped.
+# The library's TopDownPose (defaults) for the target, then the finger axis (the grasp yaw, or +90 deg)
+# with more room to the other blocks: a finger landing on a neighbouring block 5 cm away stalled the hand
+# over its top. Every block is measured; the target itself is the one at the grasp position and is skipped.
+# TopDownPose's leaves are spelled out: it is a SEQUENCE, and a SEQUENCE cannot hold another.
 node_type: CompositeNode
 name: ClearanceTargetPose
 level: SEQUENCE

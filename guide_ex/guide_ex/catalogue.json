@@ -21,7 +21,7 @@
       "used_by": []
     },
     {
-      "doc": "Put the target (top, once held) on a support (support): announce the pick, locate the target as a top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`). No recording: the episode around it is the task's. A task fits the grasp to its object by overriding GetTargetPose's TransformCubePoseForGripper, Pick's CloseGripper and Place's CarryToSupport.SupportGripperDown.",
+      "doc": "Put the target (top, once held) on a support (support): announce the pick, locate the target as a top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`). No recording: the episode around it is the task's. A task fits the grasp to its object by overriding GetTargetPose.GripperDown, Pick.CloseGripper and PlaceOn.MeasureSupport.GripperDown.",
       "inputs": [
         "pick",
         "place",
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "doc": "Place what is held on a support (support): announce the subtask (place), carry it over, release it.",
+      "doc": "Place what is held on a support (support): announce the subtask (place), measure the support in the scene (\"auto\": a support that fell may lie on any face), carry it over, release it.",
       "inputs": [
         "place",
         "robot",
@@ -143,14 +143,13 @@
       ]
     },
     {
-      "doc": "Carry what is held (top) over the support: measure the support now (it may have been nudged), go 10 cm over where the cube will rest, and fail (DroppedInTransit) unless it is still in the fingers. A failed move detours through the home joints first.",
+      "doc": "Carry what is held (top) over the support's top-down pose (support_pose, measured just before: the support may have been nudged): go 10 cm over where the cube will rest, and fail (DroppedInTransit) unless it is still in the fingers. A failed move detours through the home joints first.",
       "inputs": [
         "robot",
         "robot_prim",
         "scene_namespace",
-        "scene_pose_inv",
         "sim_namespace",
-        "support",
+        "support_pose",
         "top"
       ],
       "kind": "recipe",
@@ -160,27 +159,6 @@
       "source": "sequences/CarryToSupport.yaml",
       "used_by": [
         "PlaceOn"
-      ]
-    },
-    {
-      "doc": "The target's pose as a top-down grasp (cube_pose): measured, its tilt dropped, its yaw reduced by the cube's 4 identical sides, the gripper turned to face down.",
-      "inputs": [
-        "robot",
-        "scene_namespace",
-        "sim_namespace",
-        "target"
-      ],
-      "kind": "recipe",
-      "level": "SEQUENCE",
-      "name": "GetTargetPose",
-      "outputs": [
-        "cube_pose"
-      ],
-      "source": "sequences/GetTargetPose.yaml",
-      "used_by": [
-        "PickAndPlace",
-        "PickRecovery",
-        "PutOn"
       ]
     },
     {
@@ -228,6 +206,31 @@
         "CarryToSupport",
         "GoToRest",
         "Release"
+      ]
+    },
+    {
+      "doc": "A prim's pose (prim) as a top-down grasp (pose): measured, with `in_frame` taken into the frame whose inverse is frame_inv (the caller maps it), its tilt dropped about `heading_axis` (\"auto\": its flattest axis, for an object that may lie on any face), its yaw reduced by `symmetry` identical sides, then turned by `grip` (default: the gripper facing down).",
+      "inputs": [
+        "prim",
+        "robot",
+        "scene_namespace",
+        "sim_namespace",
+        "${....static_args.grip}",
+        "${....static_args.heading_axis}",
+        "${....static_args.symmetry}",
+        "${...static_args.in_frame}"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "TopDownPose",
+      "outputs": [],
+      "source": "sequences/TopDownPose.yaml",
+      "used_by": [
+        "PickAndPlace",
+        "PickRecovery",
+        "Place",
+        "PlaceOn",
+        "PutOn"
       ]
     },
     {
@@ -280,9 +283,7 @@
       ],
       "source": "steps/simulation/isaac/prim.py",
       "used_by": [
-        "CarryToSupport",
-        "GetTargetPose",
-        "Place"
+        "TopDownPose"
       ]
     },
     {
@@ -576,9 +577,7 @@
       ],
       "source": "utility/rotation.py",
       "used_by": [
-        "CarryToSupport",
-        "GetTargetPose",
-        "Place"
+        "TopDownPose"
       ]
     },
     {
@@ -597,9 +596,7 @@
       ],
       "source": "utility/rotation.py",
       "used_by": [
-        "CarryToSupport",
-        "GetTargetPose",
-        "Place"
+        "TopDownPose"
       ]
     },
     {
@@ -707,12 +704,12 @@
       "source": "utility/pose.py",
       "used_by": [
         "CarryToSupport",
-        "GetTargetPose",
         "GoToRest",
         "Pick",
         "PickRecovery",
         "Place",
-        "Release"
+        "Release",
+        "TopDownPose"
       ]
     },
     {

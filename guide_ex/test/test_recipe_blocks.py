@@ -45,3 +45,33 @@ def test_go_to_rest_release_is_unclutch():
 def test_flag_must_be_bool():
     with pytest.raises(RecipeError, match="`when` must be true or false"):
         load({"ref": "GoToRest", "static_args": {"release": "true"}}, values=VALUES)
+
+
+def test_top_down_pose_defaults_is_get_target_pose():
+    pose = load({"ref": "TopDownPose", "alias": "GetTargetPose", "dynamic_map": {"prim": "target"},
+                 "output_map": {"pose": "cube_pose"}}, values=VALUES)
+
+    assert pose.name == "GetTargetPose"
+    assert _leaves(pose) == ["GetPrimPose", "ProjectRotationToBaseZ", "ReduceRotationToSymmetry", "TransformPose"]
+    assert pose.dynamic_map["prim"] == "target"
+    assert pose.children[1].static_args["heading_axis"] == "x"
+    assert pose.children[2].static_args["symmetry"] == 4
+    assert pose.output_map == {"pose": "cube_pose"}
+
+
+def test_top_down_pose_in_frame_measures_in_scene():
+    pose = load({"ref": "TopDownPose", "alias": "MeasureSupport",
+                 "static_args": {"in_frame": True, "heading_axis": "auto"},
+                 "dynamic_map": {"prim": "support", "frame_inv": "scene_pose_inv"}}, values=VALUES)
+
+    assert _leaves(pose) == ["GetPrimPose", "TransformPose", "ProjectRotationToBaseZ", "ReduceRotationToSymmetry",
+                             "TransformPose"]
+    assert pose.children[1].dynamic_map == {"l_pose": "frame_inv", "r_pose": "pose"}
+    assert pose.children[2].static_args["heading_axis"] == "auto"
+
+
+def test_placeon_name():
+    place_on = load({"ref": "PlaceOn"}, values=VALUES)
+
+    assert place_on.name == "PlaceOn"
+    assert [c.name for c in place_on.children] == ["AnnouncePlace", "MeasureSupport", "CarryToSupport", "Release"]

@@ -5,25 +5,7 @@ name: Place
 level: SUBTASK
 dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, goal: goal}
 children:
-  - ref: GetPrimPose
-    alias: GetBinPose
-    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: goal}
-    output_map: {pose: bin_pose}
-  - ref: ProjectRotationToBaseZ
-    alias: ProjectBinToBaseZ
-    dynamic_map: {pose: bin_pose}
-    output_map: {pose: bin_pose}
-  - ref: ReduceRotationToSymmetry
-    alias: MinimizeBinRotation
-    dynamic_map: {pose: bin_pose}
-    static_args: {symmetry: 4}
-    output_map: {pose: bin_pose}
-  - ref: TransformPose
-    alias: TransformBinPoseForGripper
-    dynamic_map: {l_pose: bin_pose}
-    static_args:
-      r_pose: {orientation: {euler: ['x', 3.141592653589793]}}
-    output_map: {pose: bin_pose}
+  - {ref: TopDownPose, alias: GetBinPose, dynamic_map: {prim: goal}, output_map: {pose: bin_pose}}
   - ref: TransformPose
     alias: TransformBinApproachPose
     dynamic_map: {r_pose: bin_pose}

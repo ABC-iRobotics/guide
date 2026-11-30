@@ -6,7 +6,7 @@ level: SUBTASK
 dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, target: target}
 resume_target: Pick
 children:
-  - ref: GetTargetPose
+  - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
   - ref: OpenGripper
     alias: OpenGripperRecovery
   - ref: WaitForSeconds
