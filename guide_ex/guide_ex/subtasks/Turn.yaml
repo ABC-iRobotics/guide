@@ -45,7 +45,7 @@ children:
     alias: CloseOnKnob
     dynamic_map: {robot: robot}
     static_args:
-      gripper_goal_pos: {"${robot.gripper_joint}": 0.0}
+      width: 0.0
   - ref: MoveToCartesianPose
     alias: MoveToRimApproach
     dynamic_map: {robot: robot, target_pose: rim_approach_pose}
@@ -97,5 +97,7 @@ children:
     alias: MoveFromRim
     dynamic_map: {robot: robot, target_pose: rim_retreat_pose}
     static_args: {speed: 0.3, cartesian: true}
-  - ref: OpenGripper
+  - ref: SetGripperState
     alias: OpenAfterTurn
+    dynamic_map: {robot: robot}
+    static_args: {width: 0.04}

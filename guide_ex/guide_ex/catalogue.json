@@ -21,7 +21,17 @@
       "used_by": []
     },
     {
-      "doc": "Put the target (top, once held) on a support (support): announce the pick, locate the target as a top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`). No recording: the episode around it is the task's. A task fits the grasp to its object by overriding GetTargetPose.GripperDown, Pick.CloseGripper and PlaceOn.MeasureSupport.GripperDown.",
+      "doc": "PutOn into a container (support: the container's region, e.g. a drawer interior): the carried object goes 20 cm over the region's centre, so it clears the open drawer's walls and front edge, and is released inside it. Announce labels (pick, place) come from the context as PutOn's. The values are the LIBERO cabinet's open top drawer: the region centre is 2.6 cm over the drawer floor, so the release is 1.85 cm over the centre (the grasped bowl's bottom 5 mm over the floor; Release's 6.65 cm would drop it 5 cm). Isaac tuning: the carry height and the release height over the region centre.",
+      "inputs": [],
+      "kind": "recipe",
+      "level": "TASK",
+      "name": "PutIn",
+      "outputs": [],
+      "source": "tasks/PutIn.yaml",
+      "used_by": []
+    },
+    {
+      "doc": "Put the target (top, once held) on a support (support): announce the pick, locate the target as a top-down grasp, pick it, carry it over the support and set it down (PlaceOn, which announces `place`). No recording: the episode around it is the task's. A task fits the grasp to its object by overriding TopDownPose.GripperDown, Pick.CloseGripper and PlaceOn.MeasureSupport.GripperDown. The support is any prim: an object, or a region (a site such as a burner, a cabinet top, a drawer interior, or a table region); the release height and orientation are measured from its frame, so a region is fitted through MeasureSupport.GripperDown's offset like an object. A tilted region is PutOnTilted's.",
       "inputs": [
         "pick",
         "place",
@@ -41,6 +51,19 @@
       "name": "PutOn",
       "outputs": [],
       "source": "tasks/PutOn.yaml",
+      "used_by": [
+        "PutIn",
+        "PutOnTilted"
+      ]
+    },
+    {
+      "doc": "PutOn onto a tilted support (support: a region such as the wine rack's slot): the support's tilt is kept, not flattened to the table plane, so the carried object comes down square to the slot. The grasp is fitted by the same overrides as PutOn's; the release offset (MeasureSupport.GripperDown) is in the slot's tilted frame. The slot is the rack's top_region site (turned 62 degrees about x, 20 x 4.4 cm); the object's own carry pose in the slot frame is the task's (guide_bench's HANDLING). Isaac tuning: the tilt-keeping carry and release against the real rack slot (risk R6).",
+      "inputs": [],
+      "kind": "recipe",
+      "level": "TASK",
+      "name": "PutOnTilted",
+      "outputs": [],
+      "source": "tasks/PutOnTilted.yaml",
       "used_by": []
     },
     {
@@ -133,6 +156,41 @@
       ]
     },
     {
+      "doc": "Pull a sliding part open (part: a drawer body): announce the subtask (pull), take hold of its handle horizontally, pull back in 3 cm steps until the part has slid 14 cm from where it started (read from the part's pose, so the stop follows the drawer's joint value), let go and back away. HandlePose is the hand pose on the handle in the part's frame: the hand's z axis points into the drawer face and its y axis (the finger opening) is vertical, so the fingers straddle the horizontal bar; the pull runs back along the hand's -z, which is the drawer's slide axis. The values are the LIBERO wooden cabinet's top drawer, MJCF frame (handle bar centres, z: top 0.1839, middle 0.1104, bottom 0.0411; a task overrides HandlePose for another drawer or asset). Isaac tuning: the USD frame of the part, the fingers closing on a 1.6 cm bar (CloseOnHandle; a hook with closed fingers is the fallback if the grasp slips), and the 3 cm step / 14 cm stop (the success; 15 cm let a float sum a hair short of 5 x 3 cm ask for a 6th step into the drawer's end stop, Isaac pilot 2026-10-21).",
+      "inputs": [
+        "part",
+        "pull",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Pull",
+      "outputs": [],
+      "source": "subtasks/Pull.yaml",
+      "used_by": []
+    },
+    {
+      "doc": "Push an object (top) along the table to a goal region (support): announce the subtask (push), close the fingers, go behind the object, lower, push straight to where its centre meets the goal's, lift away. No grasp, no force: the stop is a distance (PushPoses). Its values here are the LIBERO plate's (reach 0.08 m = its radius plus a finger, 0.015 m up its rim); Isaac tuning: reach and height per object, the 0.1 m/s push speed (the plate must slide flat, not tilt or ride over the hand).",
+      "inputs": [
+        "push",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace",
+        "support",
+        "top"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Push",
+      "outputs": [],
+      "source": "subtasks/Push.yaml",
+      "used_by": []
+    },
+    {
       "doc": "A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp by `turn` (90 deg about z: the other pair of faces); its parent then resumes at Pick.",
       "inputs": [
         "robot",
@@ -153,6 +211,23 @@
       ]
     },
     {
+      "doc": "Turn a hinged part (part: a knob body) about its z axis: announce the subtask (turn), put the closed fingers on the flank of the knob's lever, sweep them round the knob axis in 0.15 rad steps until the knob has turned 0.6 rad from where it started (read from the part's pose), lift away. `direction` is +1 or -1, the sense of the turn about the part's z axis (a composite static_arg, 1 = the hinge's positive sense). RimPose is the hand pose in the part's frame, hand down, on the lever's trailing flank for direction +1 (a sweep at the flange's rim would only graze it: the lever is the torque arm). Values are the LIBERO flat stove knob, MJCF frame: flange radius 0.055 m, top 0.0128 m; lever 2.5 cm thick, from y -0.017 to +0.052 m, up to 0.050 m. Isaac tuning: the USD frame of the part, the finger clearance on the flank, the step and the 0.6 rad stop (the success is 0.5 rad).",
+      "inputs": [
+        "part",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace",
+        "turn"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Turn",
+      "outputs": [],
+      "source": "subtasks/Turn.yaml",
+      "used_by": []
+    },
+    {
       "doc": "Carry what is held (top) over the support's top-down pose (support_pose, measured just before: the support may have been nudged): go 10 cm over where the cube will rest, and fail (DroppedInTransit) unless it is still in the fingers. A failed move detours through the home joints first.",
       "inputs": [
         "robot",
@@ -169,6 +244,20 @@
       "source": "sequences/CarryToSupport.yaml",
       "used_by": [
         "PlaceOn"
+      ]
+    },
+    {
+      "doc": "Pull's fallback when a pull step stalls: the drawer has reached its end stop (the hand holds it there), so settle and resume at the travel measurement; PullUntilOpen's 14 cm check then judges, and a drawer stuck short of it fails after the retries (Isaac pilot 2026-10-21: the top drawer's 6th step ran into its 16 cm stop).",
+      "inputs": [
+        "robot"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "PullEndStop",
+      "outputs": [],
+      "source": "sequences/PullEndStop.yaml",
+      "used_by": [
+        "Pull"
       ]
     },
     {
@@ -283,7 +372,10 @@
       ],
       "source": "steps/simulation/isaac/prim.py",
       "used_by": [
-        "TopDownPose"
+        "Pull",
+        "Push",
+        "TopDownPose",
+        "Turn"
       ]
     },
     {
@@ -380,9 +472,12 @@
         "GoToRest",
         "Pick",
         "Place",
+        "Pull",
+        "Push",
         "Release",
         "RetreatViaRest",
-        "RetryViaHome"
+        "RetryViaHome",
+        "Turn"
       ]
     },
     {
@@ -417,8 +512,11 @@
         "GoToRest",
         "Pick",
         "Place",
+        "Pull",
+        "Push",
         "RegraspTurned",
-        "Release"
+        "Release",
+        "Turn"
       ]
     },
     {
@@ -545,6 +643,25 @@
       ]
     },
     {
+      "doc": "How far a moved body is from where it started: the joint value of a drawer (slide, `distance`) or a knob (hinge, `angle`), read from the body's pose instead of the joint, so a stop condition needs no joint service.",
+      "inputs": [
+        "pose",
+        "reference"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "PoseDisplacement",
+      "outputs": [
+        "angle",
+        "distance"
+      ],
+      "source": "utility/pose.py",
+      "used_by": [
+        "Pull",
+        "Turn"
+      ]
+    },
+    {
       "doc": "Project an object's full 3D orientation onto the pure Z-rotation of the base frame, assuming the object is meant to be reached from straight above.",
       "inputs": [
         "pose",
@@ -560,6 +677,29 @@
       "source": "utility/rotation.py",
       "used_by": [
         "TopDownPose"
+      ]
+    },
+    {
+      "doc": "The two hand poses of a push: behind the object, and where the hand ends with the object at the goal.",
+      "inputs": [
+        "object_pose",
+        "goal_pose",
+        "reach=0.1",
+        "gap=0.05",
+        "height=0.015",
+        "yaw=0.0",
+        "lean=0.0"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "PushPoses",
+      "outputs": [
+        "end_pose",
+        "start_pose"
+      ],
+      "source": "utility/pose.py",
+      "used_by": [
+        "Push"
       ]
     },
     {
@@ -582,6 +722,26 @@
       ]
     },
     {
+      "doc": "A pose turned about an axis of another pose: one step of an arc around a knob.",
+      "inputs": [
+        "pose",
+        "about",
+        "angle",
+        "direction=1.0",
+        "axis='z'"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "RotateAbout",
+      "outputs": [
+        "pose"
+      ],
+      "source": "utility/pose.py",
+      "used_by": [
+        "Turn"
+      ]
+    },
+    {
       "doc": "Tells the scene what the robot works on from now on, at the GUIDE-EX layers.",
       "inputs": [
         "robot",
@@ -598,7 +758,10 @@
       "source": "utility/recording.py",
       "used_by": [
         "PlaceOn",
-        "PutOn"
+        "Pull",
+        "Push",
+        "PutOn",
+        "Turn"
       ]
     },
     {
@@ -689,9 +852,14 @@
         "GoToRest",
         "Pick",
         "Place",
+        "Pull",
+        "Push",
+        "PutIn",
+        "PutOnTilted",
         "RegraspTurned",
         "Release",
-        "TopDownPose"
+        "TopDownPose",
+        "Turn"
       ]
     },
     {
@@ -710,6 +878,8 @@
         "GoToRest",
         "Pick",
         "Place",
+        "Pull",
+        "PullEndStop",
         "RegraspTurned",
         "Release"
       ]

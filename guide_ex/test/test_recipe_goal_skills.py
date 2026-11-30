@@ -160,20 +160,20 @@ def test_the_libero_values_come_from_the_converted_colliders():
     assert rim[0] > 0.0137 + 0.01 and 0.0128 + 0.01 < rim[2] < 0.050 and -0.0172 < rim[1] < 0.052
     push = child(load({"ref": "Push"}, values=VALUES), "PushPoses").static_args
     assert push["reach"] == pytest.approx(0.07 + 0.01)
-    place = child(child(child(load({"ref": "PutIn"}, values=VALUES), "Place"), "Release"), "PlacePose")
+    place = child(child(child(load({"ref": "PutIn"}, values=VALUES), "PlaceOn"), "Release"), "PlacePose")
     assert place.static_args["l_pose"].position.to_numpy()[2] == pytest.approx(0.0185)
 
 
 def test_put_in_and_put_on_tilted_are_put_on_with_their_overrides():
     put_in = load({"ref": "PutIn"}, values=VALUES)
     assert (put_in.name, put_in.level) == ("PutIn", Layer.TASK)
-    carry = child(child(put_in, "Place"), "CarryToSupport")
+    carry = child(child(put_in, "PlaceOn"), "CarryToSupport")
     assert child(carry, "OverSupportPose").static_args["l_pose"].position.to_numpy()[2] == 0.20
     tilted = load({"ref": "PutOnTilted"}, values=VALUES)
     assert tilted.name == "PutOnTilted"
-    carry = child(child(tilted, "Place"), "CarryToSupport")
-    for name in ("FlattenSupport", "MinimizeSupportTurn"):  # identity: the tilt is kept
-        assert child(carry, name).node_type == "TransformPose"
-        np.testing.assert_allclose(child(carry, name).static_args["r_pose"].position.to_numpy(), 0.0)
-    flat = child(child(load({"ref": "PutOn"}, values=VALUES), "Place"), "CarryToSupport")
-    assert child(flat, "FlattenSupport").node_type == "ProjectRotationToBaseZ"
+    measure = child(child(tilted, "PlaceOn"), "MeasureSupport")
+    for name in ("Flatten", "Symmetrise"):  # identity: the tilt is kept
+        assert child(measure, name).node_type == "TransformPose"
+        np.testing.assert_allclose(child(measure, name).static_args["r_pose"].position.to_numpy(), 0.0)
+    flat = child(child(load({"ref": "PutOn"}, values=VALUES), "PlaceOn"), "MeasureSupport")
+    assert child(flat, "Flatten").node_type == "ProjectRotationToBaseZ"

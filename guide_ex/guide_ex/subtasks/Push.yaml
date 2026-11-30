@@ -42,7 +42,7 @@ children:
     alias: ClosePushFingers
     dynamic_map: {robot: robot}
     static_args:
-      gripper_goal_pos: {"${robot.gripper_joint}": 0.0}
+      width: 0.0
   - ref: MoveToCartesianPose
     alias: MoveToPushApproach
     dynamic_map: {robot: robot, target_pose: push_approach_pose}
@@ -64,5 +64,7 @@ children:
     alias: LiftFromObject
     dynamic_map: {robot: robot, target_pose: push_retreat_pose}
     static_args: {speed: 0.3, cartesian: true}
-  - ref: OpenGripper
+  - ref: SetGripperState
     alias: OpenAfterPush
+    dynamic_map: {robot: robot}
+    static_args: {width: 0.04}

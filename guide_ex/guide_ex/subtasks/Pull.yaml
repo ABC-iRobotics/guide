@@ -54,7 +54,7 @@ children:
     alias: CloseOnHandle
     dynamic_map: {robot: robot}
     static_args:
-      gripper_goal_pos: {"${robot.gripper_joint}": 0.0}
+      width: 0.0
   - ref: WaitForSeconds
     alias: WaitAfterClose
     dynamic_map: {timer: robot}
@@ -94,8 +94,10 @@ children:
         output_map: {distance: part_travel}
     fallbacks:
       PullStep: {ref: PullEndStop}
-  - ref: OpenGripper
+  - ref: SetGripperState
     alias: OpenOnHandle
+    dynamic_map: {robot: robot}
+    static_args: {width: 0.04}
   - ref: WaitForSeconds
     alias: WaitAfterOpen
     dynamic_map: {timer: robot}
