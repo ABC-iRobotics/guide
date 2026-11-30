@@ -236,6 +236,8 @@ class SceneOrchestrator(ABC):
 
         # The procedure-level prompt, drawn at randomization.
         self.task = ""
+        # {robot name: OscbfHost} of the robots under controller: oscbf (set at registration)
+        self.motion_hosts = {}
         # The GUIDE-EX task and subtask being worked on, set through
         # SceneManager.set_prompt; "" = none. The task is each frame's LeRobot task.
         self.prompts = {"task": "", "subtask": ""}
@@ -670,14 +672,15 @@ class SceneOrchestrator(ABC):
             raise ValueError(f"{path} must be a non-empty mapping {{named distribution: value}}")
         return values
 
-    def randomize(self, *, seed=None, inject=None, zone=None, arrangement=None) -> SceneContext:
+    def randomize(self, *, seed=None, inject=None, zone=None, arrangement=None, zones=None) -> SceneContext:
         """Draw this episode's randomization deterministically and capture it.
 
         Order: the scene's discrete/selection draws (``randomize_preprocess``) run
         FIRST so the scene can declare the zone target (e.g. the color-picked block)
         before the pose draws that place it; then every randomize instruction's
         PoseDist is drawn into a concrete Pose (kwargs['pose']). ``zone`` (>=0)
-        restricts the ``zone_target`` prim to that grid cell; everything else is
+        restricts the ``zone_target`` prim to that grid cell; ``zones`` ({object: zone}, -1 = anywhere)
+        places each named object in its own cell instead (Replicator dialect); everything else is
         free. Each draw ``inject`` names takes its recorded value instead of the RNG's.
         A Replicator-dialect randomize file fires last, seeded with the same seed; its
         named samples are recorded as ``replicator/<name>``. ``inject`` does not replay
@@ -685,7 +688,7 @@ class SceneOrchestrator(ABC):
         """
         values = None
         if arrangement:
-            if zone is not None:
+            if zone is not None or zones:
                 raise ValueError(f"arrangement {arrangement!r} fixes the layout; a zone cannot be asked for too")
             if "randomize" not in self.replicator:
                 raise ValueError("arrangements pin Replicator distributions; this task's randomize.yaml "
@@ -715,8 +718,11 @@ class SceneOrchestrator(ABC):
             zone_target=self.zone_target(),
         )
 
+        if zones and "randomize" not in self.replicator:
+            raise ValueError("per-object zones need a Replicator-dialect randomize.yaml with guide.zone")
         if "randomize" in self.replicator:
-            samples = replicator_guide.fire(self.replicator["randomize"], used, zone, self.zone_target(), values=values)
+            samples = replicator_guide.fire(self.replicator["randomize"], used, zone, self.zone_target(),
+                                            values=values, zones=zones)
             record.values.update({f"replicator/{k}": v for k, v in samples.items()})
 
         self._last_context = SceneContext(
@@ -725,6 +731,7 @@ class SceneOrchestrator(ABC):
             record=record,
             zone=zone,
             arrangement=arrangement or None,
+            zones=dict(zones) if zones else None,
         )
         self._episode_index += 1
         return self._last_context
@@ -1288,10 +1295,17 @@ class SceneOrchestrator(ABC):
                             vals = vals[0]
                         elif not hasattr(vals, "__iter__"):
                             vals = [vals]
+                        host = getattr(self, "motion_hosts", {}).get(r_name)
+                        if attr == "pos" and joint_indices and host is not None and host.joint_target is not None:
+                            # An OSCBF arm runs on efforts: its position drives keep the home targets, so the
+                            # action is the posture the controller tracks (the fingers stay on their drives).
+                            planned = dict(zip(host.model.arm_joints, host.joint_target))
+                            vals = [planned.get(view.dof_names[i], v) for i, v in zip(joint_indices, vals)]
                         for val, key in zip(vals, mask["keys"]):
                             action[key] = float(val)
 
         # Cartesian Pose Delta from End Effector View
+        dart = None
         if hasattr(self, "ee_views") and self.ee_views:
             dataset_cfg = self._config.get("dataset", {})
             cartesian_robot = dataset_cfg.get("cartesian_velocity_robot")
@@ -1345,8 +1359,8 @@ class SceneOrchestrator(ABC):
                     observation["ry"] = float(abs_rotvec[1])
                     observation["rz"] = float(abs_rotvec[2])
 
-                    # Without kinematics solver, we don't have the target pose.
-                    # We copy the actual execution delta to the action.
+                    # The executed delta; with an OSCBF host's clean target (`dart` below) the
+                    # recorder replaces it by the DART label c[t+1] (-) s[t].
                     action["x"] = float(obs_delta_pos[0])
                     action["y"] = float(obs_delta_pos[1])
                     action["z"] = float(obs_delta_pos[2])
@@ -1354,6 +1368,13 @@ class SceneOrchestrator(ABC):
                     action["rx"] = float(obs_delta_rotvec[0])
                     action["ry"] = float(obs_delta_rotvec[1])
                     action["rz"] = float(obs_delta_rotvec[2])
+
+                    # DART's label needs the unperturbed target the OSCBF host tracks now (the recorder
+                    # pairs the next frame's with this frame's pose); both in the robot base frame.
+                    host = getattr(self, "motion_hosts", {}).get(cartesian_robot)
+                    if host is not None and host.clean_target is not None:
+                        dart = {"clean": [*map(float, host.clean_target), *map(float, R.from_matrix(host.clean_rotation).as_rotvec())],
+                                "measured": [*map(float, curr_pos), *map(float, abs_rotvec)]}
 
         ex = getattr(self, "_extras", None)
         if ex:
@@ -1367,6 +1388,7 @@ class SceneOrchestrator(ABC):
             # The frame's LeRobot task is the GUIDE-EX task under way; a tree that announces
             # no task (block_bin) leaves the scene's own prompt. The procedure and the subtask
             # go in as language prompts; a camera transition's frames carry its label as subtask.
+            "dart": dart,
             "task": self.prompts["task"] or self.task,
             "prompts": {
                 "procedure": self.task,

@@ -266,6 +266,7 @@ class GUIDEROS2Interface(Node):
                 zone=request.zone,
                 seed=request.seed if request.use_seed else None,
                 arrangement=request.arrangement or None,
+                zones=zone_map(request.zone_objects, request.object_zones),
             )
 
             response.message = output if isinstance(output, str) else ""
@@ -581,9 +582,16 @@ def pose_frame(scenes, path: str, frame_id: str) -> str:
     return f"/{scene}{robots[0]['path']}/{frame_id}"
 
 
+def zone_map(objects, zones) -> dict | None:
+    """Randomize's parallel zone_objects/object_zones -> {object: zone}, None when empty."""
+    if len(objects) != len(zones):
+        raise ValueError(f"Randomize: {len(objects)} zone_objects but {len(zones)} object_zones")
+    return dict(zip(objects, (int(z) for z in zones))) or None
+
+
 def target_from_msg(msg: MotionTarget) -> Target:
     """guide_msgs/MotionTarget -> guide_motion Target (the pose is read for MODE_POSE only)."""
-    p, o, v, w = msg.pose.position, msg.pose.orientation, msg.twist.linear, msg.twist.angular
+    p, o, v, w, c = msg.pose.position, msg.pose.orientation, msg.twist.linear, msg.twist.angular, msg.clean
     rotation = Rotation.from_quat([o.x, o.y, o.z, o.w]).as_matrix() if msg.mode == POSE else np.eye(3)
     return Target(
         mode=int(msg.mode),
@@ -592,6 +600,7 @@ def target_from_msg(msg: MotionTarget) -> Target:
         twist=np.array([v.x, v.y, v.z, w.x, w.y, w.z]),
         joints=np.asarray(msg.joints, float),
         gripper_width=float(msg.gripper_width),
+        clean=np.array([c.x, c.y, c.z]),
     )
 
 
