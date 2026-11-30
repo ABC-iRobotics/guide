@@ -23,7 +23,7 @@ ROBOTS_DIR = Path(__file__).parent / "robots"
 FRANKA_DESCRIPTION = Path.home() / "ros2_ws" / "src" / "franka_description"
 HOME = [0.0, -0.785398, 0.0, -2.35619, 0.0, 1.5708, 0.785398]  # block_bin init.yaml
 TCP_Z = 0.1034  # franka_description franka_hand.xacro tcp_xyz
-DVRK = Path(__file__).parents[2] / "guide_tasks" / "peg_transfer" / "assets" / "dvrk"  # editable install: the source tree
+DVRK = Path(__file__).parents[2] / "guide_tasks" / "peg_transfer" / "assets" / "dvrk"  # editable install: the source tree; the USDs ship with the peg_transfer task
 FRAME_MASS = (0.001, np.zeros(3), 1e-7 * np.eye(3))  # a frame the asset made a body: 1 g (PhysX needs > 0)
 # The only per-robot table. usd: assets-root-relative, an absolute path or a URL. home: block_bin init.yaml.
 # tcp: (frame, z offset along <robot>_hand to add it at | None: the asset has it). ignore: XRDF self-collision
