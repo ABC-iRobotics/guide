@@ -33,6 +33,7 @@ _registered: dict[str, Any] = {}  # side channel from guide.* calls back to the 
 UNIFORM = "omni.replicator.core.OgnSampleUniform"  # the only node type an arrangement can pin
 JOINT_EVENT = "guide_randomize_joints"  # the trigger guide.joint_state goes under
 JOINT_DELAY_FRAMES = 3  # physics frames between the pose event and the joint event (welds pull, spike K)
+NO_MATCH = "^$"  # the path pattern of a switched-off zone redraw: no prim path is empty
 
 
 # --------------------------------------------------------------------------- #
@@ -118,24 +119,30 @@ def principal_axis(axis) -> int:
 # the ``rep.guide`` namespace (what a YAML file may name)
 # --------------------------------------------------------------------------- #
 def zone(distribution: str, path_pattern: str, resolution: float = 0.1):
-    """Declare the zone grid over a *named* uniform position distribution and re-draw the
-    scene's zone target inside its cell. Written inside the trigger block, after the group
-    randomizer, so it evaluates after it; per episode ``fire`` narrows ``path_pattern`` to the
-    target and the bounds to the cell (or the whole region for a free draw)."""
+    """Declare the zone grid over a *named* uniform position distribution and re-draw zoned
+    objects inside their cells. Written inside the trigger block, after the group randomizer,
+    so it evaluates after it. One redraw per prim ``path_pattern`` matches on the stage now;
+    per episode ``fire`` aims each at its object's cell (or the whole region for a free draw)
+    and switches off the ones no zone names, so those keep the group draw."""
     import omni.graph.core as og
     import omni.replicator.core as rep
+    import omni.usd
     from omni.replicator.core.scripts.named_nodes import NamedNodes
 
     node = NamedNodes._named_nodes[distribution]
     low = _quat.as_vec(og.AttributeValueHelper(node.get_attribute("inputs:lower")).get(), 3)
     high = _quat.as_vec(og.AttributeValueHelper(node.get_attribute("inputs:upper")).get(), 3)
     g = Grid(low, high, float(resolution))
-    prims = rep.get.prims(path_pattern=path_pattern, cache_result=False)
-    with prims:
-        position = rep.distribution.uniform(lower=g.low.tolist(), upper=g.high.tolist())
-        rep.modify.pose(position=position, write_to_usd=True)
-    _registered.update(grid=g, zone_prims=prims.node, zone_position=position.node, zone_distribution=distribution)
-    return prims
+    pattern = re.compile(path_pattern)
+    stage = omni.usd.get_context().get_stage()
+    slots = {}
+    for path in [str(p.GetPath()) for p in stage.Traverse() if pattern.search(str(p.GetPath()))]:
+        prims = rep.get.prims(path_pattern=NO_MATCH, cache_result=False)
+        with prims:
+            position = rep.distribution.uniform(lower=g.low.tolist(), upper=g.high.tolist())
+            rep.modify.pose(position=position, write_to_usd=True)
+        slots[path] = (prims.node, position.node)
+    _registered.update(grid=g, zone_slots=slots, zone_distribution=distribution)
 
 
 def axis_angle(axis, angle):
@@ -455,15 +462,28 @@ def pinning(named: dict, values: dict):
         _unpin(pins)
 
 
-def zone_pin(state: dict, values: dict, zone_target) -> list | None:
-    """The zone redraw's pinned position under an arrangement: the arrangement's value of the zone's
-    distribution (it must name it, or the redraw would move the target), or None (no arrangement, no zone)."""
-    if not values or state.get("grid") is None or not zone_target:
+def zone_pin(state: dict, values: dict, zoned) -> list | None:
+    """The zone redraws' pinned position under an arrangement: the arrangement's value of the zone's
+    distribution (it must name it, or the redraw would move the objects), or None (no arrangement, no zone)."""
+    if not values or state.get("grid") is None or not zoned:
         return None
     name = state.get("zone_distribution")
     if name not in values:
         raise ValueError(f"arrangement: this scene re-draws its zone target from {name}; the arrangement must pin it")
     return values[name]
+
+
+def zone_paths(state: dict, zones: dict) -> dict:
+    """{object: zone} -> {prim path: zone}. An object is a zoned prim's path or its trailing part
+    ('red_block', 'blocks/red_block'); it must name exactly one prim the zone redraws."""
+    slots = state.get("zone_slots", {})
+    out = {}
+    for name, z in zones.items():
+        hits = [p for p in slots if p == name or p.endswith("/" + name.strip("/"))]
+        if len(hits) != 1:
+            raise ValueError(f"zone object {name!r} names {len(hits)} of the zoned prims {list(slots)}")
+        out[hits[0]] = z
+    return out
 
 
 def zone_bounds(g: Grid, zone: int | None, pinned) -> tuple[np.ndarray, np.ndarray]:
@@ -491,6 +511,7 @@ def fire(
     zone: int | None = None,
     zone_target: str | None = None,
     values: dict | None = None,
+    zones: dict | None = None,
 ) -> dict:
     """Seed (if given), pin an arrangement's ``values`` (if given), aim the zone randomizer, fire the
     file's trigger and let it run; then place the guide.fixture_pose fixtures by their welds and,
@@ -498,7 +519,8 @@ def fire(
     and write the guide.joint_state joints. Returns the named samples. Used for randomize (seeded, zoned,
     arranged) and reset (none). ``values`` = {named distribution: value}, pinned to lower = upper =
     value for this fire only (restored after, on error too); a bad name, node or value raises before
-    anything is sent."""
+    anything is sent. ``zones`` = {object: zone, -1 or None = anywhere} redraws each named object in its
+    cell (see zone_paths); without it, ``zone_target`` alone is redrawn in ``zone``."""
     import time
 
     import carb.settings
@@ -511,7 +533,8 @@ def fire(
 
     app = omni.kit.app.get_app()
     values = values or {}
-    pinned_zone = zone_pin(state, values, zone_target)
+    targets = zone_paths(state, zones) if zones else ({zone_target: zone} if zone_target else {})
+    pinned_zone = zone_pin(state, values, targets)
     with pinning(state["named"], values):
         t0 = time.perf_counter()
         if seed is not None:
@@ -523,11 +546,13 @@ def fire(
         t1 = time.perf_counter()
 
         g: Grid | None = state.get("grid")
-        if g is not None and zone_target:
-            low, high = zone_bounds(g, zone, pinned_zone)
-            _set(state["zone_prims"], "inputs:pathPattern", re.escape(zone_target) + "$")
-            _set(state["zone_position"], "inputs:lower", np.asarray(low, float).tolist())
-            _set(state["zone_position"], "inputs:upper", np.asarray(high, float).tolist())
+        if g is not None:
+            for path, (prims, position) in state["zone_slots"].items():
+                _set(prims, "inputs:pathPattern", re.escape(path) + "$" if path in targets else NO_MATCH)
+                if path in targets:
+                    low, high = zone_bounds(g, targets[path], pinned_zone)
+                    _set(position, "inputs:lower", np.asarray(low, float).tolist())
+                    _set(position, "inputs:upper", np.asarray(high, float).tolist())
 
         # Started once and kept running: a stopped orchestrator re-initialises on every step()
         # and evaluates every trigger, which fires the other scenes too and burns RNG state.
