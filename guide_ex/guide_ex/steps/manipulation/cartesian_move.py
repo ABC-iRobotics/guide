@@ -1,6 +1,4 @@
-from typing import Dict
 
-from geometry_msgs.msg import Twist
 from irob_lerobot_ros.config import ActionType
 from irob_lerobot_ros.ros2robot import ROS2Robot
 from lerobot.robots import Robot
@@ -76,62 +74,6 @@ class MoveToCartesianPose(BaseNode):
             return ExecutionResult(
                 status=DemoStatus.FAILURE,
                 error_message="Failed to execute Cartesian move to target pose.",
-            )
-
-        return ExecutionResult(
-            status=DemoStatus.PERFECT,
-        )
-
-
-@node()
-class MoveWithCartesianVelocity(BaseNode):
-    level = Layer.STEP
-
-    def __init__(self, alias=None, dynamic_map=None, static_args=None, output_map=None):
-        super().__init__("CartesianVelocityMove", alias, dynamic_map, static_args, output_map)
-
-    def run(self, robot: Robot, velocity_command: Dict[str, float]) -> ExecutionResult:
-        """
-        Sends one Cartesian velocity command; the node neither times nor stops it.
-
-        Args:
-            robot (Robot): The robot to move.
-            velocity_command (Dict[str, float]): Velocity components 'vx', 'vy', 'vz', 'vroll',
-                'vpitch', 'vyaw'; a missing one is 0 (e.g., {'vx': 0.1, 'vy': 0.0, 'vz': 0.0}).
-        Returns:
-            ExecutionResult: The result of the velocity command execution.
-        """
-        if isinstance(robot, ROS2Robot):
-            self.logger = robot.node.get_logger()
-            if robot.config.arm_action_type != ActionType.CARTESIAN_VELOCITY:
-                return ExecutionResult(
-                    status=DemoStatus.FAILURE,
-                    error_message=f"ROS2Robot is not configured for Cartesian velocity control. Current arm_action_type: {robot.config.arm_action_type}",
-                )
-
-            twist_msg = Twist()
-            twist_msg.linear.x = float(velocity_command.get("vx", 0.0))
-            twist_msg.linear.y = float(velocity_command.get("vy", 0.0))
-            twist_msg.linear.z = float(velocity_command.get("vz", 0.0))
-            twist_msg.angular.x = float(velocity_command.get("vroll", 0.0))
-            twist_msg.angular.y = float(velocity_command.get("vpitch", 0.0))
-            twist_msg.angular.z = float(velocity_command.get("vyaw", 0.0))
-
-            for _ in range(3):  # Retry logic for robustness
-                success = robot.send_action(
-                    action=twist_msg, cartesian=True, wait_for_execution=False
-                )
-                if success:
-                    break
-            # Nothing here times the motion or stops it after the command is sent.
-        else:
-            robot.send_action(velocity_command)
-            success = True  # Assume success for non-ROS2Robot implementations
-
-        if not success:
-            return ExecutionResult(
-                status=DemoStatus.FAILURE,
-                error_message="Failed to execute Cartesian velocity command.",
             )
 
         return ExecutionResult(

@@ -28,8 +28,11 @@ children:
     when: ${...static_args.release}
     dynamic_map: {robot: robot, target_pose: unclutch_pose}
     static_args: {speed: 1.0}
-  - ref: OpenGripper
+  - ref: SetGripperState
+    alias: OpenGripper
     when: ${...static_args.release}
+    dynamic_map: {robot: robot}
+    static_args: {width: 0.04}  # m per finger: the Franka hand's (FR3 and Panda) widest
   - ref: WaitForSeconds
     alias: Settle
     dynamic_map: {timer: robot}

@@ -91,8 +91,7 @@ def world(monkeypatch):
             w.cubes[w.held] = w.tcp - (0, 0, GRASP)
         return PERFECT
 
-    def grip(self, robot, gripper_goal_pos):
-        (width,) = gripper_goal_pos.values()
+    def grip(self, robot, width):
         if width == CLOSED:
             under = [p for p, c in w.cubes.items() if np.allclose(c + (0, 0, GRASP), w.tcp)]
             if under and not w.misses:
@@ -263,8 +262,8 @@ def test_the_oracle_names_the_task_and_subtask_the_demonstration_announces(world
 
     grip = SetGripperState.run
 
-    def grip_and_ask(self, robot, gripper_goal_pos):
-        result = grip(self, robot, gripper_goal_pos)
+    def grip_and_ask(self, robot, width):
+        result = grip(self, robot, width=width)
         if world.held:  # just closed on it, still on the table: that is the pick
             carried.append((world.prompts[-1][1], oracle()["subtask"]))
         return result

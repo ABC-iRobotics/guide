@@ -12,9 +12,9 @@ from guide_ex.utility.pose import TransformPose
 from guide_ex.utility.wait import WaitForSeconds
 
 LEAVES = {
-    "SetGripperState", "MoveToCartesianPose", "MoveWithCartesianVelocity", "MoveToJointConfiguration",
+    "SetGripperState", "MoveToCartesianPose", "MoveToJointConfiguration",
     "GetPrimPose", "GetPrimPoses", "IsPrimClashing", "IsTaskSuccessful", "GetItem", "NodeException",
-    "TransformPose", "InvertPose", "ChainLength", "StartRecording", "PauseRecording", "StopRecording",
+    "TransformPose", "InvertPose", "ChainLength", "StartRecording", "StopRecording",
     "SetPrompt", "ProjectRotationToBaseZ", "ReduceRotationToSymmetry", "WaitForSeconds",
 }
 

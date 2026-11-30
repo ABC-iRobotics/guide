@@ -9,8 +9,7 @@ static_args:
 resume_target: Pick
 children:
   - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
-  - ref: OpenGripper
-    alias: OpenGripperRecovery
+  - {ref: SetGripperState, alias: OpenGripperRecovery, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
   - ref: WaitForSeconds
     alias: WaitAfterOpenRecovery
     dynamic_map: {timer: robot}

@@ -16,7 +16,7 @@ children:
     alias: MoveToUnclutch
     dynamic_map: {robot: robot, target_pose: unclutch_pose}
     static_args: {speed: 1.0, cartesian: true}
-  - ref: OpenGripper
+  - {ref: SetGripperState, alias: OpenGripper, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
   - ref: WaitForSeconds
     alias: OpenGripperSettle
     static_args: {seconds: 2.0}

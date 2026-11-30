@@ -51,10 +51,8 @@ def test_a_robot_profile_feeds_the_library():
              "home": {f"{j}.pos": q for j, q in zip(entry["joint_names"], entry["default_joint_states"])}}
 
     home = load({"ref": "MoveHome"}, values={"robot": robot})
-    grip = load({"ref": "OpenGripper"}, values={"robot": robot})
 
     assert list(home.static_args["target_configuration"]) == [f"panda_joint{i}.pos" for i in range(1, 8)]
-    assert grip.static_args["gripper_goal_pos"] == {"panda_finger_joint1": 0.04}
 
 
 def test_a_value_missing_deep_in_the_library_names_its_file():

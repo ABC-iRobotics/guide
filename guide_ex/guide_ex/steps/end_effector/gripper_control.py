@@ -53,16 +53,23 @@ class SetGripperState(BaseNode):
                                 f"at {last}: going on")
         robot.sleep(self.RESIDUAL)
 
-    def run(self, robot: Robot, gripper_goal_pos: Dict[str, float]) -> ExecutionResult:
+    def run(self, robot: Robot, gripper_goal_pos: Dict[str, float] | None = None,
+            width: float | None = None) -> ExecutionResult:
         """
         Executes a gripper control action to the specified target position.
 
         Args:
             robot (Robot): The robot whose gripper to command.
             gripper_goal_pos (Dict[str, float]): A dictionary mapping gripper joint names to target positions.
+            width (float): Instead of gripper_goal_pos: the target of the robot's first gripper joint
+                (config.gripper_joint_names[0], the joint ${robot.gripper_joint} names).
         Returns:
             ExecutionResult: The result of the gripper control execution.
         """
+        if (gripper_goal_pos is None) == (width is None):
+            raise ValueError("SetGripperState takes exactly one of gripper_goal_pos and width")
+        if width is not None:
+            gripper_goal_pos = {robot.config.gripper_joint_names[0]: width}
 
         if isinstance(robot, ROS2Robot):
             self.logger = robot.node.get_logger()

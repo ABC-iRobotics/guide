@@ -41,7 +41,7 @@ fallbacks:
     resume_target: Pick
     max_retries: 2
     children:
-      - {ref: OpenGripper, alias: OpenForRegrasp}
+      - {ref: SetGripperState, alias: OpenForRegrasp, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
       - {ref: WaitForSeconds, alias: OpenForRegraspSettle, static_args: {seconds: 1.0}}
       - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
       - ref: TransformPose
@@ -74,7 +74,7 @@ fallbacks:
         dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: set_down}
       - {ref: MoveToCartesianPose, alias: BackOverCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.5, cartesian: true}}
       - {ref: MoveToCartesianPose, alias: SetDown, dynamic_map: {robot: robot, target_pose: grasp_pose}, static_args: {speed: 0.2, cartesian: true}}
-      - {ref: OpenGripper, alias: OpenForRepick}
+      - {ref: SetGripperState, alias: OpenForRepick, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
       - {ref: WaitForSeconds, alias: OpenForRepickSettle, static_args: {seconds: 1.0}}
       - {ref: MoveToCartesianPose, alias: LeaveCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.2, cartesian: true}}
       - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}

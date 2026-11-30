@@ -16,7 +16,7 @@ children:
     alias: LowerOntoSupport
     dynamic_map: {robot: robot, target_pose: place_pose}
     static_args: {speed: 0.2, cartesian: true}
-  - ref: OpenGripper
+  - {ref: SetGripperState, alias: OpenGripper, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
   - ref: WaitForSeconds
     alias: OpenGripperSettle
     static_args: {seconds: 1.0}

@@ -37,7 +37,9 @@ children:
     alias: MoveToCube
     dynamic_map: {robot: robot, target_pose: cube_grasp_pose}
     static_args: {speed: "${....static_args.grasp_speed}", cartesian: true}
-  - ref: CloseGripper
+  # 0.01 m per finger lies past a ~5 cm cube's faces, so the stalled fingers keep squeezing (the gripper
+  # controller holds the stalled position; a target at the faces held no force).
+  - {ref: SetGripperState, alias: CloseGripper, dynamic_map: {robot: robot}, static_args: {width: 0.01}}
   - ref: WaitForSeconds
     alias: WaitAfterClose
     dynamic_map: {timer: robot}

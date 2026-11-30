@@ -259,21 +259,6 @@
       ]
     },
     {
-      "doc": "Close onto a ~5 cm cube: 0.01 m per finger lies past its faces, so the stalled fingers keep squeezing (the gripper controller holds the stalled position; a target at the faces held no force).",
-      "inputs": [
-        "robot",
-        "${robot.gripper_joint}"
-      ],
-      "kind": "recipe",
-      "level": "STEP",
-      "name": "CloseGripper",
-      "outputs": [],
-      "source": "steps/CloseGripper.yaml",
-      "used_by": [
-        "Pick"
-      ]
-    },
-    {
       "doc": "Retrieves the current pose of the specified primitive in the robot's frame_id (Ruling 4: its base link; GUIDE converts from the scene).",
       "inputs": [
         "robot",
@@ -405,41 +390,11 @@
       ]
     },
     {
-      "doc": "Sends one Cartesian velocity command; the node neither times nor stops it.",
-      "inputs": [
-        "robot",
-        "velocity_command"
-      ],
-      "kind": "leaf",
-      "level": "STEP",
-      "name": "MoveWithCartesianVelocity",
-      "outputs": [],
-      "source": "steps/manipulation/cartesian_move.py",
-      "used_by": []
-    },
-    {
-      "doc": "Open the gripper fully: 0.04 m per finger, the Franka hand's (FR3 and Panda) widest.",
-      "inputs": [
-        "robot",
-        "${robot.gripper_joint}"
-      ],
-      "kind": "recipe",
-      "level": "STEP",
-      "name": "OpenGripper",
-      "outputs": [],
-      "source": "steps/OpenGripper.yaml",
-      "used_by": [
-        "GoToRest",
-        "Place",
-        "RegraspTurned",
-        "Release"
-      ]
-    },
-    {
       "doc": "Executes a gripper control action to the specified target position.",
       "inputs": [
         "robot",
-        "gripper_goal_pos"
+        "gripper_goal_pos=None",
+        "width=None"
       ],
       "kind": "leaf",
       "level": "STEP",
@@ -447,8 +402,11 @@
       "outputs": [],
       "source": "steps/end_effector/gripper_control.py",
       "used_by": [
-        "CloseGripper",
-        "OpenGripper"
+        "GoToRest",
+        "Pick",
+        "Place",
+        "RegraspTurned",
+        "Release"
       ]
     },
     {
@@ -552,21 +510,6 @@
         "CarryToSupport",
         "Pick"
       ]
-    },
-    {
-      "doc": "Pauses the recording; the episode stays open and StartRecording resumes it.",
-      "inputs": [
-        "robot",
-        "sim_namespace",
-        "scene_id",
-        "timeout_sec=60.0"
-      ],
-      "kind": "leaf",
-      "level": "UTILITY",
-      "name": "PauseRecording",
-      "outputs": [],
-      "source": "utility/recording.py",
-      "used_by": []
     },
     {
       "doc": "Project an object's full 3D orientation onto the pure Z-rotation of the base frame, assuming the object is meant to be reached from straight above.",

@@ -7,7 +7,7 @@ an `output_map` they return only the outputs it names.
   fixed offset -- a stack, a row -- is in place, via `is_at_offset`)
 - `rotation.py`: `ProjectRotationToBaseZ`, `ReduceRotationToSymmetry`
 - `collection.py`: `GetItem`; `wait.py`: `WaitForSeconds`
-- `recording.py`: `StartRecording`, `PauseRecording`, `StopRecording`, `SetPrompt` (task and
+- `recording.py`: `StartRecording`, `StopRecording`, `SetPrompt` (task and
   subtask prompts)
 - `exception.py`: `NodeException`, which always fails, to trigger a fallback
 - YAML recipes: `StartEpisode`, `StopEpisode`, `CameraHold`; see `../CATALOGUE.md`
