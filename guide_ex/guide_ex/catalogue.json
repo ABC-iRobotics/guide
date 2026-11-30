@@ -62,7 +62,7 @@
       ]
     },
     {
-      "doc": "Pick the target up from above (cube_pose): approach 10 cm over it, grasp 1 cm above its centre, close, lift 20 cm, and fail (NoGrasp) unless the fingers hold it.",
+      "doc": "Pick the target up from above (cube_pose): approach `approach` over it (10 cm), grasp at `grasp` (1 cm above its centre) at `grasp_speed`, close, wait `settle` s, lift to `lift` (20 cm), and fail (NoGrasp) unless the fingers hold it. The offsets are in the target's frame.",
       "inputs": [
         "cube_pose",
         "rest_pose",
@@ -70,7 +70,12 @@
         "robot_prim",
         "scene_namespace",
         "sim_namespace",
-        "target"
+        "target",
+        "${....static_args.approach}",
+        "${....static_args.grasp_speed}",
+        "${....static_args.grasp}",
+        "${....static_args.lift}",
+        "${....static_args.settle}"
       ],
       "kind": "recipe",
       "level": "SUBTASK",
@@ -82,25 +87,6 @@
       "used_by": [
         "PickAndPlace",
         "PutOn"
-      ]
-    },
-    {
-      "doc": "A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp 90 deg about z to try the other pair of faces; its parent then resumes at Pick.",
-      "inputs": [
-        "robot",
-        "scene_namespace",
-        "sim_namespace",
-        "target"
-      ],
-      "kind": "recipe",
-      "level": "SUBTASK",
-      "name": "PickRecovery",
-      "outputs": [
-        "cube_pose"
-      ],
-      "source": "subtasks/PickRecovery.yaml",
-      "used_by": [
-        "PickAndPlace"
       ]
     },
     {
@@ -140,6 +126,26 @@
       "source": "subtasks/PlaceOn.yaml",
       "used_by": [
         "PutOn"
+      ]
+    },
+    {
+      "doc": "A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp by `turn` (90 deg about z: the other pair of faces); its parent then resumes at Pick.",
+      "inputs": [
+        "robot",
+        "scene_namespace",
+        "sim_namespace",
+        "target",
+        "${....static_args.turn}"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "RegraspTurned",
+      "outputs": [
+        "cube_pose"
+      ],
+      "source": "subtasks/RegraspTurned.yaml",
+      "used_by": [
+        "PickAndPlace"
       ]
     },
     {
@@ -227,10 +233,10 @@
       "source": "sequences/TopDownPose.yaml",
       "used_by": [
         "PickAndPlace",
-        "PickRecovery",
         "Place",
         "PlaceOn",
-        "PutOn"
+        "PutOn",
+        "RegraspTurned"
       ]
     },
     {
@@ -424,8 +430,8 @@
       "source": "steps/OpenGripper.yaml",
       "used_by": [
         "GoToRest",
-        "PickRecovery",
         "Place",
+        "RegraspTurned",
         "Release"
       ]
     },
@@ -706,8 +712,8 @@
         "CarryToSupport",
         "GoToRest",
         "Pick",
-        "PickRecovery",
         "Place",
+        "RegraspTurned",
         "Release",
         "TopDownPose"
       ]
@@ -727,8 +733,8 @@
         "CameraHold",
         "GoToRest",
         "Pick",
-        "PickRecovery",
         "Place",
+        "RegraspTurned",
         "Release"
       ]
     }

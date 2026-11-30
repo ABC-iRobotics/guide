@@ -70,6 +70,34 @@ def test_top_down_pose_in_frame_measures_in_scene():
     assert pose.children[2].static_args["heading_axis"] == "auto"
 
 
+def _z(node):
+    return node.static_args["l_pose"].position.to_numpy()[2]
+
+
+def test_pick_defaults_equal_dev_pick_and_lift_is_a_param():
+    pick = load({"ref": "Pick"}, values=VALUES)
+    deep = load({"ref": "Pick", "static_args": {"lift": {"position": [0.0, 0.0, 0.28]}}}, values=VALUES)
+
+    by = {c.name: c for c in pick.children}
+    assert [_z(by[n]) for n in ("TransformCubeApproachPose", "TransformCubeGraspPose", "TransformCubeRetreatPose")] \
+        == pytest.approx([0.1, 0.01, 0.2])
+    assert (by["MoveToCube"].static_args["speed"], by["WaitAfterClose"].static_args["seconds"]) == (0.2, 0.5)
+    assert _z(next(c for c in deep.children if c.name == "TransformCubeRetreatPose")) == pytest.approx(0.28)
+
+
+def test_regrasp_turned_order():
+    turn = {"orientation": {"euler": ["z", -1.5707963267948966]}}
+    rec = load({"ref": "RegraspTurned", "alias": "PickRecovery", "static_args": {"turn": turn}}, values=VALUES)
+
+    assert isinstance(rec, RecoveryNode)
+    assert (rec.name, rec.resume_target) == ("PickRecovery", "Pick")
+    assert [c.name for c in rec.children] == ["GetTargetPose", "OpenGripperRecovery", "WaitAfterOpenRecovery",
+                                              "RotateCubePose"]
+    assert [type(c).__name__ for c in rec.children[1:]] == ["SetGripperState", "WaitForSeconds", "TransformPose"]
+    yaw = rec.children[3].static_args["r_pose"].orientation.to_scipy().as_euler("xyz")[2]
+    assert yaw == pytest.approx(-1.5707963267948966)
+
+
 def test_placeon_name():
     place_on = load({"ref": "PlaceOn"}, values=VALUES)
 

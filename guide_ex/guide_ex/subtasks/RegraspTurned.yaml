@@ -1,9 +1,11 @@
-# A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp
-# 90 deg about z to try the other pair of faces; its parent then resumes at Pick.
+# A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp by
+# `turn` (90 deg about z: the other pair of faces); its parent then resumes at Pick.
 node_type: RecoveryNode
-name: PickRecovery
+name: RegraspTurned
 level: SUBTASK
 dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, target: target}
+static_args:
+  turn: {orientation: {euler: ['z', 1.5707963267948966]}}
 resume_target: Pick
 children:
   - {ref: TopDownPose, alias: GetTargetPose, dynamic_map: {prim: target}, output_map: {pose: cube_pose}}
@@ -16,7 +18,6 @@ children:
   - ref: TransformPose
     alias: RotateCubePose
     dynamic_map: {l_pose: cube_pose}
-    static_args:
-      r_pose: {orientation: {euler: ['z', 1.5707963267948966]}}
+    static_args: {r_pose: "${....static_args.turn}"}
     output_map: {pose: cube_pose}
 output_map: {cube_pose: cube_pose}

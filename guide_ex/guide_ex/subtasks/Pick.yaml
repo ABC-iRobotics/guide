@@ -1,5 +1,6 @@
-# Pick the target up from above (cube_pose): approach 10 cm over it, grasp 1 cm above its centre,
-# close, lift 20 cm, and fail (NoGrasp) unless the fingers hold it.
+# Pick the target up from above (cube_pose): approach `approach` over it (10 cm), grasp at `grasp`
+# (1 cm above its centre) at `grasp_speed`, close, wait `settle` s, lift to `lift` (20 cm), and fail
+# (NoGrasp) unless the fingers hold it. The offsets are in the target's frame.
 node_type: CompositeNode
 name: Pick
 level: SUBTASK
@@ -11,12 +12,17 @@ dynamic_map:
   target: target
   cube_pose: cube_pose
   rest_pose: rest_pose
+static_args:
+  approach: {position: [0.0, 0.0, 0.1]}
+  grasp: {position: [0.0, 0.0, 0.01]}
+  lift: {position: [0.0, 0.0, 0.2]}
+  settle: 0.5
+  grasp_speed: 0.2
 children:
   - ref: TransformPose
     alias: TransformCubeApproachPose
     dynamic_map: {r_pose: cube_pose}
-    static_args:
-      l_pose: {position: [0.0, 0.0, 0.1]}
+    static_args: {l_pose: "${....static_args.approach}"}
     output_map: {pose: cube_approach_pose}
   - ref: MoveToCartesianPose
     alias: MoveToCubeApproach
@@ -25,23 +31,21 @@ children:
   - ref: TransformPose
     alias: TransformCubeGraspPose
     dynamic_map: {r_pose: cube_pose}
-    static_args:
-      l_pose: {position: [0.0, 0.0, 0.01]}
+    static_args: {l_pose: "${....static_args.grasp}"}
     output_map: {pose: cube_grasp_pose}
   - ref: MoveToCartesianPose
     alias: MoveToCube
     dynamic_map: {robot: robot, target_pose: cube_grasp_pose}
-    static_args: {speed: 0.2, cartesian: true}
+    static_args: {speed: "${....static_args.grasp_speed}", cartesian: true}
   - ref: CloseGripper
   - ref: WaitForSeconds
     alias: WaitAfterClose
     dynamic_map: {timer: robot}
-    static_args: {seconds: 0.5}
+    static_args: {seconds: "${....static_args.settle}"}
   - ref: TransformPose
     alias: TransformCubeRetreatPose
     dynamic_map: {r_pose: cube_pose}
-    static_args:
-      l_pose: {position: [0.0, 0.0, 0.2]}
+    static_args: {l_pose: "${....static_args.lift}"}
     output_map: {pose: cube_retreat_pose}
   - ref: MoveToCartesianPose
     alias: MoveToCubeRetreat
