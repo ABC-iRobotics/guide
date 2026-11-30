@@ -16,7 +16,7 @@ up and drops it into that bin, moved by the OSCBF controller (the default; `cont
 | `config/randomize.yaml` | Replicator YAML: the blocks uniform over the table with any yaw, the bins fixed, a 0.1 m zone grid (3 x 4 = 12 zones) for the drawn block. |
 | `config/reset.yaml` | Replicator YAML for the Reset service: blocks in a row, bins, arm and fingers at home. |
 | `config/success.yaml` | `is_prim_contained`: the block inside the bin. |
-| `launch/bringup.launch.py` | Per scene (`num_env`, default 1): MoveIt (`franka_fr3_moveit_config`'s `guide_moveit.launch.py`, only for `controller: moveit`) and the `solve_task` node under the `.venv` Python, given the controller, the camera transition's duration and `dataset.fps` from `config/init.yaml`; WaitForCameras holds the arm for the duration plus one frame period. |
+| `launch/bringup.launch.py` | Per scene (`num_env`, default 1): MoveIt (`franka_fr3_moveit_config`'s `guide_moveit.launch.py`, only for `controller: moveit`) and the `solve_task` node under the pixi Python, given the controller, the camera transition's duration and `dataset.fps` from `config/init.yaml`; WaitForCameras holds the arm for the duration plus one frame period. |
 | `assets/` | `block_bin.usd`, the scene, and the RealSense D435 camera mount it references. |
 
 ## Usage

@@ -1,8 +1,8 @@
 """Robot description pipeline (S2b spec 4.2): Isaac USD -> URDF + XRDF for guide_motion.
 
-Run once per robot, in the Isaac venv, with no other Isaac process running:
+Run once per robot, in the pixi env, with no other Isaac process running:
 
-    OMNI_KIT_ACCEPT_EULA=YES env -u CUDA_DEVICE_ORDER ~/ros2_ws/.venv/bin/python -m guide_motion.description --robot fr3
+    OMNI_KIT_ACCEPT_EULA=YES env -u CUDA_DEVICE_ORDER ~/ros2_ws/src/guide/.pixi/envs/default/bin/python -m guide_motion.description --robot fr3
 
 Only main() starts Kit. Everything above it is plain Python, tested without Isaac.
 """

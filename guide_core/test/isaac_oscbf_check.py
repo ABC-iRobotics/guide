@@ -1,6 +1,6 @@
 """Headless Isaac checks for the OSCBF host (S2b spec 7). Run by hand, one Isaac at a time:
 
-    OMNI_KIT_ACCEPT_EULA=YES env -u CUDA_DEVICE_ORDER ~/ros2_ws/.venv/bin/python \\
+    OMNI_KIT_ACCEPT_EULA=YES env -u CUDA_DEVICE_ORDER ~/ros2_ws/src/guide/.pixi/envs/default/bin/python \\
         ~/ros2_ws/src/guide/guide_core/test/isaac_oscbf_check.py --robot fr3 --mode torque --check hold --out /tmp/x.json
 
 hold:   no targets for 5 s, so the host's stale hold: mean tool error over the last 4 s <= 0.1 mm.

@@ -18,15 +18,15 @@ def generate_launch_description():
         "GUIDE",
     )
 
-    # Isaac Sim 6.0 is pip-installed into the '.venv' virtualenv on Python 3.12 —
+    # Isaac Sim 6.0 is pip-installed into the guide repo's pixi env on Python 3.12 —
     # the SAME interpreter as ROS 2 Jazzy — so ROS 2 works natively: no bundled
     # rclpy, no PYTHONPATH/LD_LIBRARY_PATH scrubbing, no message-package overlay.
-    # Source Jazzy + the workspace before launching; the spawned venv Python then
+    # Source Jazzy + the workspace before launching; the spawned env Python then
     # picks up rclpy/guide_msgs from the inherited environment. Override the
     # interpreter with ISAACSIM_PYTHON.
     default_python = os.environ.get(
         "ISAACSIM_PYTHON",
-        os.path.join(os.path.expanduser("~"), "ros2_ws", ".venv", "bin", "python"),
+        os.path.join(os.path.expanduser("~"), "ros2_ws", "src", "guide", ".pixi", "envs", "default", "bin", "python"),
     )
 
     # Isaac Sim 6.0 requires the EULA to be accepted non-interactively.
@@ -54,7 +54,7 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "python_executable",
                 default_value=default_python,
-                description="Path to the Isaac Sim Python interpreter (the '.venv' Python 3.12 "
+                description="Path to the Isaac Sim Python interpreter (the pixi env's Python 3.12 "
                 "for pip-installed Isaac Sim 6.0; override via ISAACSIM_PYTHON).",
             ),
             ExecuteProcess(

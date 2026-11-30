@@ -60,8 +60,9 @@ guide/
 └── TODO.md            deferred work
 ```
 - `modules/` is git-ignored; it holds the separately cloned dependencies `pymoveit2` and
-  `irob_lerobot_ros` (see [Installation](#installation), step 2) and the lerobot submodule
-  `modules/lerobot` (step 3).
+  `irob_lerobot_ros` (see [Installation](#installation), step 2). `modules/lerobot` is no longer
+  used by the install (lerobot comes from PyPI); it is kept as a source reference only.
+- `pixi.toml` and `pixi.lock` pin the Python environment (step 3); `.pixi/` is git-ignored.
 - Two companion packages are kept outside this repository: `block_bin_eval` (policy
   evaluation for `block_bin`) and `guide_dataset_tools` (building, merging and inspecting
   LeRobot datasets).
@@ -72,7 +73,7 @@ guide/
 - [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation.html)
 - [MoveIt 2 (Jazzy)](https://moveit.picknik.ai/main/index.html)
 - NVIDIA GPU with a recent driver (Isaac Sim 6.0 requirement)
-- [`uv`](https://docs.astral.sh/uv/) — used to create the Python 3.12 environment
+- [`pixi`](https://pixi.sh/) >= 0.84 — creates the Python 3.12 environment from `pixi.toml`
 
 ```bash
 # Ubuntu 24.04 with ROS 2 Jazzy (ros-base) installed:
@@ -89,11 +90,11 @@ sudo apt-get install -y --no-install-recommends \
   libgl1 libglu1-mesa libvulkan1 libegl1 libxt6 libxrandr2 libxi6 libsm6 libice6
 sudo rosdep init 2>/dev/null || true   # Register installs a task's system dependencies with rosdep
 rosdep update
-curl -LsSf https://astral.sh/uv/0.11.26/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"   # the installer puts uv on the PATH of new shells only
+curl -fsSL https://pixi.sh/install.sh | bash
+export PATH="$HOME/.pixi/bin:$PATH"    # the installer puts pixi on the PATH of new shells only
 ```
 
-> **Isaac Sim 6.0.1** is installed with `pip` into a project virtual environment during
+> **Isaac Sim 6.0.1** is installed from PyPI into a pixi environment during
 > [Installation](#installation) — no standalone install is needed. Because 6.0 runs on **Python 3.12,
 > the same interpreter as ROS 2 Jazzy**, ROS 2 works *natively* (no bundled rclpy, no message overlay).
 
@@ -110,77 +111,29 @@ git clone https://github.com/PickNikRobotics/topic_based_ros2_control.git
 ```
 
 **2. Fetch GUIDE's submodules** at the commits it pins: `irob_lerobot_ros`, `irob_franka_ros2`,
-`pymoveit2`, `lerobot` (under `modules/`) and `oscbf` (under `guide_motion/external/`). Don't use
+`pymoveit2` (under `modules/`) and `oscbf` (under `guide_motion/external/`). Don't use
 `--recursive`: `irob_lerobot_ros`'s own nested lerobot must stay uninitialised
-([INSTALLATION.md](INSTALLATION.md) §1):
+([INSTALLATION.md](INSTALLATION.md) §1). `modules/lerobot` is not needed:
 ```bash
-git -C ~/ros2_ws/src/guide submodule update --init
+git -C ~/ros2_ws/src/guide submodule update --init \
+  modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
 ```
 
-**3. Create the Python 3.12 environment and install Isaac Sim 6.0.1 + dependencies:**
+**3. Create the Python 3.12 environment** (Isaac Sim 6.0.1, torch, lerobot 0.6.1, the GUIDE
+packages) from `pixi.toml` and `pixi.lock`, which are the source of truth; `--locked` fails
+instead of re-solving if the lock is out of date:
 ```bash
-cd ~/ros2_ws
-uv venv --python /usr/bin/python3.12 .venv
-PINS=src/guide/modules/isaac6-safe-pins.txt
-# Isaac Sim 6.0.1's exact pins + the two the rest of .venv needs (not tracked: modules/ is git-ignored):
-cat > $PINS <<'EOF'
-numpy==2.3.1
-torch==2.11.0
-torchvision==0.26.0
-packaging==26.0
-opencv-python-headless==4.13.0.90
-filelock==3.25.2
-click==8.1.7
-typing-extensions==4.12.2
-jinja2==3.1.5
-huggingface-hub==1.16.1
-fsspec==2026.2.0
-EOF
-
-# PyTorch first — match the wheel index to the machine's CUDA version (cu130 shown):
-uv pip install --python .venv/bin/python torch==2.11.0 torchvision==0.26.0 -c $PINS \
-  --index-url https://download.pytorch.org/whl/cu130
-
-# Isaac Sim 6.0.1 (--prerelease=allow is required by a pre-release build dependency):
-uv pip install --python .venv/bin/python "isaacsim[all,extscache]==6.0.1.0" -c $PINS \
-  --extra-index-url https://pypi.nvidia.com --index-strategy unsafe-best-match --prerelease=allow
-
-# lerobot 0.6.1, rebuilt from the submodule modules/lerobot (7e241bd) with exactly its numpy and
-# packaging caps raised to Isaac's pins; the submodule itself is never edited:
-git -C src/guide submodule update --init modules/lerobot
-# colcon would try to identify the checkout as a package and print an ERROR on every build; hide it
-# without touching the submodule (untracked, excluded in the submodule's own info/exclude):
-touch src/guide/modules/lerobot/COLCON_IGNORE
-echo COLCON_IGNORE >> "$(git -C src/guide/modules/lerobot rev-parse --git-path info/exclude)"
-LEROBOT=$(mktemp -d)
-git -C src/guide/modules/lerobot archive HEAD | tar -x -C $LEROBOT
-python3 - $LEROBOT/pyproject.toml <<'EOF'
-import pathlib, sys
-path = pathlib.Path(sys.argv[1])
-text = path.read_text()
-for old, new in [('"numpy>=2.0.0,<2.3.0"', '"numpy>=2.0.0,<2.4.0"'),
-                 ('"packaging>=24.2,<26.0"', '"packaging>=24.2,<27.0"'),
-                 ('version = "0.6.1"', 'version = "0.6.1+guide.1"')]:
-    if text.count(old) != 1:
-        sys.exit(f"{path}: expected {old} exactly once, found {text.count(old)}: not lerobot v0.6.1?")
-    text = text.replace(old, new)
-path.write_text(text)
-EOF
-# (building the copy needs network access: uv fetches the setuptools build backend)
-uv pip install --python .venv/bin/python --no-sources $LEROBOT python-fcl "transformers>=5.4,<5.6" -c $PINS
-rm -rf $LEROBOT
-git -C src/guide submodule update --init guide_motion/external/oscbf   # OSCBF (MIT), pinned
-uv pip install --python .venv/bin/python -c $PINS -e "src/guide/guide_motion[test]"   # S2b motion layer
-uv pip check --python .venv/bin/python     # pass: no incompatibility lines ("All installed packages are compatible")
+cd ~/ros2_ws/src/guide
+pixi install --locked        # -> .pixi/envs/default/bin/python
 ```
-> Pass `-c $PINS` on every install: it holds Isaac's nine exact pins plus `huggingface-hub==1.16.1`
-> (1.24 needs `click>=8.4.2`) and `fsspec==2026.2.0`. No lerobot release resolves with them
-> (0.6.x caps `numpy<2.3.0` and `packaging<26.0`), so lerobot 0.6.1 is rebuilt from a copy of the
-> `modules/lerobot` submodule with exactly those two caps raised and the version `0.6.1+guide.1`;
-> the script stops if the upstream lines differ. `--no-sources` keeps lerobot's own cu128 torch
-> index out. Step by step and why: [INSTALLATION.md](INSTALLATION.md), section 2.
+> Isaac Sim, torch (cu130) and the other packages come from PyPI and the NVIDIA and PyTorch
+> indexes, all pinned in `pixi.toml`. lerobot 0.6.1 itself comes from PyPI unchanged: its caps
+> (`numpy<2.3.0`, `packaging<26.0`) clash with Isaac's exact pins, and pixi's
+> `dependency-overrides` (`numpy==2.3.1`, `packaging==26.0`, `huggingface-hub==1.16.1`) give
+> Isaac's pins precedence, so no patched lerobot build is needed. Why: [INSTALLATION.md](INSTALLATION.md), section 2.
 
-**4. Build the workspace** (`.venv` is hidden, so colcon skips it automatically):
+**4. Build the workspace** (colcon still builds with the system `/usr/bin/python3`; `.pixi/` is
+hidden, so colcon skips it):
 ```bash
 source /opt/ros/jazzy/setup.bash          # or setup.zsh
 cd ~/ros2_ws
@@ -198,8 +151,9 @@ export CYCLONEDDS_URI=file://$HOME/ros2_ws/install/guide_core/share/guide_core/c
 ```
 
 Launch GUIDE from the `guide_core` package. This starts a singleton Isaac Sim instance
-through the `.venv` interpreter (accepting the Isaac EULA automatically) and a ROS 2 node
-that can register new scenes as needed.
+through the pixi interpreter (`.pixi/envs/default/bin/python`, accepting the Isaac EULA
+automatically) and a ROS 2 node that can register new scenes as needed. Source ROS 2 Jazzy and the
+workspace first: the pixi Python imports `rclpy` and `guide_msgs` from them.
 
 ```bash
 ros2 launch guide_core bringup.launch.py
@@ -208,7 +162,7 @@ ros2 launch guide_core bringup.launch.py
 
 Register a task's scene with the simulator, then launch the task from `guide_tasks`. For
 example, the `block_bin` pick-and-place demonstration task (its launch file starts the task's
-solver node, under the `.venv` interpreter, for each scene, and MoveIt under
+solver node, under the pixi interpreter, for each scene, and MoveIt under
 `robots.franka.controller: moveit` (the shipped default is `oscbf`); after changing that switch, rebuild
 block_bin, restart GUIDE, register the scene, then launch):
 
@@ -322,7 +276,7 @@ printf 'jobs:\n  - {task: block_bin, zones: [], counts: [5]}\n' > plan.yaml
 docker run --rm --init --shm-size=8g \
   -e GUIDE_PLAN=/plan.yaml -e GUIDE_OUTPUT=/out -e GUIDE_MAX_SCENES=1 \
   -v "$PWD/plan.yaml:/plan.yaml:ro" -v ~/dataset/block_bin:/out -v guide-scratch:/scratch \
-  guide:build bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && exec /root/ros2_ws/.venv/bin/python /root/ros2_ws/src/guide/docker/runner/guide_container.py'
+  guide:build bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && exec /root/ros2_ws/src/guide/.pixi/envs/default/bin/python /root/ros2_ws/src/guide/docker/runner/guide_container.py'
 ```
 The runner (`docker/runner/guide_container.py`) starts GUIDE, registers each job's task with its
 bring-up, spreads the jobs over `GUIDE_MAX_SCENES` scenes, and moves every finished dataset to
@@ -503,7 +457,7 @@ Each frame of a shipped task (10 fps, three cameras: `top`, `base`, `wrist`):
 
 | Feature | Shape | Content |
 |---|---|---|
-| `observation.state` | 14 | `x y z rx ry rz` — the end effector relative to the robot's base (position in m, rotation vector in rad); `joint1.pos … joint7.pos`, `gripper.pos`. A task can list more keys: `<joint>.vel`, `<joint>.eff` (joint velocity, measured effort), `vx … wz` (TCP twist), `fx … tz` (TCP wrench), see `guide_core/scene/extra_features.py` |
+| `observation.state` | 14 | `x y z rx ry rz` — the end effector relative to the robot's base (position in m, rotation vector in rad); `joint1.pos … joint7.pos`, `gripper.pos`. A task can list more keys: `<joint>.vel`, `<joint>.eff` (joint velocity, measured effort), `vx … wz` (TCP twist), `fx … tz` (TCP wrench), see `guide_core/guide_core/scene/extra_features.py` |
 | `action` | 14 | `x y z rx ry rz` — the end-effector motion since the previous frame (`rx ry rz` a rotation vector); the extra keys above are copies of the measured value; `joint1.pos … gripper.pos` — the joint command |
 | `observation.images.<camera>` | 480×640×3 | RGB (AV1) |
 | `observation.images.<camera>_depth` | 480×640×1 | depth in millimetres (12-bit, log-quantized, HEVC) |
@@ -568,8 +522,8 @@ which the injection does not reach.
   takes `127.0.0.1:50050` and kills its holder. Use one simulator and add scenes instead.
 - **Every camera image comes back empty:** `CUDA_DEVICE_ORDER` is set in the simulator's
   environment; unset it.
-- **`uv pip check` reports incompatibilities** (an install without `-c $PINS`): restore all eleven pins with
-  `uv pip install --python .venv/bin/python -c $PINS -r $PINS --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match`, and re-run the lerobot rebuild step if a PyPI lerobot crept in with the drift.
+- **The environment drifted** (an install outside the lock): `pixi install --locked` in
+  `~/ros2_ws/src/guide` restores it from `pixi.lock`.
 - **Depth videos do not play in a browser or the Hugging Face viewer:** browsers cannot decode
   12-bit HEVC; read them with the `pyav` backend as above.
 - Official docs: [Isaac Sim 6.0](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html) · [MoveIt 2](https://moveit.picknik.ai/main/index.html) · [LeRobot](https://github.com/huggingface/lerobot)

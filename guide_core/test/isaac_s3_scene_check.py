@@ -1,8 +1,8 @@
 """S3 v2 Plan B: GUIDE core scene features, checked in a running GUIDE (Isaac 6.0.1 + ROS 2). By hand:
 
-    ~/ros2_ws/.venv/bin/python guide_core/test/isaac_s3_scene_check.py make <dir>
+    ~/ros2_ws/src/guide/.pixi/envs/default/bin/python guide_core/test/isaac_s3_scene_check.py make <dir>
     ros2 launch guide_core bringup.launch.py        # GUIDE up, ROS sourced
-    ~/ros2_ws/.venv/bin/python guide_core/test/isaac_s3_scene_check.py check <dir> --out <report.json>
+    ~/ros2_ws/src/guide/.pixi/envs/default/bin/python guide_core/test/isaac_s3_scene_check.py check <dir> --out <report.json>
 
 make writes two synthetic tasks from S1's converted LIBERO assets (~/libero_assets/usd), one per robot
 profile: <dir>/s3_fr3 and <dir>/s3_panda. Each is a RecipeScene whose config/scene.yaml creates a wooden

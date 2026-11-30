@@ -48,13 +48,13 @@ def generate_nodes(context, *args, **kwargs):
             os.environ["CYCLONEDDS_URI"] = f"file://{cdds_cfg}"
 
     # solve_task imports irob_lerobot_ros -> lerobot (torch), which lives in the
-    # Isaac '.venv' (Python 3.12, same as Jazzy). The block_bin console script's
+    # guide repo's pixi env (Python 3.12, same as Jazzy). The block_bin console script's
     # shebang points at the system python3 that lacks lerobot, so run it under the
-    # venv interpreter via a launch prefix. pymoveit2 + irob_lerobot_ros come from
-    # the sourced workspace; lerobot from the venv. Override via ISAACSIM_PYTHON.
+    # pixi env interpreter via a launch prefix. pymoveit2 + irob_lerobot_ros come from
+    # the sourced workspace; lerobot from the pixi env. Override via ISAACSIM_PYTHON.
     venv_python = os.environ.get(
         "ISAACSIM_PYTHON",
-        os.path.join(os.path.expanduser("~"), "ros2_ws", ".venv", "bin", "python"),
+        os.path.join(os.path.expanduser("~"), "ros2_ws", "src", "guide", ".pixi", "envs", "default", "bin", "python"),
     )
 
     # GUIDE FR3 MoveIt bring-up. This is the Jazzy topic_based variant

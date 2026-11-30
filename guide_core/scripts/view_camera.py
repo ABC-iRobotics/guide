@@ -7,15 +7,15 @@ resize and centre-crop to the dataset resolution. If this window is black or stu
 so is the policy's input -- which is the point of watching it here rather than in rqt,
 whose compressed transport only knows jpeg/png and cannot decode the h264 stream.
 
-Tk and PIL rather than ``cv2.imshow``: the venv has ``opencv-python-headless``
+Tk and PIL rather than ``cv2.imshow``: the pixi env has ``opencv-python-headless``
 (``GUI: NONE`` in its build information), so imshow raises "The function is not
 implemented" no matter what display is available. Tk and PIL are both already there.
 
-Needs the ROS environment and the venv that has PyAV:
+Needs the ROS environment and the pixi env that has PyAV:
 
     source /opt/ros/jazzy/setup.zsh
     source ~/ros2_ws/install/setup.zsh
-    ~/ros2_ws/.venv/bin/python guide_core/scripts/view_camera.py cam_top
+    ~/ros2_ws/src/guide/.pixi/envs/default/bin/python guide_core/scripts/view_camera.py cam_top
 
 q or Esc closes the window.
 """

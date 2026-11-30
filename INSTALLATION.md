@@ -6,9 +6,10 @@ port, kept as history.
 
 > **Reproducibility guardrails**
 > - **No system packages are modified** beyond the prerequisites (§0). Every Python install
->   goes into the workspace virtualenv `~/ros2_ws/.venv`; no changes to `/opt/ros/jazzy`.
-> - Isaac Sim's exact pins are protected with a constraints file
->   (`modules/isaac6-safe-pins.txt`) on every install into `.venv`.
+>   goes into the pixi environment `~/ros2_ws/src/guide/.pixi/envs/default`; no changes to
+>   `/opt/ros/jazzy`.
+> - The environment is `pixi.toml` + `pixi.lock` (repo root, both committed). The lock is the
+>   source of truth; `pixi install --locked` reproduces it.
 > - The shell here is **zsh**: always source the `.zsh` ROS setup files.
 
 ---
@@ -18,12 +19,12 @@ port, kept as history.
 Isaac Sim 6.0 runs on **Python 3.12, the interpreter of ROS 2 Jazzy**, so GUIDE uses the
 system rclpy natively: no bundled rclpy, no `/opt/ros` scrubbing, no `guide_msgs` overlay.
 Requirements: Ubuntu 24.04, ROS 2 Jazzy with MoveIt 2, an NVIDIA GPU with a recent driver,
-[`uv`](https://docs.astral.sh/uv/).
+[`pixi`](https://pixi.sh/) >= 0.84.
 
 ### 0. Prerequisites
 
 The `apt` block of the README's [Prerequisites](README.md#prerequisites), on top of ROS 2
-Jazzy ros-base, then `rosdep` and `uv`. The Docker image runs that block verbatim.
+Jazzy ros-base, then `rosdep` and `pixi`. The Docker image runs that block verbatim.
 
 - The `ros-jazzy-*` packages: what `colcon build` needs for the FR3 MoveIt config,
   `topic_based_ros2_control` and GUIDE (the workspace is built without `rosdep install`),
@@ -38,11 +39,9 @@ Jazzy ros-base, then `rosdep` and `uv`. The Docker image runs that block verbati
   MDL material plugin (`omni.iray.libs`' `libneuray.so`) fails to load.
 - `rosdep init`/`update`: `Register` with `bringup: true` installs a fetched task's system
   dependencies with `rosdep install`.
-- `uv` 0.11.26 is the version this guide was tested with. Its installer puts `~/.local/bin`
-  on the PATH of new shells only, so without the `export` the next `uv venv` fails with
-  `uv: command not found`. (The `source $HOME/.local/bin/env` it suggests does the same,
-  but that file is written only when `~/.local/bin` is not on PATH yet, e.g. not in the
-  Docker image.)
+- `pixi` (>= 0.84): `curl -fsSL https://pixi.sh/install.sh | bash`. Its installer puts
+  `~/.pixi/bin` on the PATH of new shells only, so without the `export` the next `pixi install`
+  fails with `pixi: command not found`.
 
 ### 1. Sources
 
@@ -52,7 +51,8 @@ git clone -b dev https://github.com/ABC-iRobotics/guide.git
 git clone -b jazzy https://github.com/ABC-iRobotics/irob_franka_description.git franka_description
 git clone https://github.com/PickNikRobotics/topic_based_ros2_control.git
 # GUIDE's own dependencies, at the commits it pins (no --recursive: see Why)
-git -C guide submodule update --init
+git -C guide submodule update --init \
+  modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
 ```
 
 | Repository | Gives GUIDE |
@@ -62,7 +62,7 @@ git -C guide submodule update --init
 | `irob_franka_description` (`jazzy`) | the FR3 URDF/xacro |
 | `topic_based_ros2_control` | ros2_control over the joint topics Isaac publishes |
 | `modules/pymoveit2`, `modules/irob_lerobot_ros` (submodules) | MoveIt from Python (irob_lerobot_ros imports it at load); the LeRobot robot (`ROS2Robot`) the solvers drive |
-| `modules/lerobot`, `guide_motion/external/oscbf` (submodules) | lerobot 0.6.1, rebuilt in section 2; OSCBF for `guide_motion` |
+| `guide_motion/external/oscbf` (submodule) | OSCBF for `guide_motion` |
 
 **Why:** every repository GUIDE's code imports or launches from is a submodule, pinned to
 the commit GUIDE was tested with (since 2026-10-20; before that `irob_lerobot_ros`,
@@ -71,8 +71,9 @@ the commit GUIDE was tested with (since 2026-10-20; before that `irob_lerobot_ro
 checkout of `irob_lerobot_ros` fails every move with a `TypeError` (`send_action(speed=,
 min_fraction=)`, the `controller` field, the sim-time `sleep`), which a pinned commit rules out.
 - Use `--init` **without** `--recursive`: `irob_lerobot_ros` carries its own nested lerobot
-  submodule, which must stay uninitialised. `.venv` uses the rebuilt `modules/lerobot`
-  (section 2).
+  submodule, which must stay uninitialised.
+- `modules/lerobot` is a submodule too, but the install no longer uses it (lerobot 0.6.1 comes
+  from PyPI, section 2): it is kept as a source reference only, a candidate for removal.
 - To move a pin, check out the commit in the submodule, then `git add modules/<name>` in guide.
 - An older workspace with hand clones:
   - `git submodule update --init` adopts a clone that is already at `modules/<name>`.
@@ -88,88 +89,36 @@ min_fraction=)`, the `controller` field, the sim-time `sleep`), which a pinned c
 ### 2. Python environment
 
 ```bash
-cd ~/ros2_ws
-uv venv --python /usr/bin/python3.12 .venv
-PINS=src/guide/modules/isaac6-safe-pins.txt
-cat > $PINS <<'EOF'
-numpy==2.3.1
-torch==2.11.0
-torchvision==0.26.0
-packaging==26.0
-opencv-python-headless==4.13.0.90
-filelock==3.25.2
-click==8.1.7
-typing-extensions==4.12.2
-jinja2==3.1.5
-huggingface-hub==1.16.1
-fsspec==2026.2.0
-EOF
-uv pip install --python .venv/bin/python torch==2.11.0 torchvision==0.26.0 -c $PINS \
-  --index-url https://download.pytorch.org/whl/cu130
-uv pip install --python .venv/bin/python "isaacsim[all,extscache]==6.0.1.0" -c $PINS \
-  --extra-index-url https://pypi.nvidia.com --index-strategy unsafe-best-match --prerelease=allow
-# lerobot 0.6.1, rebuilt from the submodule modules/lerobot (7e241bd) with exactly its numpy and
-# packaging caps raised to Isaac's pins; the submodule itself is never edited:
-git -C src/guide submodule update --init modules/lerobot
-# colcon would try to identify the checkout as a package and print an ERROR on every build; hide it
-# without touching the submodule (untracked, excluded in the submodule's own info/exclude):
-touch src/guide/modules/lerobot/COLCON_IGNORE
-echo COLCON_IGNORE >> "$(git -C src/guide/modules/lerobot rev-parse --git-path info/exclude)"
-LEROBOT=$(mktemp -d)
-git -C src/guide/modules/lerobot archive HEAD | tar -x -C $LEROBOT
-python3 - $LEROBOT/pyproject.toml <<'EOF'
-import pathlib, sys
-path = pathlib.Path(sys.argv[1])
-text = path.read_text()
-for old, new in [('"numpy>=2.0.0,<2.3.0"', '"numpy>=2.0.0,<2.4.0"'),
-                 ('"packaging>=24.2,<26.0"', '"packaging>=24.2,<27.0"'),
-                 ('version = "0.6.1"', 'version = "0.6.1+guide.1"')]:
-    if text.count(old) != 1:
-        sys.exit(f"{path}: expected {old} exactly once, found {text.count(old)}: not lerobot v0.6.1?")
-    text = text.replace(old, new)
-path.write_text(text)
-EOF
-# (building the copy needs network access: uv fetches the setuptools build backend); omegaconf
-# loads guide_ex's YAML recipes:
-uv pip install --python .venv/bin/python --no-sources $LEROBOT python-fcl "transformers>=5.4,<5.6" omegaconf==2.4.0 -c $PINS
-rm -rf $LEROBOT
-git -C src/guide submodule update --init guide_motion/external/oscbf   # OSCBF (MIT) at its pinned commit
-uv pip install --python .venv/bin/python -c $PINS -e "src/guide/guide_motion[test]"   # S2b motion layer
-uv pip check --python .venv/bin/python     # pass: no incompatibility lines ("All installed packages are compatible")
+cd ~/ros2_ws/src/guide
+pixi install --locked        # -> .pixi/envs/default/bin/python (conda-forge Python 3.12)
 ```
 
-- `--prerelease=allow`: isaacsim-core needs the pre-release `tinyobjloader==2.0.0rc13`,
-  which uv skips by default.
-- `-c $PINS` on every install into `.venv`. `$PINS` holds Isaac 6.0.1's nine exact pins
-  (`isaacsim-kernel`, `isaacsim-core`) and two more the rest of `.venv` needs with them:
-  `huggingface-hub==1.16.1` (1.24 needs `click>=8.4.2`; Isaac pins `click==8.1.7`) and
-  `fsspec==2026.2.0` (pinned by isaacsim-core). `uv pip check` passes when it prints no
-  incompatibility line (uv then says "All installed packages are compatible"); any such line is drift.
-- **lerobot, step by step.** No lerobot release resolves with Isaac's pins: 0.6.x caps
-  `numpy<2.3.0` and `packaging<26.0` (Isaac: 2.3.1, 26.0), 0.4–0.5 cap torch/torchvision below
-  Isaac's, 0.3.2 needs `fsspec<=2025.3.0`. So `.venv` gets lerobot 0.6.1 rebuilt from a copy of
-  the submodule `modules/lerobot` (v0.6.1, 7e241bd):
-  1. `git submodule update --init modules/lerobot` checks out the pinned commit;
-  2. `git archive HEAD` copies it into a temporary directory; the submodule is never edited;
-  3. the script changes exactly three lines of the copy's `pyproject.toml`: `numpy>=2.0.0,<2.4.0`,
-     `packaging>=24.2,<27.0` and the version `0.6.1+guide.1` (so `uv pip list` shows it is not
-     PyPI's). It exits with an error if any of the three upstream lines is not found exactly once,
-     i.e. if the submodule is not v0.6.1;
-  4. `uv pip install --no-sources … -c $PINS` builds and installs the copy (network access needed:
-     uv fetches the setuptools build backend), and the copy is deleted. `--no-sources` makes uv
-     ignore lerobot's own `[tool.uv.sources]`, which would fetch torch/torchvision from a
-     pytorch-cu128 index and replace Isaac's 2.11.0+cu130.
+`pixi.toml` + `pixi.lock` are the source of truth; `--locked` fails instead of re-solving when
+the lock is out of date. The `default` environment reproduces the uv `.venv` GUIDE ran on until
+2026-11-30: every package is pinned from that venv's `uv pip freeze` (feature `lerobot061`), minus
+the unused `nvidia-*-cu12` leftovers.
 
-  lerobot runs at Isaac's versions: guide_core + guide_ex (161) and block_bin_eval (351) tests and
-  a LeRobotDataset write/read round trip pass. To move to another lerobot release: bump the
-  submodule, update the three expected lines in the script, rebuild.
-- After a drift (also a cu128 torch pulled in by another project), restore all eleven pins with
-  `uv pip install --python .venv/bin/python -c $PINS -r $PINS --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match`, and re-run the lerobot rebuild step if a PyPI lerobot crept in with the drift.
-- The venv is uv's: it has no `pip`; always `uv pip ... --python .venv/bin/python`.
+- Isaac Sim 6.0.1, torch 2.11.0+cu130 (PyTorch's cu130 index), the NVIDIA index, the
+  `tinyobjloader` pre-release isaacsim-core needs and `guide_motion` (editable path dependency,
+  extra `[test]`) all come from `pixi.toml`. Its `glibc 2.35` platform line matches Isaac's
+  manylinux wheels (Ubuntu 22.04 or newer).
+- **lerobot 0.6.1 comes from PyPI, unchanged.** It caps `numpy<2.3.0` and `packaging<26.0`,
+  while Isaac pins `numpy==2.3.1` and `packaging==26.0`. pixi's `dependency-overrides` (numpy,
+  packaging and `huggingface-hub==1.16.1`, the newest that fits Isaac's `click==8.1.7`) give
+  Isaac's exact pins precedence, so the old `0.6.1+guide.1` rebuild is gone. `modules/lerobot` is
+  no longer used by the install: it is kept as a source reference only (candidate for removal).
 - `guide_motion` (S2b) is a plain Python package, not a colcon one (`COLCON_IGNORE`): it is
-  installed editable into `.venv`, so the solver and the Isaac process import the checkout. OSCBF
-  (MIT) is the git submodule `guide_motion/external/oscbf`, pinned at 6082329 and reached through
-  the symlink `guide_motion/oscbf`; it is not pip-installed because its own pins need numpy<2.
+  installed editable, so the solver and the Isaac process import the checkout. OSCBF (MIT) is the
+  git submodule `guide_motion/external/oscbf` (init it before `pixi install`, §1), pinned at
+  6082329 and reached through the symlink `guide_motion/oscbf`; it is not pip-installed because
+  its own pins need numpy<2.
+- **ROS 2 stays a system install** (`/opt/ros/jazzy`) and colcon still builds with
+  `/usr/bin/python3`. The pixi Python imports `rclpy`, `tf2_ros`, `cv_bridge` and `guide_msgs` from
+  the sourced workspace, so source first, then run it:
+  `source /opt/ros/jazzy/setup.zsh && source ~/ros2_ws/install/setup.zsh && .pixi/envs/default/bin/python ...`.
+- Changing a dependency means editing `pixi.toml`, `pixi install`, and committing both files.
+- Open: `guide_bench` and `block_bin_eval`'s Python dependencies were also uv-installed into the
+  old `.venv`; they are not in `pixi.toml`.
 
 ### 3. Build
 
@@ -181,9 +130,9 @@ colcon build
 source install/setup.zsh
 ```
 
-- `~/.colcon/defaults.yaml`: CMake's FindPython3 otherwise picks uv's `~/.local/bin/python3`
-  (ahead of 3.12 in `PATH`), which lacks `empy`, and rosidl fails with `No module named 'em'`.
-- `.venv` is a hidden directory, so colcon does not descend into it.
+- `~/.colcon/defaults.yaml`: CMake's FindPython3 otherwise picks another Python ahead in `PATH`
+  (an activated pixi or uv one), which lacks `empy`, and rosidl fails with `No module named 'em'`.
+- `.pixi/` is a hidden directory, so colcon does not descend into it.
 - The build is a **copy** install: after editing a package's Python, config or assets,
   rebuild it (`colcon build --packages-select <pkg>`), or the old installed copy keeps
   running. A hand-edited file under `install/` that is newer than its source is not
@@ -206,8 +155,8 @@ ros2 service call /Sim_0/Register guide_msgs/srv/RegisterScene "{path: 'block_bi
 ros2 launch block_bin bringup.launch.py                    # the solver per scene (+ MoveIt under controller: moveit)
 ```
 
-- `bringup.launch.py` runs Isaac through `~/ros2_ws/.venv/bin/python` (override:
-  `ISAACSIM_PYTHON`) and sets `OMNI_KIT_ACCEPT_EULA=YES`. The first start compiles RTX
+- `bringup.launch.py` runs Isaac through
+  `~/ros2_ws/src/guide/.pixi/envs/default/bin/python` (override: `ISAACSIM_PYTHON`) and sets `OMNI_KIT_ACCEPT_EULA=YES`. The first start compiles RTX
   shaders for about two minutes. `camera_topics:=true` adds the `/cam_*` image topics
   (needed only by a live policy).
 - **One GUIDE simulator per machine:** its recorder server listens on `127.0.0.1:50050`
@@ -258,7 +207,7 @@ Both are ament_python packages in `src/`, so the same `colcon build` builds them
 
 ```bash
 cd ~/ros2_ws/src/guide
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ~/ros2_ws/.venv/bin/python -m pytest -q \
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ~/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q \
   guide_core/test guide_ex/test guide_tasks/cube_stack/test guide_tasks/block_bin/test guide_motion/test \
   modules/irob_lerobot_ros/test \
   --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'
