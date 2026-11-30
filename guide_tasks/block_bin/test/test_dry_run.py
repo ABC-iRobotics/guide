@@ -70,6 +70,7 @@ def test_block_bin_moves_in_the_base_frame_and_waits_on_sim_time(startup, recipe
     # free ends: perturbed (precise_end false), aim only on one; never two in a row (a queued free tail has no second free end)
     assert all(p for p, precise, _ in flags if not precise) and not any(aim and precise for _, precise, aim in flags)
     assert not any(not a[1] and not b[1] for a, b in zip(flags, flags[1:]))
+    assert bool(info["misses"]) == (recipe != "flawless")  # the variant's planned misses reached MissPose (retry_mixed always plans 1 or 2)
     if recipe != "flawless":
         return
     # the target, then all four blocks (ClearanceTargetPose looks for neighbours to keep the fingers off;
