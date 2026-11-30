@@ -142,6 +142,13 @@ colcon build
 source install/setup.bash                 # or setup.zsh
 ```
 
+## Branches
+
+- `dev` is the usable framework. `task/base` follows `dev` automatically (a workflow fast-forwards it on every push).
+- New task: `git switch -c task/<name> origin/task/base`. Finish: merge `task/<name>` into `dev`.
+- Keep a task current with `git rebase origin/task/base` (or merge it).
+- Old `feat/*` branches keep the per-commit history.
+
 ## Usage
 
 Every terminal that talks to GUIDE uses Cyclone DDS with the bundled localhost config (see

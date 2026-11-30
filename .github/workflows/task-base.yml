@@ -1,0 +1,18 @@
+name: task-base
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: write
+
+jobs:
+  fast-forward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Fast-forward only: git rejects a non-FF push, so the job fails instead of rewriting task/base.
+      - run: git push origin HEAD:refs/heads/task/base
