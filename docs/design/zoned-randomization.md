@@ -98,7 +98,7 @@ disturbances in the same instruction stay free.
         random: [[0.30, 0.60], [-0.20, 0.20], [0.025, 0.025]]   # region in front
         grid: { enabled: true, resolution: 0.1 }   # <-- grid candidate
       orientation:
-        random: { axis: [0,0,1], angle: 180 }
+        random: { axis: [0,0,1], angle: [-180, 180] }
 - cmd: set_local_poses
   kwargs:
     prim_path: '/bin_0'
