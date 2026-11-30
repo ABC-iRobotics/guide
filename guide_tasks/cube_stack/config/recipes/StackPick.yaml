@@ -1,5 +1,6 @@
-# Pick the next cube (top) up: announce it, 0.275 m over its centre (the TCP ~30 cm over the table),
-# grasp 1 cm above its centre, close, lift back up, and fail (NotHolding) unless it is in the fingers.
+# Pick the next cube (top) up: announce it, 0.275 m over its centre (the TCP ~30 cm over the table; a
+# perturbed episode misses it there, the descent corrects), down to 6 cm over the centre, slowly the
+# last 5 cm to the grasp 1 cm above it, close, lift back up, and fail (NotHolding) unless it is in the fingers.
 # Every move detours through the home joints before it is tried again.
 node_type: CompositeNode
 name: Pick
@@ -26,7 +27,17 @@ children:
   - ref: MoveToCartesianPose
     alias: MoveOverCube
     dynamic_map: {robot: robot, target_pose: over_cube_pose}
-    static_args: {speed: 0.5, cartesian: true}
+    static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false, aim: true}
+  - ref: TransformPose
+    alias: PreGraspPose
+    dynamic_map: {r_pose: cube_pose}
+    static_args:
+      l_pose: {position: [0.0, 0.0, 0.06]}
+    output_map: {pose: pre_grasp_pose}
+  - ref: MoveToCartesianPose
+    alias: MoveToPreGrasp
+    dynamic_map: {robot: robot, target_pose: pre_grasp_pose}
+    static_args: {speed: 0.2, cartesian: true, precise_end: false}
   - ref: TransformPose
     alias: GraspPose
     dynamic_map: {r_pose: cube_pose}
@@ -36,7 +47,7 @@ children:
   - ref: MoveToCartesianPose
     alias: MoveToGrasp
     dynamic_map: {robot: robot, target_pose: grasp_pose}
-    static_args: {speed: 0.2, cartesian: true}
+    static_args: {speed: 0.1, cartesian: true}
   # 0.01 m per finger: past the cube's faces, so the stalled fingers keep squeezing.
   - {ref: SetGripperState, alias: CloseGripper, dynamic_map: {robot: robot}, static_args: {width: 0.01}}
   - ref: WaitForSeconds
@@ -45,7 +56,7 @@ children:
   - ref: MoveToCartesianPose
     alias: LiftCube
     dynamic_map: {robot: robot, target_pose: over_cube_pose}
-    static_args: {speed: 0.5, cartesian: true}
+    static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
   - ref: IsPrimClashing
     alias: CheckHolding
     dynamic_map:
@@ -59,30 +70,7 @@ mode: condition
 condition_expr: holding
 false_branch: {ref: NodeException, alias: NotHolding}
 fallbacks:
-  MoveOverCube:
-    node_type: RecoveryNode
-    name: OverCubeViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverCube
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: OverCubeViaHomeToHome}
-  MoveToGrasp:
-    node_type: RecoveryNode
-    name: GraspViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: MoveOverCube
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: GraspViaHomeToHome}
-  LiftCube:
-    node_type: RecoveryNode
-    name: LiftViaHome
-    level: SEQUENCE
-    dynamic_map: {robot: robot}
-    resume_target: CheckHolding
-    max_retries: 2
-    children:
-      - {ref: MoveHome, alias: LiftViaHomeToHome}
+  MoveOverCube: {ref: RetryViaHome, alias: OverCubeViaHome, resume_target: MoveOverCube}
+  MoveToPreGrasp: {ref: RetryViaHome, alias: PreGraspViaHome, resume_target: MoveOverCube}
+  MoveToGrasp: {ref: RetryViaHome, alias: GraspViaHome, resume_target: MoveOverCube}
+  LiftCube: {ref: RetryViaHome, alias: LiftViaHome, resume_target: CheckHolding}
