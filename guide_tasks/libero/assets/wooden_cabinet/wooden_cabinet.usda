@@ -1,0 +1,420 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "wooden_cabinet"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "wooden_cabinet" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "wooden_cabinet"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.124655105, -0.11010005, 0.0045868047), (0.13177176, 0.11170429, 0.22299), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.1218, -0.07871, -0.095), (0.12888, 0.11005, 0.22299)]
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "base" (
+                    prepend apiSchemas = ["PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0038191043, 0.029464005, 0.10596312)
+                    float3 physics:diagonalInertia = (0.020423394, 0.01609629, 0.014572548)
+                    float physics:mass = 2.2409196
+                    quatf physics:principalAxes = (0.50732577, 0.4936427, 0.5059921, 0.4928584)
+
+                    over "Box"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_1"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_2"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_3"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_4"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_5"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_6"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_7"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box_8"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "cabinet_top" (
+                        prepend apiSchemas = ["PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (1, 1, 1)
+                        float physics:mass = 3
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+
+                        over "Box"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_1"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_2"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_3"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_4"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_5"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_6"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_7"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_8"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "top_level" (
+                            prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+                        )
+                        {
+                            float drive:linear:physics:damping = 50
+                            float drive:linear:physics:stiffness = 0
+                            float drive:linear:physics:targetVelocity = 0
+                        }
+
+                        over "wooden_cabinet_top_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_wood_top>
+                        }
+
+                        over "wooden_cabinet_top_handle_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_steel>
+                        }
+                    }
+
+                    over "cabinet_middle" (
+                        prepend apiSchemas = ["PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (1, 1, 1)
+                        float physics:mass = 3
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+
+                        over "Box"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_1"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_2"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_3"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_4"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_5"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_6"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_7"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_8"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "middle_level" (
+                            prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+                        )
+                        {
+                            float drive:linear:physics:damping = 50
+                            float drive:linear:physics:stiffness = 0
+                            float drive:linear:physics:targetVelocity = 0
+                        }
+
+                        over "wooden_cabinet_middle_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_wood_middle>
+                        }
+
+                        over "wooden_cabinet_middle_handle_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_steel>
+                        }
+                    }
+
+                    over "cabinet_bottom" (
+                        prepend apiSchemas = ["PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0, 0, 0)
+                        float3 physics:diagonalInertia = (1, 1, 1)
+                        float physics:mass = 3
+                        quatf physics:principalAxes = (1, 0, 0, 0)
+
+                        over "Box"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_1"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_2"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_3"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_4"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_5"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_6"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_7"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "Box_8"
+                        {
+                            uniform token purpose = "guide"
+                        }
+
+                        over "bottom_level" (
+                            prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+                        )
+                        {
+                            float drive:linear:physics:damping = 50
+                            float drive:linear:physics:stiffness = 0
+                            float drive:linear:physics:targetVelocity = 0
+                        }
+
+                        over "wooden_cabinet_bottom_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_wood_bottom>
+                        }
+
+                        over "wooden_cabinet_bottom_handle_vis" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </wooden_cabinet/Materials/guide_steel>
+                        }
+                    }
+
+                    over "wooden_cabinet_base_vis" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </wooden_cabinet/Materials/guide_wood_base>
+                    }
+                }
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_wood_base"
+        {
+            token outputs:mdl:displacement.connect = </wooden_cabinet/Materials/guide_wood_base/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_cabinet/Materials/guide_wood_base/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_cabinet/Materials/guide_wood_base/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wood/Walnut.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Walnut"
+                color3f inputs:diffuse_tint = (0.63, 0.78, 0.93)
+                float2 inputs:texture_scale = (3, 3)
+                float2 inputs:texture_translate = (0, 0)
+                token outputs:out
+            }
+        }
+
+        def Material "guide_wood_top"
+        {
+            token outputs:mdl:displacement.connect = </wooden_cabinet/Materials/guide_wood_top/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_cabinet/Materials/guide_wood_top/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_cabinet/Materials/guide_wood_top/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wood/Walnut.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Walnut"
+                color3f inputs:diffuse_tint = (0.63, 0.78, 0.93)
+                float2 inputs:texture_scale = (3, 3)
+                float2 inputs:texture_translate = (0.37, 0.21)
+                token outputs:out
+            }
+        }
+
+        def Material "guide_wood_middle"
+        {
+            token outputs:mdl:displacement.connect = </wooden_cabinet/Materials/guide_wood_middle/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_cabinet/Materials/guide_wood_middle/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_cabinet/Materials/guide_wood_middle/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wood/Walnut.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Walnut"
+                color3f inputs:diffuse_tint = (0.63, 0.78, 0.93)
+                float2 inputs:texture_scale = (3, 3)
+                float2 inputs:texture_translate = (0.71, 0.55)
+                token outputs:out
+            }
+        }
+
+        def Material "guide_wood_bottom"
+        {
+            token outputs:mdl:displacement.connect = </wooden_cabinet/Materials/guide_wood_bottom/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_cabinet/Materials/guide_wood_bottom/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_cabinet/Materials/guide_wood_bottom/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wood/Walnut.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Walnut"
+                color3f inputs:diffuse_tint = (0.63, 0.78, 0.93)
+                float2 inputs:texture_scale = (3, 3)
+                float2 inputs:texture_translate = (0.13, 0.83)
+                token outputs:out
+            }
+        }
+
+        def Material "guide_steel"
+        {
+            token outputs:mdl:displacement.connect = </wooden_cabinet/Materials/guide_steel/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_cabinet/Materials/guide_steel/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_cabinet/Materials/guide_steel/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Metals/Steel_Stainless.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Steel_Stainless"
+                float inputs:albedo_brightness = 5.5
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                token outputs:out
+            }
+        }
+    }
+}
+
