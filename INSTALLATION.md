@@ -72,7 +72,7 @@ checkout of `irob_lerobot_ros` fails every move with a `TypeError` (`send_action
 min_fraction=)`, the `controller` field, the sim-time `sleep`), which a pinned commit rules out.
 - Use `--init` **without** `--recursive`: `irob_lerobot_ros` carries its own nested lerobot
   submodule, which must stay uninitialised.
-- `modules/lerobot` is a submodule too, but the install no longer uses it (lerobot 0.6.1 comes
+- `modules/lerobot` is a submodule too, but the install no longer uses it (lerobot comes
   from PyPI, section 2): it is kept as a source reference only, a candidate for removal.
 - To move a pin, check out the commit in the submodule, then `git add modules/<name>` in guide.
 - An older workspace with hand clones:
@@ -94,19 +94,35 @@ pixi install --locked        # -> .pixi/envs/default/bin/python (conda-forge Pyt
 ```
 
 `pixi.toml` + `pixi.lock` are the source of truth; `--locked` fails instead of re-solving when
-the lock is out of date. The `default` environment reproduces the uv `.venv` GUIDE ran on until
-2026-11-30: every package is pinned from that venv's `uv pip freeze` (feature `lerobot061`), minus
-the unused `nvidia-*-cu12` leftovers.
+the lock is out of date. Two environments, both in the lock:
+
+| Environment | lerobot | Interpreter |
+|---|---|---|
+| `default` | 0.7.0 (extras `dataset`, `pi`, `smolvla`) | `.pixi/envs/default/bin/python` |
+| `lr061` | 0.6.1: the uv `.venv` GUIDE ran on until 2026-11-30, every package pinned from its `uv pip freeze` (feature `lerobot061`), minus the unused `nvidia-*-cu12` leftovers | `pixi install --locked -e lr061` -> `.pixi/envs/lr061/bin/python` |
+
+The launch files use the `default` interpreter; `ISAACSIM_PYTHON=<interpreter>` picks another.
 
 - Isaac Sim 6.0.1, torch 2.11.0+cu130 (PyTorch's cu130 index), the NVIDIA index, the
   `tinyobjloader` pre-release isaacsim-core needs and `guide_motion` (editable path dependency,
-  extra `[test]`) all come from `pixi.toml`. Its `glibc 2.35` platform line matches Isaac's
-  manylinux wheels (Ubuntu 22.04 or newer).
-- **lerobot 0.6.1 comes from PyPI, unchanged.** It caps `numpy<2.3.0` and `packaging<26.0`,
-  while Isaac pins `numpy==2.3.1` and `packaging==26.0`. pixi's `dependency-overrides` (numpy,
-  packaging and `huggingface-hub==1.16.1`, the newest that fits Isaac's `click==8.1.7`) give
-  Isaac's exact pins precedence, so the old `0.6.1+guide.1` rebuild is gone. `modules/lerobot` is
-  no longer used by the install: it is kept as a source reference only (candidate for removal).
+  extra `[test]`) are shared by both environments. pixi resolves Isaac's pins first; lerobot is
+  solved on top. The `glibc 2.35` platform line matches Isaac's manylinux wheels (Ubuntu 22.04 or
+  newer).
+- **lerobot comes from PyPI, unchanged**, so the old `0.6.1+guide.1` rebuild is gone. Where its
+  pins clash with Isaac's exact ones, pixi's `dependency-overrides` decide:
+  - 0.7.0: `numpy==2.3.1` (lerobot caps `<2.3.0`) and `filelock==3.25.2` (lerobot wants
+    `>=4.2.1` but only uses `FileLock`/`Timeout`) follow Isaac. `click>=8.4.2` follows lerobot:
+    its `huggingface-hub>=1.31` needs it, while Isaac pins `click==8.1.7`. Isaac's own click users
+    are extension pip-prebundles (typer, uvicorn) that ship their own copy. Checked 2026-11-30:
+    the headless Isaac `blockbin` check (`isaac_oscbf_check.py --check blockbin`) gives identical
+    numbers in both environments, and inside a running Kit lerobot 0.7.0 reads a 0.6.1 dataset and
+    writes and re-reads a new one.
+  - 0.6.1: `numpy==2.3.1`, `packaging==26.0` and `huggingface-hub==1.16.1` (the newest that fits
+    Isaac's `click==8.1.7`).
+- `modules/lerobot` is no longer used by the install: it is kept as a source reference only
+  (candidate for removal).
+- torchcodec cannot load in either environment (no system FFmpeg / CUDA 13 NPP libraries);
+  lerobot falls back to `pyav`, as it did in the old `.venv`.
 - `guide_motion` (S2b) is a plain Python package, not a colcon one (`COLCON_IGNORE`): it is
   installed editable, so the solver and the Isaac process import the checkout. OSCBF (MIT) is the
   git submodule `guide_motion/external/oscbf` (init it before `pixi install`, §1), pinned at

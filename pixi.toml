@@ -309,5 +309,24 @@ dependency-overrides = { numpy = "==2.3.1", packaging = "==26.0", huggingface-hu
 # packaging==26.0   Isaac's exact pin wins over lerobot 0.6.1's packaging<26.0
 # huggingface-hub   1.24+ needs click>=8.4.2, Isaac pins click==8.1.7; 1.16.1 is the newest that fits
 
+# lerobot 0.7.0 (default env). Same Isaac base; only what GUIDE itself imports is listed, the rest
+# is resolved fresh and frozen in pixi.lock.
+[feature.lerobot07.pypi-dependencies]
+lerobot = { version = "==0.7.0", extras = ["dataset", "pi", "smolvla"] }
+ruamel-yaml = "*"   # guide_ex recipe editor
+plotly = "*"        # guide_dataset_tools grip-point plots
+
+[feature.lerobot07.pypi-options]
+dependency-overrides = { numpy = "==2.3.1", filelock = "==3.25.2", click = ">=8.4.2" }
+# numpy==2.3.1      Isaac's exact pin wins over lerobot 0.7.0's numpy<2.3.0 (lerobot runs on 2.3.1)
+# filelock==3.25.2  Isaac's exact pin wins over lerobot 0.7.0's filelock>=4.2.1 (lerobot only uses
+#                   FileLock/Timeout, both in 3.25)
+# click>=8.4.2      lerobot wins: huggingface-hub>=1.31 (lerobot 0.7.0, transformers 5.22) needs it;
+#                   Isaac pins click==8.1.7, but its click users are extension pip-prebundles
+#                   (typer, uvicorn) that ship their own copy. Checked 2026-11-30: the headless
+#                   blockbin check matches lr061, and lerobot 0.7.0 writes/reads datasets inside Kit
+
 [environments]
-default = ["lerobot061"]
+default = ["lerobot07"]
+# the uv .venv GUIDE used until 2026-11-30 (lerobot 0.6.1): `pixi install -e lr061`
+lr061 = ["lerobot061"]

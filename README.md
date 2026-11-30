@@ -119,7 +119,7 @@ git -C ~/ros2_ws/src/guide submodule update --init \
   modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
 ```
 
-**3. Create the Python 3.12 environment** (Isaac Sim 6.0.1, torch, lerobot 0.6.1, the GUIDE
+**3. Create the Python 3.12 environment** (Isaac Sim 6.0.1, torch, lerobot 0.7.0, the GUIDE
 packages) from `pixi.toml` and `pixi.lock`, which are the source of truth; `--locked` fails
 instead of re-solving if the lock is out of date:
 ```bash
@@ -127,10 +127,11 @@ cd ~/ros2_ws/src/guide
 pixi install --locked        # -> .pixi/envs/default/bin/python
 ```
 > Isaac Sim, torch (cu130) and the other packages come from PyPI and the NVIDIA and PyTorch
-> indexes, all pinned in `pixi.toml`. lerobot 0.6.1 itself comes from PyPI unchanged: its caps
-> (`numpy<2.3.0`, `packaging<26.0`) clash with Isaac's exact pins, and pixi's
-> `dependency-overrides` (`numpy==2.3.1`, `packaging==26.0`, `huggingface-hub==1.16.1`) give
-> Isaac's pins precedence, so no patched lerobot build is needed. Why: [INSTALLATION.md](INSTALLATION.md), section 2.
+> indexes, all pinned in `pixi.toml`. lerobot 0.7.0 itself comes from PyPI unchanged: where its
+> pins clash with Isaac's, pixi's `dependency-overrides` decide (`numpy==2.3.1` and
+> `filelock==3.25.2` from Isaac, `click>=8.4.2` for lerobot's huggingface-hub), so no patched
+> lerobot build is needed. The previous environment (lerobot 0.6.1, the old uv `.venv`) stays
+> available as `pixi install --locked -e lr061`. Why: [INSTALLATION.md](INSTALLATION.md), section 2.
 
 **4. Build the workspace** (colcon still builds with the system `/usr/bin/python3`; `.pixi/` is
 hidden, so colcon skips it):
