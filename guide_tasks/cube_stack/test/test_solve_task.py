@@ -69,7 +69,7 @@ def world(monkeypatch):
         position = w.cubes[prim_path] if prim_path in w.cubes else np.zeros(3)  # the scene frame: the origin
         return ExecutionResult(DemoStatus.PERFECT, outputs={"pose": Pose(position=Point(position))})
 
-    def move(self, robot, target_pose, speed=1.0, cartesian=False):
+    def move(self, robot, target_pose, speed=1.0, cartesian=False, perturb=False, precise_end=True, aim=False):
         w.moves.append(self.name)
         if self.name in w.failing_moves:
             w.failing_moves.remove(self.name)
@@ -199,7 +199,7 @@ def test_route_2_a_failed_move_detours_through_home(world):
 
     assert run(world).status == DemoStatus.PERFECT
     assert world.tower()
-    assert {"LowerViaHomeToHome", "OverCubeViaHomeToHome"} <= set(world.moves)
+    assert {"ToHome", "OverCubeViaHomeToHome"} <= set(world.moves)
 
 
 def test_route_3_a_cube_dropped_on_the_way_is_picked_up_again(world):
@@ -252,8 +252,8 @@ def test_the_oracle_names_the_task_and_subtask_the_demonstration_announces(world
                 announced.append((prompt, oracle()[level]))
         return announce(self, robot, sim_namespace, scene_id, task, subtask, timeout_sec)
 
-    def move_and_ask(self, robot, target_pose, speed=1.0, cartesian=False):
-        result = move(self, robot, target_pose, speed, cartesian)
+    def move_and_ask(self, robot, target_pose, speed=1.0, cartesian=False, **flags):
+        result = move(self, robot, target_pose, speed, cartesian, **flags)
         subtask = next((p for level, p in reversed(world.prompts) if level == "subtask"), None)
         # The lift ends Pick: Place is announced right after it, with no motion between.
         if world.held and self.name != "LiftCube" and subtask not in drawn["subtasks"]["set_down"]:

@@ -1,10 +1,19 @@
 # Recover a refused move by going home in joint space, then retry it: the caller names the move to retry
 # (`resume_target`, a sibling of the failed child) and may lower `max_retries`. Home is the one well-posed
 # 7-DoF start, so a Cartesian move refused from a wrist at its limits usually has IK again from there.
+# With `back: true` (and `back_over` mapped to a pose in the caller's dynamic_map) the hand also moves
+# back over that pose, precise, before the retry: the retried move then starts from a settled pose, so a
+# free-move end is never followed by another free end.
 node_type: RecoveryNode
 name: RetryViaHome
 level: SEQUENCE
 dynamic_map: {robot: robot}
+static_args: {back: false}
 max_retries: 2
 children:
   - {ref: MoveHome, alias: ToHome}
+  - ref: MoveToCartesianPose
+    alias: BackOver
+    when: ${...static_args.back}
+    dynamic_map: {robot: robot, target_pose: back_over}
+    static_args: {speed: 0.5, cartesian: true}

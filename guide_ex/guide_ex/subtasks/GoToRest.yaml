@@ -12,11 +12,13 @@ static_args:
   release: false
   drop: {position: [0.0, 0.0, -0.1]}
   settle: 1.0
+  perturb: false
 children:
+  # `perturb`: the free-space move home (Return) is perturbed; the unclutch before the episode is not.
   - ref: MoveToCartesianPose
     alias: MoveToRest
     dynamic_map: {robot: robot, target_pose: rest_pose}
-    static_args: {speed: 1.0}
+    static_args: {speed: 1.0, perturb: "${....static_args.perturb}"}
   - ref: TransformPose
     alias: TransformUnclutchPose
     when: ${...static_args.release}

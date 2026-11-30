@@ -21,7 +21,7 @@ children:
   - ref: CameraHold
   - ref: Pick
   - ref: Place
-  - {ref: GoToRest, alias: Return}
+  - {ref: GoToRest, alias: Return, static_args: {perturb: true}}
   # ...and ends after homing (Return's wait let the scene settle): saved if the scene says done.
   - ref: CheckSuccess
   - ref: StopEpisode
