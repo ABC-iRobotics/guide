@@ -207,9 +207,10 @@
       ]
     },
     {
-      "doc": "Recover a refused move by going home in joint space, then retry it: the caller names the move to retry (`resume_target`, a sibling of the failed child) and may lower `max_retries`. Home is the one well-posed 7-DoF start, so a Cartesian move refused from a wrist at its limits usually has IK again from there.",
+      "doc": "Recover a refused move by going home in joint space, then retry it: the caller names the move to retry (`resume_target`, a sibling of the failed child) and may lower `max_retries`. Home is the one well-posed 7-DoF start, so a Cartesian move refused from a wrist at its limits usually has IK again from there. With `back: true` (and `back_over` mapped to a pose in the caller's dynamic_map) the hand also moves back over that pose, precise, before the retry: the retried move then starts from a settled pose, so a free-move end is never followed by another free end.",
       "inputs": [
-        "robot"
+        "robot",
+        "${...static_args.back}"
       ],
       "kind": "recipe",
       "level": "SEQUENCE",
@@ -354,7 +355,6 @@
       "outputs": [],
       "source": "steps/MoveHome.yaml",
       "used_by": [
-        "Release",
         "RetryViaHome"
       ]
     },
@@ -382,7 +382,8 @@
         "Pick",
         "Place",
         "Release",
-        "RetreatViaRest"
+        "RetreatViaRest",
+        "RetryViaHome"
       ]
     },
     {
