@@ -1,0 +1,6257 @@
+{
+ "benchmark": "libero",
+ "suite": "90",
+ "name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+ "language": [
+  "put the yellow and white mug to the front of the white mug",
+  "put the yellow and white mug to the front of the white mug"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "kitchen_table",
+    "size": [
+     1.0,
+     1.2,
+     0.05
+    ],
+    "height": 0.9,
+    "friction": 0.6
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "microwave_1",
+    "asset": "microwave",
+    "joints": [
+     {
+      "name": "microjoint",
+      "kind": "revolute",
+      "body": "microdoorroot"
+     }
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "name": "porcelain_mug_1",
+    "asset": "porcelain_mug",
+    "joints": []
+   },
+   {
+    "name": "white_yellow_mug_1",
+    "asset": "white_yellow_mug",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "microwave_1",
+   "low": [
+    -0.01,
+    0.34,
+    0.0
+   ],
+   "high": [
+    0.01,
+    0.36,
+    0.0
+   ],
+   "yaw": [
+    0.0,
+    0.0
+   ],
+   "fixed": null,
+   "relation": "on microwave_1 kitchen_table_microwave_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "porcelain_mug_1",
+   "low": [
+    -0.125,
+    -0.275,
+    0.00761
+   ],
+   "high": [
+    -0.075,
+    -0.225,
+    0.00761
+   ],
+   "yaw": [
+    4.712389,
+    4.712389
+   ],
+   "fixed": null,
+   "relation": "on porcelain_mug_1 kitchen_table_porcelain_mug_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "white_yellow_mug_1",
+   "low": [
+    -0.025,
+    -0.025,
+    0.0100973
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.0100973
+   ],
+   "yaw": [
+    4.712389,
+    4.712389
+   ],
+   "fixed": null,
+   "relation": "on white_yellow_mug_1 kitchen_table_white_yellow_mug_init_region",
+   "on": "kitchen_table"
+  }
+ ],
+ "joint_states": [
+  {
+   "instance": "microwave_1",
+   "joint": "microjoint",
+   "low": -2.094,
+   "high": -1.3
+  }
+ ],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0079433,
+      0.340563,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0961636,
+      -0.2615669,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0213048,
+      -0.000364,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3695305
+   },
+   "robot_joints": [
+    -0.0213778,
+    -0.1593773,
+    -0.0052095,
+    -2.4362323,
+    -0.0017155,
+    2.2167964,
+    0.7709933,
+    0.0340484,
+    -0.0340633
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0019625,
+      0.343098,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1136323,
+      -0.2467172,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0227806,
+      0.0241732,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9872981
+   },
+   "robot_joints": [
+    -0.0206937,
+    -0.1465667,
+    0.041894,
+    -2.4428749,
+    -0.0199776,
+    2.2731483,
+    0.8375436,
+    0.0340738,
+    -0.0340203
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0095455,
+      0.345124,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0809721,
+      -0.2259982,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0008579,
+      -0.0182388,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9009346
+   },
+   "robot_joints": [
+    -0.0224761,
+    -0.1202794,
+    0.0333156,
+    -2.4045787,
+    -0.0335883,
+    2.2427048,
+    0.819489,
+    0.0340678,
+    -0.034005
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0079973,
+      0.344366,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1200953,
+      -0.2646391,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0016711,
+      -0.0089774,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5864655
+   },
+   "robot_joints": [
+    -0.0091802,
+    -0.1469778,
+    0.0049051,
+    -2.4504579,
+    -0.0018941,
+    2.2430016,
+    0.7795306,
+    0.0340506,
+    -0.0340617
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.004647,
+      0.342106,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.081617,
+      -0.2653416,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0191313,
+      0.0137449,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.684695
+   },
+   "robot_joints": [
+    -0.0102322,
+    -0.1756484,
+    -0.0298987,
+    -2.413954,
+    -0.0036545,
+    2.2315433,
+    0.7921706,
+    0.0340463,
+    -0.0340649
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0004094,
+      0.359169,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0810171,
+      -0.2608393,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0227649,
+      0.0052023,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5787295
+   },
+   "robot_joints": [
+    -0.0164946,
+    -0.125855,
+    0.0208279,
+    -2.4059465,
+    -0.020333,
+    2.245857,
+    0.7904399,
+    0.0340628,
+    -0.0340299
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0089684,
+      0.347119,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0900115,
+      -0.2464931,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0152552,
+      0.0123019,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7275083
+   },
+   "robot_joints": [
+    0.0077315,
+    -0.1268002,
+    0.014678,
+    -2.4317389,
+    0.0066721,
+    2.2449337,
+    0.7775981,
+    0.0340688,
+    -0.0340429
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0001335,
+      0.356642,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0870489,
+      -0.2697637,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0104088,
+      0.0137656,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9352777
+   },
+   "robot_joints": [
+    0.0034523,
+    -0.1230887,
+    0.0186346,
+    -2.4444013,
+    0.0011311,
+    2.2379437,
+    0.8057714,
+    0.0340847,
+    -0.0340197
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      1.66e-05,
+      0.346424,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0840576,
+      -0.2405291,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.004521,
+      -0.0166435,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4902849
+   },
+   "robot_joints": [
+    -0.0023005,
+    -0.1651356,
+    0.0202967,
+    -2.4536522,
+    0.0116467,
+    2.2238335,
+    0.8101742,
+    0.0340869,
+    -0.0340185
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.007567,
+      0.351854,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0787344,
+      -0.2355082,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0009458,
+      0.011003,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7697719
+   },
+   "robot_joints": [
+    -0.0140453,
+    -0.1497059,
+    0.0294526,
+    -2.4482761,
+    0.0060329,
+    2.2397298,
+    0.7966031,
+    0.0340596,
+    -0.0340525
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0039509,
+      0.345182,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.119869,
+      -0.2737561,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0017091,
+      -0.0027657,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5273913
+   },
+   "robot_joints": [
+    -0.016195,
+    -0.1539455,
+    -0.035409,
+    -2.4114788,
+    -0.004544,
+    2.1942355,
+    0.7662794,
+    0.0340385,
+    -0.0340725
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0056908,
+      0.343138,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1068133,
+      -0.2580025,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0104034,
+      0.0028635,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9905243
+   },
+   "robot_joints": [
+    -0.0309866,
+    -0.130812,
+    0.0089894,
+    -2.4429106,
+    -0.0028745,
+    2.2533958,
+    0.7718073,
+    0.0340475,
+    -0.0340631
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0042112,
+      0.350454,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1088839,
+      -0.2491318,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0055064,
+      0.0073601,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0820281
+   },
+   "robot_joints": [
+    -0.0011534,
+    -0.1126426,
+    -0.0001025,
+    -2.3772627,
+    -0.0236994,
+    2.263276,
+    0.8335265,
+    0.0340591,
+    -0.0340312
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0059977,
+      0.344114,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1021495,
+      -0.2376091,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0183615,
+      -0.0192548,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8041631
+   },
+   "robot_joints": [
+    -8.05e-05,
+    -0.152096,
+    -0.0144911,
+    -2.4220519,
+    0.002402,
+    2.2341195,
+    0.786276,
+    0.03406,
+    -0.034052
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.004762,
+      0.345127,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0812981,
+      -0.256013,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0232738,
+      0.0154769,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5303061
+   },
+   "robot_joints": [
+    -0.0209734,
+    -0.1447857,
+    -0.0054204,
+    -2.4354217,
+    -0.0056603,
+    2.238134,
+    0.8187351,
+    0.0340532,
+    -0.0340578
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0071116,
+      0.340685,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0838621,
+      -0.2287392,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0147292,
+      -0.0196362,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4790321
+   },
+   "robot_joints": [
+    0.0127094,
+    -0.0846594,
+    -0.0005008,
+    -2.39631,
+    -0.0061951,
+    2.2192976,
+    0.8112379,
+    0.034065,
+    -0.0340469
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0056474,
+      0.354442,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0820361,
+      -0.2596238,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0211409,
+      -0.0235807,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3862889
+   },
+   "robot_joints": [
+    -0.0218506,
+    -0.13082,
+    -0.0200625,
+    -2.4325029,
+    0.017386,
+    2.2333713,
+    0.7316603,
+    0.034043,
+    -0.0340675
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0055973,
+      0.343265,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1030147,
+      -0.2308012,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0136857,
+      0.0054868,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6296772
+   },
+   "robot_joints": [
+    0.0141465,
+    -0.1704395,
+    -0.0053596,
+    -2.4206056,
+    0.0062205,
+    2.2473407,
+    0.8013101,
+    0.0340858,
+    -0.0340202
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0093237,
+      0.357047,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.120005,
+      -0.244669,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0098583,
+      0.0135794,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6373175
+   },
+   "robot_joints": [
+    0.0208803,
+    -0.0978304,
+    0.0457863,
+    -2.3766478,
+    -0.0339115,
+    2.2258399,
+    0.7957056,
+    0.0340896,
+    -0.0339796
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0088117,
+      0.34476,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0792058,
+      -0.2446063,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0138851,
+      0.0210117,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5036392
+   },
+   "robot_joints": [
+    0.0387714,
+    -0.1402584,
+    -0.0043854,
+    -2.4362691,
+    -0.0305908,
+    2.2208094,
+    0.8139098,
+    0.0340521,
+    -0.0340594
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0028759,
+      0.351999,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1209605,
+      -0.2394699,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0156021,
+      -0.0039313,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8586796
+   },
+   "robot_joints": [
+    0.0115429,
+    -0.1331724,
+    0.0042276,
+    -2.455418,
+    0.0022655,
+    2.2167359,
+    0.8019588,
+    0.0340372,
+    -0.0340721
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0008385,
+      0.349132,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1240383,
+      -0.2509178,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0029841,
+      0.0207531,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9402844
+   },
+   "robot_joints": [
+    0.0119408,
+    -0.1864653,
+    -0.0160638,
+    -2.4534641,
+    0.0144265,
+    2.2176229,
+    0.7599161,
+    0.0340739,
+    -0.0340384
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0066804,
+      0.3413,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.114026,
+      -0.2339921,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0228173,
+      0.0243626,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7366044
+   },
+   "robot_joints": [
+    0.0041598,
+    -0.1547081,
+    0.0125013,
+    -2.433622,
+    0.0097719,
+    2.244937,
+    0.8033065,
+    0.0340894,
+    -0.0340144
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0052443,
+      0.354287,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0903314,
+      -0.2469731,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0192864,
+      -0.0218575,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4086591
+   },
+   "robot_joints": [
+    -0.0271808,
+    -0.1167618,
+    0.0209951,
+    -2.4188586,
+    -0.0190599,
+    2.2852854,
+    0.7983095,
+    0.0340501,
+    -0.034054
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0026144,
+      0.349911,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1147636,
+      -0.2400856,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0009284,
+      -0.000374,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.725088
+   },
+   "robot_joints": [
+    -0.014364,
+    -0.1342219,
+    -8.03e-05,
+    -2.4408061,
+    0.0284567,
+    2.2264077,
+    0.7740664,
+    0.0340753,
+    -0.0340369
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0040354,
+      0.344692,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1119789,
+      -0.2270823,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0171356,
+      0.0108788,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7055693
+   },
+   "robot_joints": [
+    0.0005054,
+    -0.1391457,
+    0.0196044,
+    -2.4348323,
+    0.008066,
+    2.2412439,
+    0.7993992,
+    0.0340673,
+    -0.0340444
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0048499,
+      0.34902,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0777489,
+      -0.2370846,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0200241,
+      -0.0005767,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4957213
+   },
+   "robot_joints": [
+    -0.0078477,
+    -0.1647913,
+    0.0207745,
+    -2.3878616,
+    0.0091566,
+    2.2147949,
+    0.786722,
+    0.0340699,
+    -0.0340421
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0017122,
+      0.356821,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1072313,
+      -0.2611899,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0114472,
+      -0.0121442,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4026659
+   },
+   "robot_joints": [
+    -0.0185764,
+    -0.164759,
+    0.0118043,
+    -2.4482417,
+    0.0138329,
+    2.2013433,
+    0.800289,
+    0.0340625,
+    -0.0340499
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0076496,
+      0.349866,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0811881,
+      -0.2502721,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0028141,
+      0.014199,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6649543
+   },
+   "robot_joints": [
+    -0.0034166,
+    -0.1237606,
+    -0.0052151,
+    -2.4365906,
+    0.0291034,
+    2.2456962,
+    0.7672736,
+    0.0340805,
+    -0.0340319
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0040932,
+      0.345171,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1116112,
+      -0.2268465,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0035926,
+      0.0228164,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3322877
+   },
+   "robot_joints": [
+    0.0085035,
+    -0.1622947,
+    -0.0188349,
+    -2.4308491,
+    -0.0174005,
+    2.2068597,
+    0.7811369,
+    0.0340269,
+    -0.0340848
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0063352,
+      0.35929,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1192202,
+      -0.2526154,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0141422,
+      0.0228838,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5579056
+   },
+   "robot_joints": [
+    0.0209739,
+    -0.0976213,
+    0.0183923,
+    -2.4138114,
+    -0.0161823,
+    2.255757,
+    0.8224309,
+    0.0340825,
+    -0.0340064
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0017029,
+      0.350521,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1225246,
+      -0.2382103,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.008239,
+      -0.0116105,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3673559
+   },
+   "robot_joints": [
+    -0.0303125,
+    -0.1225695,
+    -0.0112082,
+    -2.4264742,
+    0.0057904,
+    2.2301794,
+    0.801422,
+    0.0340519,
+    -0.0340589
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0047317,
+      0.347605,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1046418,
+      -0.2256977,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.012406,
+      -0.0209192,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5760269
+   },
+   "robot_joints": [
+    0.0128022,
+    -0.1489572,
+    -0.0175866,
+    -2.4324427,
+    0.0169576,
+    2.2243998,
+    0.782237,
+    0.0340843,
+    -0.034027
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0053551,
+      0.350673,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.094077,
+      -0.2571235,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0027849,
+      -0.0043699,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5658418
+   },
+   "robot_joints": [
+    -0.0062842,
+    -0.1601061,
+    -0.0138909,
+    -2.4583235,
+    0.0004599,
+    2.2279682,
+    0.7759302,
+    0.034059,
+    -0.0340523
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0026883,
+      0.348032,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0889569,
+      -0.2625499,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0023238,
+      0.020408,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6634598
+   },
+   "robot_joints": [
+    -0.0169317,
+    -0.1483657,
+    0.0048483,
+    -2.3979119,
+    -0.0132963,
+    2.2274769,
+    0.8383089,
+    0.034071,
+    -0.0340203
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0015343,
+      0.35487,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1095775,
+      -0.2346608,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0170485,
+      -0.016046,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4860047
+   },
+   "robot_joints": [
+    0.0068228,
+    -0.1292808,
+    0.0166154,
+    -2.4595328,
+    -0.0073393,
+    2.223887,
+    0.8004831,
+    0.0340527,
+    -0.034059
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0088191,
+      0.34811,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0911242,
+      -0.2316732,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0028404,
+      0.0115324,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.634297
+   },
+   "robot_joints": [
+    0.0189328,
+    -0.115556,
+    0.0187281,
+    -2.4308216,
+    -0.0048287,
+    2.2516343,
+    0.8191557,
+    0.0340894,
+    -0.034
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0020965,
+      0.348541,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1014236,
+      -0.2390178,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.016409,
+      -0.0138976,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7248202
+   },
+   "robot_joints": [
+    0.0265367,
+    -0.1572114,
+    -0.0172573,
+    -2.4640615,
+    -0.006461,
+    2.2451144,
+    0.7930207,
+    0.0340519,
+    -0.0340603
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.006345,
+      0.340431,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1217553,
+      -0.255884,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0118703,
+      0.0153498,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9690273
+   },
+   "robot_joints": [
+    0.0029567,
+    -0.1660397,
+    0.0295313,
+    -2.4320994,
+    0.0159276,
+    2.2178828,
+    0.7983538,
+    0.0340844,
+    -0.0340261
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.001204,
+      0.347208,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0874905,
+      -0.2485542,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.008708,
+      0.0055516,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8199488
+   },
+   "robot_joints": [
+    0.0238255,
+    -0.1145144,
+    0.0134117,
+    -2.3968406,
+    -0.0032306,
+    2.2516192,
+    0.7907381,
+    0.0340827,
+    -0.0340231
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0088874,
+      0.35975,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0803324,
+      -0.2261993,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0219954,
+      -0.0152879,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5642954
+   },
+   "robot_joints": [
+    0.0161853,
+    -0.0966472,
+    0.0114969,
+    -2.4230922,
+    0.0206473,
+    2.2235068,
+    0.8272382,
+    0.0341218,
+    -0.0339195
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0043776,
+      0.343036,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.113426,
+      -0.2258848,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.00437,
+      -0.0027277,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9378451
+   },
+   "robot_joints": [
+    -0.0095192,
+    -0.1557705,
+    0.0229635,
+    -2.4067115,
+    0.0221538,
+    2.1866331,
+    0.7930949,
+    0.0340754,
+    -0.0340365
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      4e-05,
+      0.358129,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1106154,
+      -0.2597437,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0075673,
+      0.0242132,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.827187
+   },
+   "robot_joints": [
+    0.0626072,
+    -0.137481,
+    0.0049729,
+    -2.4283165,
+    -0.004475,
+    2.2156335,
+    0.8005203,
+    0.0340667,
+    -0.0340436
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0074451,
+      0.343778,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0883978,
+      -0.2395265,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0221011,
+      0.0189773,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8668493
+   },
+   "robot_joints": [
+    0.0028371,
+    -0.1434497,
+    0.0066316,
+    -2.4560959,
+    -0.0152181,
+    2.2031141,
+    0.7827595,
+    0.0340449,
+    -0.0340674
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0042848,
+      0.341304,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1120949,
+      -0.2368868,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.021755,
+      -0.0230638,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9164066
+   },
+   "robot_joints": [
+    0.0294754,
+    -0.1442023,
+    -0.0046631,
+    -2.434684,
+    0.0166493,
+    2.2427877,
+    0.7888715,
+    0.0340854,
+    -0.0340261
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0065049,
+      0.344097,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0906927,
+      -0.2446362,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0138029,
+      0.0085178,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6117719
+   },
+   "robot_joints": [
+    0.0258828,
+    -0.1646929,
+    1.91e-05,
+    -2.4325065,
+    0.003056,
+    2.2337667,
+    0.8119952,
+    0.0340642,
+    -0.0340474
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0024304,
+      0.359478,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0985811,
+      -0.2692831,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0102033,
+      0.0002942,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0815895
+   },
+   "robot_joints": [
+    0.0144584,
+    -0.1803601,
+    -0.017757,
+    -2.4939073,
+    0.0064919,
+    2.2481551,
+    0.7678801,
+    0.0340492,
+    -0.0340614
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0021607,
+      0.345175,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0829209,
+      -0.2603976,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0117942,
+      -0.0222587,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4549267
+   },
+   "robot_joints": [
+    0.0075593,
+    -0.1194297,
+    0.006295,
+    -2.4362096,
+    -0.0091716,
+    2.2158459,
+    0.774502,
+    0.0340522,
+    -0.03406
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0031038,
+      0.343268,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1090126,
+      -0.2565914,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0230268,
+      -0.0222797,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8697499
+   },
+   "robot_joints": [
+    -0.0044827,
+    -0.1327664,
+    0.0212961,
+    -2.4516057,
+    0.000225,
+    2.2816094,
+    0.768925,
+    0.0340699,
+    -0.0340395
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0096937,
+      0.349662,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0821824,
+      -0.2478794,
+      -0.0023895
+     ],
+     "quat": [
+      -0.707107,
+      1.85e-05,
+      1.22e-05,
+      0.7071065
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0172082,
+      -0.0173869,
+      9.76e-05
+     ],
+     "quat": [
+      -0.7071067,
+      -1.76e-05,
+      -1.85e-05,
+      0.7071069
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9301153
+   },
+   "robot_joints": [
+    0.0376777,
+    -0.1069301,
+    0.0085166,
+    -2.4065711,
+    0.0061562,
+    2.2513913,
+    0.807678,
+    0.0341043,
+    -0.0339904
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0046043,
+      0.3408195,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0839369,
+      -0.2357183,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0011118,
+      -0.0061381,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6549786
+   },
+   "robot_joints": [
+    0.0201857,
+    -0.1751669,
+    0.0247028,
+    -2.480603,
+    0.0049893,
+    2.2199148,
+    0.8191026,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0090093,
+      0.3428832,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0971893,
+      -0.2342695,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0049699,
+      -0.0142565,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4658582
+   },
+   "robot_joints": [
+    -0.0210647,
+    -0.1494967,
+    0.0016439,
+    -2.4639185,
+    -0.001242,
+    2.1931238,
+    0.7626515,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0040302,
+      0.3562845,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1051762,
+      -0.2388789,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0030354,
+      -0.0205614,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6710104
+   },
+   "robot_joints": [
+    0.0042217,
+    -0.1772251,
+    -0.0085273,
+    -2.4397171,
+    0.0072781,
+    2.211409,
+    0.8321226,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0052638,
+      0.3560255,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1190156,
+      -0.231028,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0197095,
+      -0.0089781,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6952317
+   },
+   "robot_joints": [
+    0.0345911,
+    -0.121979,
+    0.0221077,
+    -2.4332584,
+    0.0237762,
+    2.2518841,
+    0.7713611,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0002266,
+      0.3595249,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1142885,
+      -0.236853,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0184306,
+      -0.0248864,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.760541
+   },
+   "robot_joints": [
+    -0.0030963,
+    -0.1750677,
+    -0.0056549,
+    -2.417724,
+    -0.0106149,
+    2.2482919,
+    0.769419,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0061588,
+      0.3503065,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1002162,
+      -0.2536153,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0203154,
+      -0.0055439,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0861748
+   },
+   "robot_joints": [
+    0.0176777,
+    -0.1409195,
+    -0.0535924,
+    -2.4793832,
+    -0.0207789,
+    2.2197542,
+    0.7893832,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0031346,
+      0.3473813,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1167313,
+      -0.2267127,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0132529,
+      -0.0135478,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7179741
+   },
+   "robot_joints": [
+    -0.0330521,
+    -0.1474734,
+    0.0056513,
+    -2.4667216,
+    0.0085715,
+    2.2121162,
+    0.7950385,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0079443,
+      0.3555137,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1083855,
+      -0.2277595,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0222475,
+      -0.0055659,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.821035
+   },
+   "robot_joints": [
+    0.0023082,
+    -0.1181786,
+    0.0006816,
+    -2.4430525,
+    0.0184354,
+    2.2180399,
+    0.7691562,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0097455,
+      0.3463742,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1133887,
+      -0.2697674,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0230366,
+      -0.0120306,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5837858
+   },
+   "robot_joints": [
+    0.0099356,
+    -0.1351298,
+    0.0065883,
+    -2.4324114,
+    -0.0319619,
+    2.2115982,
+    0.7655517,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0042637,
+      0.352063,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.110135,
+      -0.2678104,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0076861,
+      -0.0180457,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9073804
+   },
+   "robot_joints": [
+    -0.0193441,
+    -0.1732963,
+    0.0011863,
+    -2.4315318,
+    -0.0148772,
+    2.2634164,
+    0.7923478,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0058464,
+      0.3565689,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0951229,
+      -0.2491289,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0201255,
+      -0.0114145,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5821695
+   },
+   "robot_joints": [
+    0.0002114,
+    -0.1689226,
+    -0.0139964,
+    -2.4199609,
+    -0.033056,
+    2.2594192,
+    0.7675178,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -1.44e-05,
+      0.35203,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0969616,
+      -0.2585649,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0143183,
+      -0.0031273,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3344318
+   },
+   "robot_joints": [
+    -0.0112491,
+    -0.1938128,
+    -0.0072904,
+    -2.3721523,
+    -0.0300318,
+    2.2368411,
+    0.7602134,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0089351,
+      0.3437864,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0762788,
+      -0.2642479,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.022639,
+      0.0002046,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0488402
+   },
+   "robot_joints": [
+    0.001083,
+    -0.1565172,
+    0.0205501,
+    -2.4190675,
+    0.0171803,
+    2.2635139,
+    0.758677,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0071061,
+      0.3562205,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0801624,
+      -0.2547401,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.009594,
+      -0.0124969,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.457211
+   },
+   "robot_joints": [
+    -0.0123636,
+    -0.1942229,
+    0.0078968,
+    -2.4288112,
+    -0.0232887,
+    2.2124586,
+    0.777056,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0027811,
+      0.3540548,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0996718,
+      -0.2626745,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0133927,
+      0.0150141,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9065508
+   },
+   "robot_joints": [
+    -0.0229412,
+    -0.1832526,
+    -0.0136418,
+    -2.4491064,
+    0.016313,
+    2.1885706,
+    0.8204445,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0063163,
+      0.3468881,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0978421,
+      -0.2266376,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0154128,
+      0.0087833,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7588377
+   },
+   "robot_joints": [
+    0.0308763,
+    -0.1689516,
+    0.0405812,
+    -2.4333541,
+    0.0103265,
+    2.2108449,
+    0.781791,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0013851,
+      0.3418815,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0862438,
+      -0.2432785,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0246827,
+      0.0007225,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7327583
+   },
+   "robot_joints": [
+    -0.0100723,
+    -0.1865349,
+    0.0282413,
+    -2.4648899,
+    -0.0451014,
+    2.2002824,
+    0.7535123,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0067805,
+      0.3511549,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0939229,
+      -0.2714259,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0122614,
+      -0.0155099,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8470451
+   },
+   "robot_joints": [
+    -0.0329008,
+    -0.1469914,
+    0.0028875,
+    -2.4512793,
+    -0.0448554,
+    2.2410058,
+    0.7652975,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0043483,
+      0.3456165,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1153052,
+      -0.2292076,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.004129,
+      -0.0176129,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.79287
+   },
+   "robot_joints": [
+    0.0021622,
+    -0.1603595,
+    -0.0024181,
+    -2.4482102,
+    -0.0152477,
+    2.2169614,
+    0.8009905,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0085174,
+      0.3454774,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0988527,
+      -0.2430125,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0190195,
+      -0.0144245,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0665092
+   },
+   "robot_joints": [
+    0.0060058,
+    -0.1775801,
+    -0.0161765,
+    -2.4516833,
+    0.0057673,
+    2.1954658,
+    0.7892663,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0007771,
+      0.3424344,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0785498,
+      -0.241507,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0051758,
+      -0.0128188,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7457204
+   },
+   "robot_joints": [
+    0.0082249,
+    -0.1455327,
+    -0.0286159,
+    -2.4131681,
+    -0.0239569,
+    2.2359078,
+    0.7849688,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0021169,
+      0.354196,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1027054,
+      -0.2529234,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0242951,
+      -0.0124315,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8766816
+   },
+   "robot_joints": [
+    0.0090725,
+    -0.1553285,
+    0.0233019,
+    -2.4656194,
+    0.0421431,
+    2.2405902,
+    0.7657262,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0060141,
+      0.3417712,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0785448,
+      -0.2465609,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0111355,
+      -0.0002402,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.87679
+   },
+   "robot_joints": [
+    -0.0017077,
+    -0.1891662,
+    0.027541,
+    -2.4292125,
+    -0.0026929,
+    2.2333372,
+    0.7603598,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0028292,
+      0.3425729,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1063866,
+      -0.2415153,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0034294,
+      -0.0156212,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6619092
+   },
+   "robot_joints": [
+    -0.0287673,
+    -0.1747905,
+    -0.0057306,
+    -2.4524195,
+    0.0183291,
+    2.2130831,
+    0.7958292,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0018965,
+      0.3514948,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.104966,
+      -0.274877,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0055044,
+      0.0162349,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3483276
+   },
+   "robot_joints": [
+    0.0190674,
+    -0.1552359,
+    0.0197961,
+    -2.4666766,
+    -0.0207466,
+    2.2103855,
+    0.768737,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0099938,
+      0.344332,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1174833,
+      -0.2617606,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.023679,
+      0.0147185,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.8795897
+   },
+   "robot_joints": [
+    0.0170591,
+    -0.1716798,
+    0.0400427,
+    -2.4368499,
+    -0.005975,
+    2.2434553,
+    0.7620864,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.005312,
+      0.3413522,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0779379,
+      -0.26213,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0014153,
+      -0.0139513,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9060063
+   },
+   "robot_joints": [
+    0.0252939,
+    -0.1604988,
+    0.0477589,
+    -2.4453886,
+    0.0459021,
+    2.234301,
+    0.8285422,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0037237,
+      0.3424239,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.090052,
+      -0.2440408,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0057602,
+      0.0007167,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9242975
+   },
+   "robot_joints": [
+    -0.0180119,
+    -0.1339993,
+    0.0227204,
+    -2.425866,
+    0.0257237,
+    2.2422409,
+    0.771428,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0076979,
+      0.3553142,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1247279,
+      -0.2680181,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0123139,
+      0.0038687,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3712832
+   },
+   "robot_joints": [
+    -0.0027113,
+    -0.1929677,
+    -0.0029775,
+    -2.4347368,
+    0.0072281,
+    2.2351806,
+    0.7739755,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0001264,
+      0.3503847,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.095245,
+      -0.2745399,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0153699,
+      0.010877,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3316386
+   },
+   "robot_joints": [
+    -0.0230017,
+    -0.1582622,
+    -0.0073124,
+    -2.4104556,
+    -0.0052212,
+    2.2113099,
+    0.7771424,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0014179,
+      0.3418455,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1076766,
+      -0.2307711,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0219951,
+      0.0195655,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9568855
+   },
+   "robot_joints": [
+    0.0131844,
+    -0.1551333,
+    0.0061067,
+    -2.4368548,
+    0.0169629,
+    2.2569255,
+    0.7809709,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0086464,
+      0.3534546,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0912095,
+      -0.2617306,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0144558,
+      -0.01797,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6844777
+   },
+   "robot_joints": [
+    0.0001695,
+    -0.171945,
+    -0.0135491,
+    -2.3879044,
+    0.020585,
+    2.2341208,
+    0.7936187,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0014446,
+      0.3475427,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1197765,
+      -0.2735932,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0143519,
+      -0.0079856,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.937086
+   },
+   "robot_joints": [
+    -0.0240579,
+    -0.1504609,
+    0.0182754,
+    -2.4436327,
+    0.0270845,
+    2.2191257,
+    0.777814,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0013698,
+      0.3581621,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1088869,
+      -0.2466599,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0192664,
+      0.0129329,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0054166
+   },
+   "robot_joints": [
+    0.0037793,
+    -0.1498005,
+    0.026452,
+    -2.4724297,
+    0.0305088,
+    2.244577,
+    0.789394,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0074435,
+      0.3448548,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.089232,
+      -0.2398345,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0071741,
+      0.0076682,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5320279
+   },
+   "robot_joints": [
+    0.0221425,
+    -0.1732033,
+    -0.0020012,
+    -2.4478076,
+    -0.0021883,
+    2.2209088,
+    0.7737726,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0008301,
+      0.3587001,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0934393,
+      -0.2365486,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0227085,
+      -0.0243585,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4263415
+   },
+   "robot_joints": [
+    0.0083303,
+    -0.1691088,
+    0.0157823,
+    -2.4554897,
+    -0.0191493,
+    2.2473956,
+    0.8239536,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0020353,
+      0.3578766,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.076366,
+      -0.2617383,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.005223,
+      0.0179293,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5242472
+   },
+   "robot_joints": [
+    -0.0180534,
+    -0.1553686,
+    0.0048436,
+    -2.4274087,
+    -0.0254196,
+    2.1992645,
+    0.7907657,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0032334,
+      0.3413799,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1197058,
+      -0.2338907,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0168088,
+      -0.0028058,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.7227642
+   },
+   "robot_joints": [
+    -0.0197802,
+    -0.1644872,
+    0.0130568,
+    -2.4785214,
+    0.0100601,
+    2.2569282,
+    0.796675,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0050053,
+      0.3544076,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0788642,
+      -0.2434219,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0138846,
+      -0.0137258,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3241625
+   },
+   "robot_joints": [
+    -0.0009324,
+    -0.1600155,
+    0.0001424,
+    -2.4671634,
+    0.0072313,
+    2.2217587,
+    0.8309118,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0007867,
+      0.3427175,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.095934,
+      -0.2396555,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0167369,
+      0.0248592,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3037975
+   },
+   "robot_joints": [
+    -0.0047067,
+    -0.1540226,
+    -0.0128118,
+    -2.4298894,
+    -0.0008337,
+    2.2235638,
+    0.7533825,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0038683,
+      0.3588384,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0859773,
+      -0.2484175,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0039678,
+      0.0109608,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4391693
+   },
+   "robot_joints": [
+    0.0428392,
+    -0.1432786,
+    -0.0145407,
+    -2.4458379,
+    0.0011578,
+    2.2002021,
+    0.785089,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0053586,
+      0.3425194,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0951724,
+      -0.2274893,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0240425,
+      0.0234917,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6518101
+   },
+   "robot_joints": [
+    -0.01489,
+    -0.150339,
+    -0.0174568,
+    -2.4513033,
+    0.001837,
+    2.2401066,
+    0.7734243,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0012224,
+      0.357172,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1030305,
+      -0.2676474,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0105013,
+      0.0143086,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.9278936
+   },
+   "robot_joints": [
+    0.016541,
+    -0.1801325,
+    0.0087517,
+    -2.437719,
+    0.0123496,
+    2.2207395,
+    0.8160693,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0091245,
+      0.3404006,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1225034,
+      -0.2441912,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0016788,
+      0.0014876,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.5357654
+   },
+   "robot_joints": [
+    0.0170236,
+    -0.1402131,
+    -0.0272347,
+    -2.4418401,
+    0.0496088,
+    2.2357971,
+    0.7897923,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0048377,
+      0.3481154,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1237362,
+      -0.2566648,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0094632,
+      -0.0005402,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4032852
+   },
+   "robot_joints": [
+    -0.0210611,
+    -0.1464906,
+    0.0040963,
+    -2.4092263,
+    -0.0001955,
+    2.196474,
+    0.763123,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0005698,
+      0.355273,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1238151,
+      -0.2478586,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0009072,
+      -0.0035517,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4273872
+   },
+   "robot_joints": [
+    -0.0171511,
+    -0.1734481,
+    0.0239815,
+    -2.4153902,
+    -0.0114465,
+    2.2259839,
+    0.7527198,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      -0.0084555,
+      0.3454514,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0884125,
+      -0.2367585,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.0004354,
+      0.0209673,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -2.0474333
+   },
+   "robot_joints": [
+    0.0323655,
+    -0.1608649,
+    0.0133828,
+    -2.4554162,
+    -0.030886,
+    2.2583912,
+    0.7563444,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0050734,
+      0.3493036,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0932056,
+      -0.2711143,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      -0.0029688,
+      -0.0217709,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.4238526
+   },
+   "robot_joints": [
+    -0.0003525,
+    -0.1656748,
+    0.0210396,
+    -2.4519485,
+    -0.0215192,
+    2.2273167,
+    0.7769203,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0019155,
+      0.350276,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0799508,
+      -0.2672034,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.016013,
+      0.001402,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.6820599
+   },
+   "robot_joints": [
+    0.0029753,
+    -0.152976,
+    -0.0314769,
+    -2.4537855,
+    0.0207743,
+    2.206496,
+    0.7929658,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "microwave_1": {
+     "position": [
+      0.0018643,
+      0.347839,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.1227678,
+      -0.2330329,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "white_yellow_mug_1": {
+     "position": [
+      0.005932,
+      -0.0041848,
+      9.73e-05
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "microwave_1/microjoint": -1.3192078
+   },
+   "robot_joints": [
+    0.0047148,
+    -0.1881474,
+    0.0354928,
+    -2.4514865,
+    0.0136617,
+    2.2064005,
+    0.8076335,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "on",
+   "args": [
+    "white_yellow_mug_1",
+    "kitchen_table_porcelain_mug_front_region"
+   ],
+   "params": {
+    "grasp": {
+     "position": [
+      0.0,
+      0.0623,
+      0.0811
+     ],
+     "orientation": {
+      "euler": [
+       "x",
+       3.141592653589793
+      ]
+     }
+    },
+    "close": 0.0,
+    "carry": {
+     "position": [
+      0.03,
+      0.0445,
+      0.0497
+     ],
+     "orientation": {
+      "euler": [
+       "x",
+       3.141592653589793
+      ]
+     }
+    },
+    "body": [
+     0.0,
+     0.0178
+    ]
+   },
+   "region": {
+    "kind": "table",
+    "support": "kitchen_table",
+    "name": "porcelain_mug_front_region",
+    "rect": [
+     -0.05,
+     -0.3,
+     0.05,
+     -0.2
+    ],
+    "pos": [
+     0.0,
+     -0.25,
+     -0.005
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.05,
+     0.05,
+     0.007
+    ]
+   }
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.66,
+   0.0,
+   0.012
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.71035
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "porcelain_mug_1": 0.025,
+  "white_yellow_mug_1": 0.025
+ }
+}

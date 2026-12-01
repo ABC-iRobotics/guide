@@ -1,0 +1,6450 @@
+{
+ "benchmark": "libero",
+ "suite": "90",
+ "name": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+ "language": [
+  "open the bottom drawer of the cabinet",
+  "open the bottom drawer of the cabinet"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "kitchen_table",
+    "size": [
+     1.0,
+     1.2,
+     0.05
+    ],
+    "height": 0.9,
+    "friction": 0.6
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "wooden_cabinet_1",
+    "asset": "wooden_cabinet",
+    "joints": [
+     {
+      "name": "top_level",
+      "kind": "prismatic",
+      "body": "cabinet_top"
+     },
+     {
+      "name": "middle_level",
+      "kind": "prismatic",
+      "body": "cabinet_middle"
+     },
+     {
+      "name": "bottom_level",
+      "kind": "prismatic",
+      "body": "cabinet_bottom"
+     }
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "name": "akita_black_bowl_1",
+    "asset": "akita_black_bowl",
+    "joints": []
+   },
+   {
+    "name": "plate_1",
+    "asset": "plate",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "wooden_cabinet_1",
+   "low": [
+    -0.01,
+    -0.31,
+    -0.0045868
+   ],
+   "high": [
+    0.01,
+    -0.29,
+    -0.0045868
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on wooden_cabinet_1 kitchen_table_wooden_cabinet_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "akita_black_bowl_1",
+   "low": [
+    -0.025,
+    -0.025,
+    0.07
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.07
+   ],
+   "yaw": [
+    1.5707963,
+    1.5707963
+   ],
+   "fixed": null,
+   "relation": "on akita_black_bowl_1 kitchen_table_akita_black_bowl_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "plate_1",
+   "low": [
+    -0.025,
+    0.225,
+    0.07
+   ],
+   "high": [
+    0.025,
+    0.275,
+    0.07
+   ],
+   "yaw": [
+    1.5707963,
+    1.5707963
+   ],
+   "fixed": null,
+   "relation": "on plate_1 kitchen_table_plate_init_region",
+   "on": "kitchen_table"
+  }
+ ],
+ "joint_states": [
+  {
+   "instance": "wooden_cabinet_1",
+   "joint": "top_level",
+   "low": 0.0,
+   "high": 0.0
+  },
+  {
+   "instance": "wooden_cabinet_1",
+   "joint": "middle_level",
+   "low": 0.0,
+   "high": 0.0
+  },
+  {
+   "instance": "wooden_cabinet_1",
+   "joint": "bottom_level",
+   "low": 0.0,
+   "high": 0.0
+  }
+ ],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.009589,
+      -0.300537,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0056857,
+      0.0107873,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0241102,
+      0.2327339,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0044694,
+    -0.1066358,
+    0.0002458,
+    -2.4116229,
+    -0.0160588,
+    2.2517982,
+    0.7595941,
+    0.0340387,
+    -0.034073
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0037609,
+      -0.304972,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0110062,
+      0.002698,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0224755,
+      0.2374013,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0068402,
+    -0.1876089,
+    0.0164034,
+    -2.4534141,
+    0.0003134,
+    2.2092279,
+    0.7933629,
+    0.0340507,
+    -0.0340617
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.002065,
+      -0.304983,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0145363,
+      0.0131173,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0053146,
+      0.2589898,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0055656,
+    -0.1374923,
+    0.0032603,
+    -2.4167667,
+    -0.0275291,
+    2.2276975,
+    0.8177837,
+    0.0340502,
+    -0.0340617
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0001933,
+      -0.306153,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0101684,
+      0.0053273,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0210758,
+      0.2425097,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.017199,
+    -0.1235295,
+    0.006162,
+    -2.4371162,
+    -0.0447235,
+    2.2511797,
+    0.8220199,
+    0.0340198,
+    -0.0340878
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0024259,
+      -0.300252,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0026258,
+      0.0223421,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0235481,
+      0.2491957,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0101411,
+    -0.117153,
+    0.0168723,
+    -2.4050272,
+    -0.013375,
+    2.2246736,
+    0.7830437,
+    0.0340176,
+    -0.0340855
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0030424,
+      -0.297831,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0048557,
+      -0.0097001,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0102187,
+      0.2303699,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0176583,
+    -0.1153775,
+    -0.0025618,
+    -2.4104763,
+    -0.0517664,
+    2.2664415,
+    0.7313769,
+    0.0340055,
+    -0.0341039
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.00644,
+      -0.294187,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0077527,
+      -0.0177728,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0161541,
+      0.2341687,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0019767,
+    -0.1099668,
+    0.0045845,
+    -2.4081381,
+    -0.0127928,
+    2.2182464,
+    0.7708303,
+    0.0340508,
+    -0.0340615
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.000138,
+      -0.293311,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0235037,
+      -0.013595,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0149776,
+      0.2346042,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0155549,
+    -0.086239,
+    -0.0019398,
+    -2.379792,
+    -0.0665181,
+    2.2302499,
+    0.7941946,
+    0.0340312,
+    -0.0340816
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0093486,
+      -0.298487,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0214896,
+      0.0187524,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0074927,
+      0.2276052,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.005835,
+    -0.1260506,
+    0.0116117,
+    -2.4141832,
+    -0.0129019,
+    2.254654,
+    0.7933161,
+    0.0340491,
+    -0.0340632
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0052819,
+      -0.309776,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0126081,
+      0.023083,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0092384,
+      0.2384463,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0031942,
+    -0.1406246,
+    0.0011932,
+    -2.4581693,
+    -0.0202104,
+    2.2230595,
+    0.8077506,
+    0.0340384,
+    -0.0340739
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0060782,
+      -0.30923,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0040921,
+      0.0216416,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0113338,
+      0.256091,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0065825,
+    -0.0896538,
+    -0.0067342,
+    -2.3805882,
+    -0.0181417,
+    2.2338894,
+    0.7468206,
+    0.03405,
+    -0.0340627
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0084545,
+      -0.291598,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0016692,
+      0.0157589,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0064646,
+      0.2383315,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0021925,
+    -0.1109515,
+    0.0117977,
+    -2.4050967,
+    -0.001563,
+    2.2138955,
+    0.7695662,
+    0.03402,
+    -0.0340709
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0030479,
+      -0.292396,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0125031,
+      0.0105442,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0071459,
+      0.2610265,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0039806,
+    -0.1729429,
+    -0.0009572,
+    -2.4383258,
+    -0.01161,
+    2.2365383,
+    0.7577611,
+    0.0340475,
+    -0.0340649
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0098639,
+      -0.300466,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0185272,
+      -0.0172333,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0090843,
+      0.2502685,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0207909,
+    -0.1211703,
+    0.0182191,
+    -2.4129668,
+    -0.0159636,
+    2.2373324,
+    0.7563803,
+    0.034001,
+    -0.0340949
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0053084,
+      -0.299581,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0216,
+      -0.0218466,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0092268,
+      0.2439752,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0011956,
+    -0.1224045,
+    0.0359774,
+    -2.3909029,
+    -0.0015278,
+    2.2254061,
+    0.7867412,
+    0.0340582,
+    -0.034053
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0095002,
+      -0.303809,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0208558,
+      -0.016415,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0185909,
+      0.2303906,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0220204,
+    -0.1437169,
+    0.001251,
+    -2.4465501,
+    -0.0152952,
+    2.2252607,
+    0.785844,
+    0.0340417,
+    -0.0340702
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0082993,
+      -0.294995,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0163837,
+      -0.0067983,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.005761,
+      0.2356688,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0113564,
+    -0.1579329,
+    0.0035734,
+    -2.4116175,
+    -0.0057072,
+    2.2212626,
+    0.7402159,
+    0.0340547,
+    -0.0340577
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0079905,
+      -0.299655,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.005042,
+      0.024893,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0243896,
+      0.2340942,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0114848,
+    -0.0949719,
+    -0.0015183,
+    -2.4050252,
+    -0.0313923,
+    2.2053148,
+    0.7316053,
+    0.0340129,
+    -0.0340958
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0044948,
+      -0.295385,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0236055,
+      0.0214001,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0232856,
+      0.25591,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0274285,
+    -0.1163212,
+    0.0089592,
+    -2.3980203,
+    -0.0310477,
+    2.181,
+    0.7639549,
+    0.0340228,
+    -0.0340888
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0081549,
+      -0.306701,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0151452,
+      -0.013476,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0079197,
+      0.2719024,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0081525,
+    -0.1668009,
+    0.0191313,
+    -2.4370668,
+    -0.0182889,
+    2.2483328,
+    0.7926537,
+    0.0340441,
+    -0.0340679
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0057748,
+      -0.292177,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0003802,
+      0.0097152,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0001979,
+      0.2506701,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0142803,
+    -0.1204881,
+    -0.0121623,
+    -2.4130757,
+    -0.0278199,
+    2.216299,
+    0.7659763,
+    0.0340121,
+    -0.0340964
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0042023,
+      -0.2912,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0010503,
+      -0.0071814,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0157885,
+      0.2506752,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0204208,
+    -0.0940152,
+    0.0040254,
+    -2.3850186,
+    -0.0363804,
+    2.1816248,
+    0.746712,
+    0.0340347,
+    -0.0340776
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -4.86e-05,
+      -0.302622,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.007318,
+      -0.0096374,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0011108,
+      0.2545874,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.030942,
+    -0.1332903,
+    -0.0161741,
+    -2.4030764,
+    -0.0103623,
+    2.2390938,
+    0.7787658,
+    0.0339876,
+    -0.0340902
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0052717,
+      -0.309294,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0026541,
+      -0.0009974,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0182873,
+      0.2571611,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0138374,
+    -0.103779,
+    -0.0002136,
+    -2.4059947,
+    0.0094126,
+    2.2651574,
+    0.7368649,
+    0.0340007,
+    -0.0340869
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0003535,
+      -0.290717,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.003114,
+      -0.0160317,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0086016,
+      0.2405811,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0147068,
+    -0.1491149,
+    -0.0082594,
+    -2.4181435,
+    -0.0063444,
+    2.2498806,
+    0.7906628,
+    0.0340508,
+    -0.0340613
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0084747,
+      -0.300771,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0235546,
+      -0.0163261,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0123437,
+      0.2355893,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0117871,
+    -0.1348982,
+    -0.0112527,
+    -2.4340276,
+    -0.0093554,
+    2.2140044,
+    0.743034,
+    0.0340414,
+    -0.0340696
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0091596,
+      -0.297133,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0122502,
+      0.0203432,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0048174,
+      0.2386673,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0102537,
+    -0.1528776,
+    0.015946,
+    -2.448702,
+    -0.0085322,
+    2.2057258,
+    0.7633539,
+    0.0340508,
+    -0.0340616
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0028975,
+      -0.309816,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0048804,
+      -0.0056442,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.009336,
+      0.2342687,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0086531,
+    -0.1207655,
+    -0.0175778,
+    -2.4433567,
+    -0.041938,
+    2.241055,
+    0.7747308,
+    0.0340213,
+    -0.0340906
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0040476,
+      -0.292481,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0161584,
+      0.0233753,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0131616,
+      0.2730439,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0097773,
+    -0.148901,
+    -0.0114489,
+    -2.4218382,
+    -0.0309963,
+    2.2454478,
+    0.7977048,
+    0.0340353,
+    -0.034077
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0087168,
+      -0.304761,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0057885,
+      -0.0058979,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0057029,
+      0.2671185,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0009857,
+    -0.1197683,
+    0.004616,
+    -2.4071455,
+    -0.0189256,
+    2.255185,
+    0.7674284,
+    0.0340514,
+    -0.0340607
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0012492,
+      -0.307092,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0043274,
+      0.0023143,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0160363,
+      0.2403008,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0062974,
+    -0.1028213,
+    -0.034431,
+    -2.4055299,
+    -0.0230695,
+    2.1992781,
+    0.7506694,
+    0.0339603,
+    -0.0341141
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0082072,
+      -0.291065,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0014537,
+      -0.0114375,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0020063,
+      0.2670127,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0051009,
+    -0.1434642,
+    0.0341754,
+    -2.42858,
+    -0.0014383,
+    2.2502849,
+    0.8018941,
+    0.0340605,
+    -0.0340508
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0096198,
+      -0.298962,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0138332,
+      -0.0034794,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0037223,
+      0.2297489,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0036329,
+    -0.1605529,
+    0.0037319,
+    -2.4504366,
+    -0.0053294,
+    2.2512301,
+    0.7741533,
+    0.034053,
+    -0.0340592
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0062798,
+      -0.296229,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0216424,
+      -0.0044486,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0218616,
+      0.2482389,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0410321,
+    -0.0972758,
+    0.0197778,
+    -2.3818692,
+    -0.0535892,
+    2.211638,
+    0.8071056,
+    0.0340519,
+    -0.0340588
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0037952,
+      -0.291023,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0209441,
+      -0.0027852,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0011129,
+      0.2378307,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0042015,
+    -0.1352677,
+    0.0404802,
+    -2.4294216,
+    -0.0006637,
+    2.2298589,
+    0.7838443,
+    0.034063,
+    -0.034048
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0053212,
+      -0.297078,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0129264,
+      0.0149142,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0227365,
+      0.2475555,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0182773,
+    -0.1179006,
+    -0.0165094,
+    -2.405719,
+    -0.0046993,
+    2.1727492,
+    0.7764875,
+    0.0339596,
+    -0.034109
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.000203,
+      -0.305918,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0143499,
+      0.0210908,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0024176,
+      0.2668255,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0114232,
+    -0.1245368,
+    -0.0264692,
+    -2.4022885,
+    -0.0194717,
+    2.2166266,
+    0.6891927,
+    0.0339044,
+    -0.0341229
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0045028,
+      -0.297966,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0159911,
+      0.0032725,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0185951,
+      0.2371594,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0121839,
+    -0.1347098,
+    0.0306621,
+    -2.4243855,
+    -0.019809,
+    2.2519932,
+    0.7704151,
+    0.0340449,
+    -0.0340658
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.007957,
+      -0.301378,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.017558,
+      -0.0078743,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0132966,
+      0.2487147,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.015444,
+    -0.1094131,
+    -0.0028398,
+    -2.4137382,
+    -0.0138052,
+    2.2260357,
+    0.770152,
+    0.0340585,
+    -0.0340536
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0031147,
+      -0.304568,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.010126,
+      0.0124889,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0158549,
+      0.2345086,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.005513,
+    -0.1717674,
+    -0.0236797,
+    -2.4015195,
+    -0.0107439,
+    2.2352764,
+    0.7374786,
+    0.0340304,
+    -0.0340794
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0042013,
+      -0.302785,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0159451,
+      -0.0123664,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0006256,
+      0.2341364,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0078123,
+    -0.1376235,
+    -0.0042455,
+    -2.4148678,
+    -0.0433021,
+    2.2298292,
+    0.7558514,
+    0.0339946,
+    -0.0341057
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0039946,
+      -0.307112,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0223693,
+      -0.0214497,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0067773,
+      0.2598615,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0137633,
+    -0.1401304,
+    -0.0048877,
+    -2.4255696,
+    -0.0028785,
+    2.2172948,
+    0.7709899,
+    0.0340586,
+    -0.0340536
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0054963,
+      -0.303861,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0209057,
+      0.0150561,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0098268,
+      0.2736351,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0208358,
+    -0.1170066,
+    -0.010604,
+    -2.4191783,
+    0.0140889,
+    2.2109592,
+    0.7489292,
+    0.0340003,
+    -0.0340834
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0074132,
+      -0.308076,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0096718,
+      -0.0187663,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.014516,
+      0.2681195,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.011972,
+    -0.1474896,
+    0.0106418,
+    -2.4358655,
+    -0.0076056,
+    2.2257431,
+    0.7788746,
+    0.0340552,
+    -0.0340567
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0015068,
+      -0.294982,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0026892,
+      -0.0079312,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0124898,
+      0.2502064,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.043259,
+    -0.1388021,
+    -0.0130359,
+    -2.4186486,
+    -0.0149169,
+    2.2633304,
+    0.8294067,
+    0.0340441,
+    -0.0340674
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0058292,
+      -0.297309,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0061618,
+      0.023066,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.012512,
+      0.2489235,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0101407,
+    -0.0819471,
+    0.027454,
+    -2.4338836,
+    -0.078086,
+    2.2436115,
+    0.7687038,
+    0.0340197,
+    -0.0340911
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.000832,
+      -0.293539,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.003765,
+      -0.021416,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.022502,
+      0.2699475,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0078457,
+    -0.1409023,
+    -0.0158857,
+    -2.4361315,
+    0.0149516,
+    2.2269432,
+    0.8110242,
+    0.0340673,
+    -0.0340448
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0072692,
+      -0.292614,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.002392,
+      0.0211866,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0013559,
+      0.2651648,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.018738,
+    -0.1198257,
+    0.0108127,
+    -2.4138197,
+    -0.0302346,
+    2.1894859,
+    0.757014,
+    0.0340301,
+    -0.0340802
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0091264,
+      -0.292596,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0113601,
+      0.0137011,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0151099,
+      0.2574728,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0139543,
+    -0.1664499,
+    -0.0104007,
+    -2.4489641,
+    -0.0267667,
+    2.26491,
+    0.7950485,
+    0.0340377,
+    -0.0340746
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0035122,
+      -0.291913,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0210688,
+      0.017587,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0050517,
+      0.265463,
+      0.0024859
+     ],
+     "quat": [
+      0.7071069,
+      -1.05e-05,
+      2.37e-05,
+      0.7071067
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0205141,
+    -0.1283588,
+    -0.0083031,
+    -2.425295,
+    0.0223892,
+    2.1874009,
+    0.8067826,
+    0.034079,
+    -0.0340327
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0046043,
+      -0.3091805,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0024671,
+      0.0169565,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0247744,
+      0.238821,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0066671,
+    -0.1779059,
+    0.0075773,
+    -2.4430774,
+    0.0172228,
+    2.2115337,
+    0.7767446,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0090093,
+      -0.3071168,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0216034,
+      0.0126262,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0122202,
+      0.2698034,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0372253,
+    -0.159302,
+    0.0332267,
+    -2.4237407,
+    0.0006135,
+    2.2624834,
+    0.8044993,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0040302,
+      -0.2937155,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0166526,
+      -0.0206307,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0158816,
+      0.2625857,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0117451,
+    -0.1526502,
+    -0.0033754,
+    -2.4585154,
+    -0.0253655,
+    2.2294444,
+    0.7905861,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0052638,
+      -0.2939745,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0141755,
+      -0.0064392,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0060861,
+      0.2600925,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0108422,
+    -0.207616,
+    -0.0195422,
+    -2.4275991,
+    -0.0048179,
+    2.209396,
+    0.7758598,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0002266,
+      -0.2904751,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0094069,
+      -0.0225761,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.023896,
+      0.271266,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0067739,
+    -0.1435024,
+    -0.0284734,
+    -2.413301,
+    -0.0013579,
+    2.2304911,
+    0.7915055,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0061588,
+      -0.2996935,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0126184,
+      -0.0155744,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0036749,
+      0.2570102,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0337107,
+    -0.1780763,
+    -0.0128488,
+    -2.4184177,
+    -0.0048284,
+    2.23154,
+    0.7227053,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0031346,
+      -0.3026187,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0173894,
+      -0.0168929,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0192124,
+      0.2714993,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0063231,
+    -0.1743448,
+    -0.0072332,
+    -2.4653623,
+    0.0015173,
+    2.2076622,
+    0.7590033,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0079443,
+      -0.2944863,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0139844,
+      0.0217703,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0042866,
+      0.2347053,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0039012,
+    -0.1535909,
+    -0.0141758,
+    -2.4658052,
+    -0.02889,
+    2.2199462,
+    0.7446403,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0097455,
+      -0.3036258,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0029603,
+      -0.0019442,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0133083,
+      0.2476044,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0338277,
+    -0.1408211,
+    -0.0335893,
+    -2.4578373,
+    0.0095364,
+    2.2440539,
+    0.8058263,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0042637,
+      -0.297937,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.006022,
+      -0.0210342,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0020278,
+      0.2669451,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0256138,
+    -0.1988607,
+    0.0095055,
+    -2.4340086,
+    0.0051723,
+    2.2181351,
+    0.8117948,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0058464,
+      -0.2934311,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0035808,
+      -0.0227293,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0077589,
+      0.2289508,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0375275,
+    -0.143092,
+    -0.0318351,
+    -2.4267636,
+    -0.0191452,
+    2.2265262,
+    0.8006109,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -1.44e-05,
+      -0.29797,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0229519,
+      -0.0007557,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0146563,
+      0.2633725,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0223317,
+    -0.1895721,
+    -0.0054733,
+    -2.413451,
+    0.016746,
+    2.2170842,
+    0.7939284,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0089351,
+      -0.3062136,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0052805,
+      0.0144073,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0052334,
+      0.2559144,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0028515,
+    -0.1358194,
+    -0.0092504,
+    -2.4321449,
+    0.0073487,
+    2.2601243,
+    0.8047558,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0071061,
+      -0.2937795,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0223412,
+      0.0077145,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0110904,
+      0.2670782,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0109845,
+    -0.1624347,
+    0.0384809,
+    -2.4194792,
+    0.0099178,
+    2.237024,
+    0.7926691,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0027811,
+      -0.2959452,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0122163,
+      0.0187104,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0226332,
+      0.2465143,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0031786,
+    -0.1169901,
+    0.0078674,
+    -2.4356462,
+    -0.017804,
+    2.2652213,
+    0.8053816,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0063163,
+      -0.3031119,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0002309,
+      0.0060056,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0027223,
+      0.2577494,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0194486,
+    -0.1709694,
+    0.0033383,
+    -2.4385499,
+    0.0143489,
+    2.2394845,
+    0.7967468,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0013851,
+      -0.3081185,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0218634,
+      -0.0025101,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.014758,
+      0.2260464,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0147706,
+    -0.1629125,
+    0.0255025,
+    -2.4255534,
+    -0.0113785,
+    2.2431037,
+    0.7696915,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0067805,
+      -0.2988451,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0202203,
+      -0.0187139,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0075666,
+      0.2320631,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0136129,
+    -0.1476636,
+    -0.0035891,
+    -2.4273799,
+    0.0029857,
+    2.225377,
+    0.780609,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0043483,
+      -0.3043835,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0031574,
+      -0.0153734,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0153688,
+      0.2373853,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.00251,
+    -0.1667664,
+    0.0196884,
+    -2.4524484,
+    -0.0108823,
+    2.2267343,
+    0.7821833,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0085174,
+      -0.3045226,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0007263,
+      0.0031689,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0004324,
+      0.2472516,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0120094,
+    -0.1779167,
+    0.0157395,
+    -2.4525979,
+    0.0248717,
+    2.2409634,
+    0.7619516,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0007771,
+      -0.3075656,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0025362,
+      0.0216514,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0030441,
+      0.2460411,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0033094,
+    -0.1700831,
+    0.0263024,
+    -2.478624,
+    0.0284428,
+    2.2128589,
+    0.8065835,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0021169,
+      -0.295804,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0200933,
+      -0.0014894,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0167737,
+      0.2732419,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0105776,
+    -0.1483256,
+    -0.0043474,
+    -2.4413412,
+    -0.022167,
+    2.221203,
+    0.7731973,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0060141,
+      -0.3082288,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0188074,
+      0.0040172,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0190153,
+      0.2295543,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0190129,
+    -0.1503839,
+    0.0276653,
+    -2.4309706,
+    0.0368578,
+    2.1935657,
+    0.7759558,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0028292,
+      -0.3074271,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0141723,
+      0.0138272,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0168578,
+      0.2538762,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0195674,
+    -0.1680691,
+    0.0172389,
+    -2.461169,
+    -0.0131929,
+    2.2277148,
+    0.7886916,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0018965,
+      -0.2985052,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0195027,
+      0.0080733,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0171146,
+      0.2599997,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0286842,
+    -0.1647376,
+    0.0078697,
+    -2.4194574,
+    -0.0052585,
+    2.2438349,
+    0.7975213,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0099938,
+      -0.305668,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.004148,
+      -0.0194355,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0046729,
+      0.2660009,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0207862,
+    -0.1618841,
+    0.0072675,
+    -2.4577342,
+    -0.0008992,
+    2.2383363,
+    0.8049268,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.005312,
+      -0.3086478,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0171174,
+      0.0037929,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0134217,
+      0.2257575,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0057743,
+    -0.1897861,
+    0.03115,
+    -2.4701016,
+    0.0075802,
+    2.1785709,
+    0.7694316,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0037237,
+      -0.3075761,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0207534,
+      -0.0191836,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0113712,
+      0.2703664,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0020893,
+    -0.1486583,
+    -0.0486466,
+    -2.4650318,
+    0.0162982,
+    2.2448754,
+    0.7895589,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0076979,
+      -0.2946858,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0117204,
+      -0.0224336,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0157004,
+      0.2674188,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0133279,
+    -0.1455657,
+    0.0365193,
+    -2.4510022,
+    0.0021892,
+    2.2366033,
+    0.7905681,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0001264,
+      -0.2996153,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0046296,
+      -0.0028514,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0033902,
+      0.2396422,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0126125,
+    -0.1468659,
+    0.0086587,
+    -2.4485357,
+    -0.0048538,
+    2.2302266,
+    0.786158,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0014179,
+      -0.3081545,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0093969,
+      0.0117134,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0162633,
+      0.2541436,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0016218,
+    -0.1765625,
+    0.0061051,
+    -2.4279111,
+    -0.012762,
+    2.2061351,
+    0.7804562,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0086464,
+      -0.2965454,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0120593,
+      -0.0125584,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0123063,
+      0.2541812,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0127899,
+    -0.162148,
+    0.014063,
+    -2.4709962,
+    0.016693,
+    2.217699,
+    0.7899408,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0014446,
+      -0.3024573,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0226487,
+      -0.0134048,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0214014,
+      0.2416157,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0106638,
+    -0.1729545,
+    0.0117953,
+    -2.4371435,
+    0.0333189,
+    2.2261479,
+    0.7870088,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0013698,
+      -0.2918379,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0210976,
+      0.0171257,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0240863,
+      0.2639628,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0113552,
+    -0.1549988,
+    0.0006236,
+    -2.4146253,
+    0.0180381,
+    2.2170053,
+    0.758302,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0074435,
+      -0.3051452,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0053404,
+      0.0054577,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0200883,
+      0.2617462,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0268183,
+    -0.1473814,
+    -0.0218287,
+    -2.4424325,
+    0.0130772,
+    2.2449695,
+    0.8036947,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0008301,
+      -0.2912999,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.013621,
+      -0.0085339,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0040091,
+      0.2517894,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0102474,
+    -0.1501252,
+    0.0005871,
+    -2.4500393,
+    -0.0020883,
+    2.222767,
+    0.8196692,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0020353,
+      -0.2921234,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.016006,
+      -0.0105834,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0230188,
+      0.2542128,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0119348,
+    -0.1731465,
+    -0.0067761,
+    -2.4703933,
+    0.0075783,
+    2.2239419,
+    0.8130579,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0032334,
+      -0.3086201,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0084115,
+      0.0176832,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0019117,
+      0.2699358,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0141311,
+    -0.1529269,
+    -0.0411357,
+    -2.4632174,
+    0.0524854,
+    2.2276553,
+    0.8052938,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0050053,
+      -0.2955924,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0175655,
+      -0.0018084,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0184211,
+      0.2560135,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0059438,
+    -0.1586919,
+    0.0121969,
+    -2.4604408,
+    -0.0051601,
+    2.2298893,
+    0.7655698,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0007867,
+      -0.3072825,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0206341,
+      -0.0008499,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0073618,
+      0.2425627,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0048644,
+    -0.1646745,
+    0.0162365,
+    -2.4521426,
+    0.008567,
+    2.2114375,
+    0.801709,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0038683,
+      -0.2911616,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0248399,
+      -0.0077794,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0210313,
+      0.2700771,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0020141,
+    -0.1956632,
+    -0.0128293,
+    -2.4282416,
+    0.0030253,
+    2.254661,
+    0.767111,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0053586,
+      -0.3074806,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0206244,
+      0.002973,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0069971,
+      0.2549463,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0249296,
+    -0.1601053,
+    0.0047377,
+    -2.4480467,
+    0.0104605,
+    2.2361276,
+    0.7927326,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0012224,
+      -0.292828,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0094928,
+      0.0075042,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0234909,
+      0.2428944,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0003509,
+    -0.1642442,
+    -0.0187376,
+    -2.4476236,
+    -0.0208028,
+    2.2383947,
+    0.7987455,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0091245,
+      -0.3095994,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0024315,
+      0.016686,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0193898,
+      0.2623711,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0160952,
+    -0.1887188,
+    0.0501699,
+    -2.46248,
+    -0.0019526,
+    2.2293813,
+    0.778534,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0048377,
+      -0.3018846,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0218168,
+      -0.0249206,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0063428,
+      0.2366597,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.004507,
+    -0.1348908,
+    0.0457249,
+    -2.442827,
+    -0.0487226,
+    2.2458367,
+    0.8025731,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0005698,
+      -0.294727,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0236928,
+      0.0011241,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0136467,
+      0.2490714,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0218766,
+    -0.1548453,
+    -0.0081248,
+    -2.4620092,
+    -0.0345284,
+    2.2237713,
+    0.7681702,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      -0.0084555,
+      -0.3045486,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0171249,
+      -0.000271,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0096975,
+      0.2279039,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0071263,
+    -0.1391055,
+    0.0233511,
+    -2.4590746,
+    -0.0236854,
+    2.2463903,
+    0.7910792,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0050734,
+      -0.3006964,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0066557,
+      -0.0207511,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      0.0212864,
+      0.2311944,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    0.0312837,
+    -0.1326103,
+    0.0197216,
+    -2.4369939,
+    -0.0131451,
+    2.2342227,
+    0.770859,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0019155,
+      -0.299724,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0032112,
+      0.0194588,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0248909,
+      0.2331262,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0023426,
+    -0.1558064,
+    -0.0192905,
+    -2.4320404,
+    0.0139024,
+    2.2404133,
+    0.7750164,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "wooden_cabinet_1": {
+     "position": [
+      0.0018643,
+      -0.302161,
+      -0.0045868
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      -0.0217421,
+      -0.0105291,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "plate_1": {
+     "position": [
+      -0.0241905,
+      0.2340595,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {
+    "wooden_cabinet_1/top_level": 0.0,
+    "wooden_cabinet_1/middle_level": 0.0,
+    "wooden_cabinet_1/bottom_level": 0.0
+   },
+   "robot_joints": [
+    -0.0420057,
+    -0.1638482,
+    0.0379049,
+    -2.4340545,
+    0.0193881,
+    2.1943117,
+    0.7579656,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "open",
+   "args": [
+    "wooden_cabinet_1_bottom_region"
+   ],
+   "params": {
+    "joint": {
+     "instance": "wooden_cabinet_1",
+     "joint": "bottom_level",
+     "op": "below",
+     "value": -0.14,
+     "inclusive": false
+    }
+   },
+   "region": {
+    "kind": "site",
+    "instance": "wooden_cabinet_1",
+    "name": "bottom_region",
+    "pos": [
+     0.00328,
+     0.01128,
+     0.04701
+    ],
+    "quat": [
+     0.7071068,
+     0.0,
+     0.7071068,
+     0.0
+    ],
+    "size": [
+     0.02993,
+     0.07561,
+     0.10224
+    ],
+    "body": "cabinet_bottom",
+    "joint": "bottom_level"
+   }
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.66,
+   0.0,
+   0.012
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.71035
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "akita_black_bowl_1": 0.025,
+  "plate_1": 0.025
+ }
+}

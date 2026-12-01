@@ -102,8 +102,6 @@ dataset:
   - agentview: agentview
   - wrist: wrist
   cartesian_velocity_robot: franka
-  velocity: true
-  tcp_wrench: true
   observations:
   - joint1.pos: franka.fr3_joint1.pos
   - joint2.pos: franka.fr3_joint2.pos
@@ -113,12 +111,40 @@ dataset:
   - joint6.pos: franka.fr3_joint6.pos
   - joint7.pos: franka.fr3_joint7.pos
   - gripper.pos: franka.fr3_finger_joint1.pos
+  - joint1.vel: franka.fr3_joint1.vel
+  - joint2.vel: franka.fr3_joint2.vel
+  - joint3.vel: franka.fr3_joint3.vel
+  - joint4.vel: franka.fr3_joint4.vel
+  - joint5.vel: franka.fr3_joint5.vel
+  - joint6.vel: franka.fr3_joint6.vel
+  - joint7.vel: franka.fr3_joint7.vel
+  - gripper.vel: franka.fr3_finger_joint1.vel
+  - joint1.eff: franka.fr3_joint1.eff
+  - joint2.eff: franka.fr3_joint2.eff
+  - joint3.eff: franka.fr3_joint3.eff
+  - joint4.eff: franka.fr3_joint4.eff
+  - joint5.eff: franka.fr3_joint5.eff
+  - joint6.eff: franka.fr3_joint6.eff
+  - joint7.eff: franka.fr3_joint7.eff
+  - gripper.eff: franka.fr3_finger_joint1.eff
   - x: x
   - y: y
   - z: z
+  - rx: rx
+  - ry: ry
+  - rz: rz
+  - vx: vx
+  - vy: vy
+  - vz: vz
   - wx: wx
   - wy: wy
   - wz: wz
+  - fx: fx
+  - fy: fy
+  - fz: fz
+  - tx: tx
+  - ty: ty
+  - tz: tz
   action:
   - joint1.pos: joint_command.fr3_joint1.pos
   - joint2.pos: joint_command.fr3_joint2.pos
@@ -128,12 +154,44 @@ dataset:
   - joint6.pos: joint_command.fr3_joint6.pos
   - joint7.pos: joint_command.fr3_joint7.pos
   - gripper.pos: joint_command.fr3_finger_joint1.pos
+  - joint1.vel: franka.fr3_joint1.vel
+  - joint2.vel: franka.fr3_joint2.vel
+  - joint3.vel: franka.fr3_joint3.vel
+  - joint4.vel: franka.fr3_joint4.vel
+  - joint5.vel: franka.fr3_joint5.vel
+  - joint6.vel: franka.fr3_joint6.vel
+  - joint7.vel: franka.fr3_joint7.vel
+  - gripper.vel: franka.fr3_finger_joint1.vel
+  - joint1.eff: franka.fr3_joint1.eff
+  - joint2.eff: franka.fr3_joint2.eff
+  - joint3.eff: franka.fr3_joint3.eff
+  - joint4.eff: franka.fr3_joint4.eff
+  - joint5.eff: franka.fr3_joint5.eff
+  - joint6.eff: franka.fr3_joint6.eff
+  - joint7.eff: franka.fr3_joint7.eff
+  - gripper.eff: franka.fr3_finger_joint1.eff
   - x: x
   - y: y
   - z: z
+  - rx: rx
+  - ry: ry
+  - rz: rz
+  - vx: vx
+  - vy: vy
+  - vz: vz
   - wx: wx
   - wy: wy
   - wz: wz
+  - fx: fx
+  - fy: fy
+  - fz: fz
+  - tx: tx
+  - ty: ty
+  - tz: tz
+indicators:
+- prim: /objects/flat_stove_1_Xform/flat_stove_1/Geometry/Body/object/base/burner/burner
+  joint: /objects/flat_stove_1_Xform/flat_stove_1/Geometry/Body/object/base/button/button
+  above: 0.5
 limits:
 - - -1.5
   - 1.5

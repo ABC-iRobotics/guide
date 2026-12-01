@@ -19,22 +19,27 @@ dynamic_map:
   subtask: subtask
   joint_body: joint_body
 children:
-- {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
+- ref: GoToRest
+  alias: Unclutch
+  static_args:
+    release: true
+    settle: 0.5
 - ref: StartEpisode
 - ref: CameraHold
 - ref: Pull
   dynamic_map:
     pull: subtask
     part: joint_body
-- {ref: GoToRest, alias: Return, static_args: {perturb: true}}
+- ref: GoToRest
+  alias: Return
 - ref: CheckSuccess
 - ref: StopEpisode
 overrides:
-  Pull.HandlePose:
+  Pull.ToHandle.GoalPose:
     ref: TransformPose
-    alias: HandlePose
+    alias: GoalPose
     dynamic_map:
-      l_pose: part_start
+      l_pose: frame
     static_args:
       r_pose:
         position:
@@ -47,25 +52,25 @@ overrides:
           - 3.141592653589793
           - 1.9198621771937625
     output_map:
-      pose: handle_pose
-  Pull.PullUntilOpen.PullStepPose:
+      pose: pose
+  Pull.PullUntilOpen.StepPose:
     ref: TransformPose
-    alias: PullStepPose
+    alias: StepPose
     dynamic_map:
-      l_pose: handle_pose
+      l_pose: pose
     static_args:
       r_pose:
         position:
         - 0.0
-        - -0.01026060429977006
-        - -0.028190778623577252
+        - -0.04959292078222196
+        - -0.1362554300139567
     output_map:
-      pose: handle_pose
-  Pull.HandleApproachPose:
+      pose: pose
+  Pull.ToHandle.ApproachPose:
     ref: TransformPose
-    alias: HandleApproachPose
+    alias: ApproachPose
     dynamic_map:
-      l_pose: handle_pose
+      l_pose: pose
     static_args:
       r_pose:
         position:
@@ -73,4 +78,4 @@ overrides:
         - -0.03420201433256687
         - -0.09396926207859085
     output_map:
-      pose: handle_approach_pose
+      pose: approach_pose

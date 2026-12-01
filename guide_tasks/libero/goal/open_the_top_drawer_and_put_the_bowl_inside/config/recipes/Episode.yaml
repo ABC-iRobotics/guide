@@ -19,23 +19,29 @@ dynamic_map:
   subtask: subtask
   joint_body: joint_body
 children:
-- {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
+- ref: GoToRest
+  alias: Unclutch
+  static_args:
+    release: true
+    settle: 0.5
 - ref: StartEpisode
 - ref: CameraHold
 - ref: Pull
   dynamic_map:
     pull: subtask
     part: joint_body
+- ref: MoveHome
 - ref: PutIn
-- {ref: GoToRest, alias: Return, static_args: {perturb: true}}
+- ref: GoToRest
+  alias: Return
 - ref: CheckSuccess
 - ref: StopEpisode
 overrides:
-  Pull.HandlePose:
+  Pull.ToHandle.GoalPose:
     ref: TransformPose
-    alias: HandlePose
+    alias: GoalPose
     dynamic_map:
-      l_pose: part_start
+      l_pose: frame
     static_args:
       r_pose:
         position:
@@ -48,7 +54,69 @@ overrides:
           - 3.141592653589793
           - 1.5707963267948966
     output_map:
-      pose: handle_pose
+      pose: pose
+  PutIn.Pick.TransformCubeApproachPose:
+    ref: TransformPose
+    alias: TransformCubeApproachPose
+    dynamic_map:
+      r_pose: cube_pose
+    static_args:
+      l_pose:
+        position:
+        - 0.0
+        - 0.0
+        - 0.25
+    output_map:
+      pose: cube_approach_pose
+  PutIn.Pick.TransformCubeRetreatPose:
+    ref: TransformPose
+    alias: TransformCubeRetreatPose
+    dynamic_map:
+      r_pose: cube_pose
+    static_args:
+      l_pose:
+        position:
+        - -0.12
+        - 0.0
+        - 0.05
+    output_map:
+      pose: cube_retreat_pose
+  PutIn.Pick.MoveToCubeRetreat:
+    node_type: CompositeNode
+    name: MoveToCubeRetreat
+    level: SEQUENCE
+    dynamic_map:
+      robot: robot
+      cube_retreat_pose: cube_retreat_pose
+    children:
+    - ref: MoveToCartesianPose
+      alias: SlideFromDrawer
+      dynamic_map:
+        robot: robot
+        target_pose: cube_retreat_pose
+      static_args:
+        speed: 0.3
+        cartesian: true
+    - ref: TransformPose
+      alias: LiftPose
+      dynamic_map:
+        r_pose: cube_retreat_pose
+      static_args:
+        l_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.2
+      output_map:
+        pose: cube_lift_pose
+    - ref: MoveToCartesianPose
+      alias: LiftFromTable
+      dynamic_map:
+        robot: robot
+        target_pose: cube_lift_pose
+      static_args:
+        speed: 0.5
+        cartesian: true
   PutIn.GetTargetPose.GripperDown:
     ref: TransformPose
     alias: GripperDown
@@ -57,14 +125,14 @@ overrides:
     static_args:
       r_pose:
         position:
-        - -0.05
-        - 0.0
+        - -0.05909
+        - 0.01042
         - 0.03
         orientation:
           euler:
           - xz
           - 3.141592653589793
-          - 1.5707963267948966
+          - 2.0943951023931953
     output_map:
       pose: pose
   PutIn.PlaceOn.MeasureSupport.GripperDown:
@@ -75,14 +143,14 @@ overrides:
     static_args:
       r_pose:
         position:
-        - -0.05
-        - 0.0
+        - -0.05909
+        - 0.01992
         - 0.0
         orientation:
           euler:
           - xz
           - 3.141592653589793
-          - 1.5707963267948966
+          - 2.0943951023931953
     output_map:
       pose: pose
   PutIn.Pick.CloseGripper:

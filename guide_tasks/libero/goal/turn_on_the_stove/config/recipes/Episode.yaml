@@ -19,7 +19,11 @@ dynamic_map:
   subtask: subtask
   joint_body: joint_body
 children:
-- {ref: GoToRest, alias: Unclutch, static_args: {release: true, settle: 0.5}}
+- ref: GoToRest
+  alias: Unclutch
+  static_args:
+    release: true
+    settle: 0.5
 - ref: StartEpisode
 - ref: CameraHold
 - ref: Turn
@@ -28,6 +32,7 @@ children:
     part: joint_body
   static_args:
     direction: 1.0
-- {ref: GoToRest, alias: Return, static_args: {perturb: true}}
+- ref: GoToRest
+  alias: Return
 - ref: CheckSuccess
 - ref: StopEpisode
