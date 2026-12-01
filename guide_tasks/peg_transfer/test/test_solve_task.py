@@ -317,7 +317,7 @@ def test_without_recoveries_strips_every_fallback_but_the_contact_closes():
     stack, kept = [tree], set()
     while stack:
         node = stack.pop()
-        kept |= {r.name for r in (getattr(node, "fallbacks", None) or {}).values()}
+        kept |= {r.node.name for items in getattr(node, "recover", {}).values() for r in items}
         stack += [c for c in [*getattr(node, "children", []), *getattr(node, "branches", []), getattr(node, "true_branch", None),
                               getattr(node, "false_branch", None)] if c is not None]
     assert kept == {"MoveToGraspContact", "MoveToReceiveContact", "LowerContact", "SeatContact"}

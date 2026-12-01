@@ -28,16 +28,19 @@ children:
     dynamic_map: {pose: grasp_pose}
     static_args: {key: "${plan.colour}", miss: "${oc.select:miss.grasp,null}", seed: "${oc.select:miss.seed,0}"}
     output_map: {pose: grasp_target}
-  - {ref: MoveToCartesianPose, alias: MoveToGrasp, dynamic_map: {robot: giver, target_pose: grasp_target}, static_args: {speed: 0.05, cartesian: true}}
+  - ref: MoveToCartesianPose
+    alias: MoveToGrasp
+    dynamic_map: {robot: giver, target_pose: grasp_target}
+    static_args: {speed: 0.05, cartesian: true}
+    recover:
+      # descent stalled on contact a mm or two short (jaw on wall or peg): close there, PickBlock judges the grip
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: MoveToGraspContact
+          level: SEQUENCE
+          resume_target: DescentSettle
+          max_retries: 1
+          children:
+            - {ref: WaitForSeconds, alias: MoveToGraspStalled, static_args: {seconds: 0.1}}
   - {ref: WaitForSeconds, alias: DescentSettle, static_args: {seconds: 0.1}}
-# a descent that stalls on contact a millimetre or two short (a jaw on the wall or the peg) closes
-# where it stopped: PickBlock's CheckHolding judges the grip
-fallbacks:
-  MoveToGrasp:
-    node_type: RecoveryNode
-    name: MoveToGraspContact
-    level: SEQUENCE
-    resume_target: DescentSettle
-    max_retries: 1
-    children:
-      - {ref: WaitForSeconds, alias: MoveToGraspStalled, static_args: {seconds: 0.1}}

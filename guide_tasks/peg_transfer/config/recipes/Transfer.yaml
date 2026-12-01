@@ -46,6 +46,46 @@ children:
           - ref: GiverApproach
           - ref: ReceiverToExchange
   - ref: PickBlock
+    recover:
+      # grip missed (NotHolding): reopen, up out of the miss, back over the block, down and grasp again
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: Regrasp
+          level: SUBTASK
+          dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, giver: giver, over_grasp: over_grasp, grasp_target: grasp_target, grasp_pose: grasp_pose}
+          resume_target: PickBlock
+          max_retries: 2
+          children:
+            - ref: SetPrompt
+              alias: AnnounceRegrasp
+              dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
+              static_args: {subtask: "${prompts.regrasp}"}
+            - {ref: OpenJaw, alias: OpenForRegrasp, dynamic_map: {robot: giver}}
+            - ref: TransformPose
+              alias: UpFromMissPose
+              dynamic_map: {l_pose: grasp_target}
+              static_args: {r_pose: {position: [0.0, 0.0, "${offsets.approach}"]}}  # straight up, out of the miss
+              output_map: {pose: missed_up}
+            # clear of the block, the rise blends into the move back over it, and that into the descent
+            - {ref: MoveToCartesianPose, alias: UpFromMiss, dynamic_map: {robot: giver, target_pose: missed_up}, static_args: {speed: 0.05, cartesian: true}}  # precise: BackOverBlock ends free
+            - {ref: MoveToCartesianPose, alias: BackOverBlock, dynamic_map: {robot: giver, target_pose: over_grasp}, static_args: {speed: 0.1, cartesian: true, perturb: true}}  # precise, as MoveOverBlock
+            - ref: MoveToCartesianPose
+              alias: DownToGrasp
+              dynamic_map: {robot: giver, target_pose: grasp_pose}
+              static_args: {speed: 0.05, cartesian: true}
+              recover:
+                # regrasp descent stalled on contact ~1 mm short: close there, PickBlock judges the grip
+                - fail: any
+                  node:
+                    node_type: RecoveryNode
+                    name: DownToGraspContact
+                    level: SEQUENCE
+                    resume_target: RegraspSettle
+                    max_retries: 1
+                    children:
+                      - {ref: WaitForSeconds, alias: DownToGraspStalled, static_args: {seconds: 0.1}}
+            - {ref: WaitForSeconds, alias: RegraspSettle, static_args: {seconds: 0.1}}
   - ref: LiftOff
   - ref: HandOver
   # the giver goes home while the receiver places the block
@@ -63,38 +103,3 @@ children:
           - ref: GiverReturns
           - ref: PlaceOnPeg
   - ref: ReturnToStart
-fallbacks:
-  PickBlock:
-    node_type: RecoveryNode
-    name: Regrasp
-    level: SUBTASK
-    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, giver: giver, over_grasp: over_grasp, grasp_target: grasp_target, grasp_pose: grasp_pose}
-    resume_target: PickBlock
-    max_retries: 2
-    children:
-      - ref: SetPrompt
-        alias: AnnounceRegrasp
-        dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
-        static_args: {subtask: "${prompts.regrasp}"}
-      - {ref: OpenJaw, alias: OpenForRegrasp, dynamic_map: {robot: giver}}
-      - ref: TransformPose
-        alias: UpFromMissPose
-        dynamic_map: {l_pose: grasp_target}
-        static_args: {r_pose: {position: [0.0, 0.0, "${offsets.approach}"]}}  # straight up, out of the miss
-        output_map: {pose: missed_up}
-      # clear of the block, the rise blends into the move back over it, and that into the descent
-      - {ref: MoveToCartesianPose, alias: UpFromMiss, dynamic_map: {robot: giver, target_pose: missed_up}, static_args: {speed: 0.05, cartesian: true}}  # precise: BackOverBlock ends free
-      - {ref: MoveToCartesianPose, alias: BackOverBlock, dynamic_map: {robot: giver, target_pose: over_grasp}, static_args: {speed: 0.1, cartesian: true, perturb: true}}  # precise, as MoveOverBlock
-      - {ref: MoveToCartesianPose, alias: DownToGrasp, dynamic_map: {robot: giver, target_pose: grasp_pose}, static_args: {speed: 0.05, cartesian: true}}
-      - {ref: WaitForSeconds, alias: RegraspSettle, static_args: {seconds: 0.1}}
-    # stalled on contact a millimetre short (1.0 mm, 3 times in a row in Isaac: no fallback aborted the
-    # episode), it closes where it stopped, as GiverApproach's MoveToGraspContact: PickBlock judges the grip
-    fallbacks:
-      DownToGrasp:
-        node_type: RecoveryNode
-        name: DownToGraspContact
-        level: SEQUENCE
-        resume_target: RegraspSettle
-        max_retries: 1
-        children:
-          - {ref: WaitForSeconds, alias: DownToGraspStalled, static_args: {seconds: 0.1}}
