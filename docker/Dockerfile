@@ -1,30 +1,57 @@
 # syntax=docker/dockerfile:1.7
-# GUIDE images, built from the guide repo root (the build context IS the GUIDE source):
-#   docker build -f docker/Dockerfile --target test   -t guide:test   .
-#   docker build -f docker/Dockerfile --target deploy -t guide:deploy .
-#   docker build -f docker/Dockerfile --target mock   -t guide:mock   .
-# base and build run the README's install blocks verbatim (docker/readme_steps.sh): a
-# failing build is a docs bug -- fix README.md (+ INSTALLATION.md), not this file.
+# One GUIDE image per task, built from the guide repo root (the build context IS the checkout).
+# Run the README Installation step 2 (git submodule update --init ...) first: submodules are build input.
+#   docker build -f docker/Dockerfile --target test --build-arg TASK=cube_stack -t guide-cube_stack:test .
+# TASK = the task's ROS package name. Stages: env (shared, heavy), builder, test.
 
-FROM ros:jazzy-ros-base AS base
+FROM ros:jazzy-ros-core@sha256:d0b8e70ceecc98a1d475c6b9ca96de9c90bf4e91e7163bf4c7543b794ff7d1f2 AS env
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-# pixi's cache is a build cache mount (kept between builds, never in an image).
 ENV DEBIAN_FRONTEND=noninteractive \
     RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
     OMNI_KIT_ACCEPT_EULA=YES \
     NVIDIA_VISIBLE_DEVICES=all \
     NVIDIA_DRIVER_CAPABILITIES=all \
-    PATH=/root/.pixi/bin:/root/.local/bin:$PATH
-RUN apt-get update && apt-get install -y --no-install-recommends sudo curl
-COPY README.md docker/readme_steps.sh /tmp/guide/
-RUN /tmp/guide/readme_steps.sh /tmp/guide/README.md Prerequisites && rm -rf /var/lib/apt/lists/*
+    PATH=/root/.pixi/bin:$PATH
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl psmisc iproute2 ros-jazzy-rmw-cyclonedds-cpp \
+      libgl1 libglu1-mesa libvulkan1 libegl1 libxt6 libxrandr2 libxi6 libsm6 libice6 \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://pixi.sh/install.sh | bash
+WORKDIR /root/ros2_ws/src/guide
+# guide_motion is an editable path dependency: pixi needs its source. Nothing else enters env.
+COPY pixi.toml pixi.lock ./
+COPY guide_motion/ guide_motion/
+RUN --mount=type=cache,target=/root/.cache/rattler pixi install --locked
 
-FROM base AS build
+FROM env AS builder
+ARG TASK
+RUN test -n "$TASK" || { echo "--build-arg TASK=<package> is required"; exit 1; }
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential cmake git python3-colcon-common-extensions python3-rosdep \
+    && rm -rf /var/lib/apt/lists/*
+ADD https://github.com/ABC-iRobotics/irob_franka_description.git#db11772309ca9cef2f4b1318c49ea04f1a27e6e0 /root/ros2_ws/src/franka_description
+ADD https://github.com/PickNikRobotics/topic_based_ros2_control.git#6bd8d55e1c4ad3188770fe5c8b93b942bcede4a2 /root/ros2_ws/src/topic_based_ros2_control
 COPY . /root/ros2_ws/src/guide
-RUN --mount=type=cache,target=/root/.cache/rattler \
-    /tmp/guide/readme_steps.sh /root/ros2_ws/src/guide/README.md Installation
+RUN test -f modules/irob_franka_ros2/README.md || { echo "run: git submodule update --init modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf (README Installation step 2)"; exit 1; }
+WORKDIR /root/ros2_ws
+RUN rosdep init && rosdep update \
+    && apt-get update \
+    && rosdep install --from-paths src --ignore-src -y --rosdistro jazzy \
+    && rm -rf /var/lib/apt/lists/*
+RUN source /opt/ros/jazzy/setup.bash \
+    && colcon build --merge-install --packages-up-to "$TASK"
+# Exec-only apt packages of the built set: Task 2's runtime stage installs these. No --ignore-src, so
+# ROS deps resolve to ros-jazzy-*; the set's own packages are skipped by name (they are installed from install/).
+RUN names=$(colcon list --packages-up-to "$TASK" --names-only | tr '\n' ' ') \
+    && paths=$(colcon list --packages-up-to "$TASK" --paths-only) \
+    && source /opt/ros/jazzy/setup.bash \
+    && rosdep install --simulate --reinstall -t exec --rosdistro jazzy --skip-keys "$names" --from-paths $paths \
+       | awk '/apt-get install/ {print $NF}' | sort -u > /root/exec-deps.txt \
+    && test -s /root/exec-deps.txt
 
-FROM build AS test
+FROM builder AS test
+ARG TASK
+ENV TASK=${TASK}
 WORKDIR /root/ros2_ws/src/guide
 # INSTALLATION.md §7 plus the runner's tests. No GPU: the tests stub Isaac.
-CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /root/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q guide_core/test guide_ex/test guide_tasks/cube_stack/test docker/runner --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'"]
+CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /root/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q guide_core/test guide_ex/test guide_tasks/${TASK}/test docker/runner --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'"]
