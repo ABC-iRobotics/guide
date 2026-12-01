@@ -53,5 +53,5 @@ FROM builder AS test
 ARG TASK
 ENV TASK=${TASK}
 WORKDIR /root/ros2_ws/src/guide
-# INSTALLATION.md §7 plus the runner's tests. No GPU: the tests stub Isaac.
+# Runs guide_core, guide_ex, the task's tests and docker/runner. No GPU: Isaac is stubbed.
 CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /root/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q guide_core/test guide_ex/test guide_tasks/${TASK}/test docker/runner --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'"]
