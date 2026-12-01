@@ -102,14 +102,31 @@ def test_gripper_from_description(fr3_model):
     np.testing.assert_array_equal(fr3_model.gripper_scale, [0.5])
 
 
+def test_psm_prismatic():
+    """The insertion reaches the URDF prismatic with the USD's limits, and the tip hangs below the RCM by the
+    insertion (+2.8 mm): the exporter's 0.0565 m authored offset of the shaft is undone (fix_urdf G)."""
+    import xml.etree.ElementTree as ET
+
+    from guide_motion.model import Model
+
+    model = Model.load("psm")
+    joint = ET.fromstring(model.urdf_text).find("joint[@name='psm_main_insertion_joint']")
+    assert joint.get("type") == "prismatic"
+    np.testing.assert_allclose([model.lower[2], model.upper[2]], [0.0565, 0.24], atol=1e-6)
+    tip, _ = model.ee_pose(model.home)
+    np.testing.assert_allclose(tip, [0.0, 0.0, -model.home[2] - 0.0028], atol=2e-4)
+    deeper, _ = model.ee_pose(model.home + [0, 0, 0.05, 0, 0, 0])
+    np.testing.assert_allclose(deeper - tip, [0.0, 0.0, -0.05], atol=1e-6)
+
+
 def test_a_tilted_base_gets_its_gravity_in_the_base_frame():
-    """A tilted arm: OSCBF's gravity (base -z) is replaced by the
+    """The dVRK arms sit tilted on their setup joints: OSCBF's gravity (base -z) is replaced by the
     base-frame one, matching Pinocchio with the same gravity; setting it again keeps the compiled model."""
     from scipy.spatial.transform import Rotation
 
     from guide_motion.model import GRAVITY, Model
 
-    model = Model.load("fr3")
+    model = Model.load("psm")
     gravity = Rotation.from_euler("xz", [45, 30], degrees=True).inv().apply(GRAVITY)
     upright = np.asarray(model.manipulator.gravity_vector(model.home))
     assert model.set_gravity(gravity) and not model.set_gravity(gravity)

@@ -140,6 +140,13 @@ def test_in_scene_with_a_mount_raises():
         rp.resolve({"profile": "fr3", "in_scene": True, "mount": {"position": [0, 0, 0]}})
 
 
+@pytest.mark.skipif(not (Path(__file__).resolve().parents[2] / "guide_motion/guide_motion/robots/psm").is_dir(),
+                    reason="guide_motion robots/psm not committed yet (plan T2)")
+def test_the_psm_profile_has_six_joints_and_two_jaws():
+    psm = rp.profile("psm")
+    assert len(psm["joint_names"]) == 6 and len(psm["gripper_joints"]) == 2
+
+
 def registered(tmp_path, robots):
     task = tmp_path / "task"
     shutil.copytree(DUMMY, task)

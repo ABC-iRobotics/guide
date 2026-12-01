@@ -23,6 +23,7 @@ ROBOTS_DIR = Path(__file__).parent / "robots"
 FRANKA_DESCRIPTION = Path.home() / "ros2_ws" / "src" / "franka_description"
 HOME = [0.0, -0.785398, 0.0, -2.35619, 0.0, 1.5708, 0.785398]  # block_bin init.yaml
 TCP_Z = 0.1034  # franka_description franka_hand.xacro tcp_xyz
+DVRK = Path(__file__).parents[2] / "guide_tasks" / "peg_transfer" / "assets" / "dvrk"  # editable install: the source tree; the USDs ship with the peg_transfer task
 FRAME_MASS = (0.001, np.zeros(3), 1e-7 * np.eye(3))  # a frame the asset made a body: 1 g (PhysX needs > 0)
 # The only per-robot table. usd: assets-root-relative, an absolute path or a URL. home: block_bin init.yaml.
 # tcp: (frame, z offset along <robot>_hand to add it at | None: the asset has it). ignore: XRDF self-collision
@@ -62,6 +63,39 @@ ROBOTS = {
         # "fer": every franka_description link, copied (spec 4.2.3: the shipped inertias are ~1e-7 kg m^2,
         # and torque control chattered).
         "mass_override": "fer",
+    },
+    # dVRK (peg_transfer): i4h's serial chains, world-anchored, no graft links. home: davinci_sim scene_info.json.
+    # The editor's own ignore lines already hold the adjacent links, jaws <-> tool_yaw and jaw <-> jaw.
+    "psm": {
+        "usd": str(DVRK / "psm" / "psm.usd"),
+        "home": [0.0, 0.0, 0.17446, 0.0, 0.0, 0.0],
+        "tcp": ("psm_tool_tip_link", None),
+        "base_link": "psm_base_link",
+        # the insertion carriage's fixed links slide along the pitch end link (0.54 of random q in collision)
+        "ignore": {"psm_pitch_end_link": ["psm_main_insertion_link_2", "psm_main_insertion_link_3"]},
+        "gripper": {"joints": ["psm_tool_gripper1_joint", "psm_tool_gripper2_joint"], "scale": [-0.5, 0.5], "unit": "rad"},
+        "accel": [10.0] * 6,
+        "jerk": [5000.0] * 6,
+        "radius_offset": 0.001,
+        "gains": {"torque": {"kp": 100.0, "kd": 20.0}},
+        # base frame: the RCM, the tip at about z = -insertion at home
+        "barriers": {"workspace": [[-0.15, 0.15], [-0.15, 0.15], [-0.26, -0.03]], "singularity": 1e-6},
+    },
+    "ecm": {
+        "usd": str(DVRK / "ecm" / "ecm.usd"),
+        "home": [0.0, 0.02856, 0.11609, 0.0],
+        "tcp": ("ecm_tool_link", None),
+        "base_link": "ecm_base_link",
+        # the endoscope rides the insertion carriage along the pitch end link (sphere gap >= 22 mm over random q);
+        # as a barrier row it made a 0.1 rad JOINTS step infeasible (T3, offline)
+        "ignore": {"ecm_pitch_end_link": ["ecm_tool_link"]},
+        "gripper": None,
+        "accel": [10.0] * 4,
+        "jerk": [5000.0] * 4,
+        "radius_offset": 0.001,
+        "barriers": {"workspace": [[-0.3, 0.3], [-0.3, 0.3], [-0.3, 0.05]]},
+        # frames authored massless without colliders: PhysX made each a 1 kg body (2 kg on the tool link)
+        "mass_override": {"ecm_remote_center_link": FRAME_MASS, "ecm_end_link": FRAME_MASS, "ecm_tip_link": FRAME_MASS},
     },
 }
 DESCRIPTION_KEYS = ("gripper", "wrist_camera", "gains", "barriers")  # ROBOTS entries copied into description.json
