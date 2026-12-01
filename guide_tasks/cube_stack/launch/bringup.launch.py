@@ -35,10 +35,10 @@ def generate_nodes(context, *args, **kwargs):
         if os.path.isfile(cdds_cfg):
             os.environ["CYCLONEDDS_URI"] = f"file://{cdds_cfg}"
 
-    # The solver imports lerobot, which lives in the guide repo's pixi env (override: ISAACSIM_PYTHON).
+    # The solver imports lerobot, which lives in the '.venv' (override: ISAACSIM_PYTHON).
     venv_python = os.environ.get(
         "ISAACSIM_PYTHON",
-        os.path.join(os.path.expanduser("~"), "ros2_ws", "src", "guide", ".pixi", "envs", "default", "bin", "python"),
+        os.path.join(os.path.expanduser("~"), "ros2_ws", ".venv", "bin", "python"),
     )
     guide_moveit = os.path.join(
         get_package_share_directory("franka_fr3_moveit_config"), "launch", "guide_moveit.launch.py"
