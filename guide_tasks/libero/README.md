@@ -56,19 +56,8 @@ One task directory (every one of the 92 has exactly this set of files):
 
 ### Suites and task counts
 
-Counted from the tree (`ls <suite> | wc -l`, `goal/models` excluded):
-
-| Suite | Tasks | Stage | Arrangements | Examples |
-|---|---:|---|---:|---|
-| `spatial` | 10 | `main_table.usda` | 10 x 50 | `pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate` |
-| `object` | 10 | `floor.usda` | 10 x 50 | `pick_up_the_ketchup_and_place_it_in_the_basket` |
-| `goal` | 10 | `main_table.usda` | 10 x 50 | `turn_on_the_stove`, `open_the_middle_drawer_of_the_cabinet` |
-| `10` | 5 | `living_room_table.usda` | 5 x 50 | `LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket` |
-| `90` | 57 | 30 x `kitchen_table.usda`, 27 x `living_room_table.usda` | 57 x 50 | `KITCHEN_SCENE3_turn_on_the_stove` |
-| **Total** | **92** | | **4600** | |
-
-Folder names in `10/` and `90/` carry LIBERO's scene prefix (`KITCHEN_SCENE<n>_`,
-`LIVING_ROOM_SCENE<n>_`); the other suites use the instruction text alone.
+The five suites (`spatial`, `object`, `goal`, `10`, `90`), their task counts, stages, and every task
+folder with its language instruction are listed in [CATALOGUE.md](CATALOGUE.md#suites).
 
 Across the 92 tasks the goal items of `task.yaml` are: `in` 43, `on` 31, `on_region` 13,
 `open` 7, `close` 7, `turn_on` 3, `on_zone` 1 (a task may list several; 105 in all).
@@ -332,7 +321,7 @@ agentview pose labelled `Startup`. The recorder is GUIDE's (see "Recorded data" 
 
 ## Assets
 
-The 30 objects under [`assets/`](assets/) are converted LIBERO assets and are **not** covered
+The 30 objects under [`assets/`](assets/) (listed in [CATALOGUE.md](CATALOGUE.md#assets)) are converted LIBERO assets and are **not** covered
 by GUIDE's GPL-3.0 licence. Their provenance and licences are in
 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md) and in the `README.md` and `LICENSE` of each asset
 folder, for example [`assets/plate/README.md`](assets/plate/README.md). Read those before
