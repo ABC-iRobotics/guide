@@ -1,11 +1,12 @@
 # GUIDE Framework
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+[![Version](https://img.shields.io/github/v/tag/ABC-iRobotics/guide?sort=semver&label=version&color=blue)](https://github.com/ABC-iRobotics/guide/tags)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)](https://docs.ros.org/en/jazzy/)
 [![Isaac Sim 6.0.1](https://img.shields.io/badge/Isaac%20Sim-6.0.1-76B900?logo=nvidia&logoColor=white)](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![MoveIt 2](https://img.shields.io/badge/MoveIt-2-orange)](https://moveit.picknik.ai/main/index.html)
+[![Control: OSCBF](https://img.shields.io/badge/control-OSCBF-orange)](https://github.com/StanfordASL/oscbf)
+[![MoveIt 2 optional](https://img.shields.io/badge/MoveIt%202-optional-lightgrey)](https://moveit.picknik.ai/main/index.html)
 [![LeRobot dataset v3.0](https://img.shields.io/badge/LeRobot-dataset%20v3.0-FFD21E)](https://github.com/huggingface/lerobot)
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FSISY67000.2025.11205394-informational)](https://doi.org/10.1109/SISY67000.2025.11205394)
 ![repo size](https://img.shields.io/github/repo-size/ABC-iRobotics/guide)
@@ -13,7 +14,7 @@
 ![GitHub forks](https://img.shields.io/github/forks/ABC-iRobotics/guide)
 
 ## Introduction
-The **GUIDE** framework is a modular, scalable, and task-agnostic imitation learning framework for robotics. It interfaces **Isaac Sim** with *ROS 2 Jazzy* and **MoveIt 2**, allowing users to specify complex manipulation tasks, orchestrate simulation environments, and seamlessly record expert demonstrations.
+The **GUIDE** framework is a modular, scalable, and task-agnostic imitation learning framework for robotics. It interfaces **Isaac Sim** with *ROS 2 Jazzy* and drives each robot with an **OSCBF** controller (operational-space control with control barrier functions) inside the physics step, with **MoveIt 2** kept as an optional per-robot controller, allowing users to specify complex manipulation tasks, orchestrate simulation environments, and seamlessly record expert demonstrations.
 
 The resulting demonstrations are saved natively in the [LeRobot dataset format](https://github.com/huggingface/lerobot?tab=readme-ov-file#the-lerobotdataset-format).
 
@@ -23,7 +24,10 @@ that knows how to do the task. GUIDE runs Isaac Sim as a ROS 2 node that loads a
 such scenes side by side and answers the solver's service calls: randomize, read a pose,
 check for a collision or for success, start and stop recording. The solver is a **GUIDE-EX**
 tree: composite nodes on the layers of a procedure (task, subtask, sequence, step), each with
-its own success condition and recovery, driving the robot through MoveIt. Every episode the
+its own success condition and recovery, driving the robot through its controller. Under
+`controller: oscbf` (the shipped setting) the solver publishes motion targets and GUIDE runs
+[`guide_motion`](guide_motion/README.md)'s planner and OSCBF controller in Isaac's physics step;
+under `controller: moveit` a MoveIt 2 `move_group` plans and streams joint commands. Every episode the
 tree completes becomes a LeRobot episode: RGB, depth and instance segmentation per camera, the
 joint and end-effector state, the commands, and a language prompt per layer.
 
@@ -32,7 +36,8 @@ flowchart LR
     U["ros2 service call<br/>generate_demonstration"] --> S["Solver<br/>(GUIDE-EX tree)"]
     T["Task package<br/>scene + config"] -->|Register| G["GUIDE node<br/>(Isaac Sim scenes)"]
     S -->|"Randomize, PoseRequest,<br/>IsSuccess, recording"| G
-    S --> M["MoveIt 2"] -->|joint commands| G
+    S -->|"motion targets<br/>(controller: oscbf)"| C["OSCBF controller<br/>(in the physics step)"] --> G
+    S -.->|"controller: moveit"| M["MoveIt 2<br/>(optional)"] -.->|joint commands| G
     G --> D["LeRobot dataset<br/>+ GUIDE metadata"]
 ```
 
@@ -45,23 +50,38 @@ What comes out of the box:
 - the end-effector pose recorded relative to the robot's base, so data from any scene lines up.
 
 ## Repository Structure
-This repository contains the full GUIDE framework and serves as the main entry point:
+This repository contains the full GUIDE framework and serves as the main entry point. Each
+part has its own README:
 ```
 guide/
-├── guide_msgs/        ROS 2 interfaces: Register, Randomize, Demonstration, recording, …
-├── guide_core/        the simulator node: Isaac Sim runtime, scenes, recorder
-├── guide_ex/          GUIDE-EX: composite nodes, steps (motion, gripper, scene queries), utilities
-├── guide_motion/      S2b motion layer (plain Python): targets, Pink IK planner, OSCBF control, robot descriptions
-├── guide_tasks/
-│   ├── block_bin/     put a block in a bin
-│   └── cube_stack/    stack the cubes
-├── docs/              design notes and studies
-├── INSTALLATION.md    the full install and run guide (with the Isaac Sim 5.1 porting log)
-└── TODO.md            deferred work
+|-- guide_msgs/        ROS 2 interfaces
+|-- guide_core/        the simulator node
+|-- guide_ex/          GUIDE-EX
+|-- guide_motion/      S2b motion layer (external/oscbf: OSCBF submodule)
+|-- guide_tasks/       block_bin, cube_stack
+|-- docker/            Dockerfile, container runner, mock simulator
+|-- scripts/           stand-alone dataset scripts
+|-- docs/              design notes and studies
+|-- modules/           git submodules: pymoveit2, irob_lerobot_ros, irob_franka_ros2
+|-- pixi.toml          Python environment (with pixi.lock)
+|-- INSTALLATION.md    install and run guide (Isaac Sim 6.0.1; the earlier 5.1 port kept as history)
+`-- TODO.md            deferred work
 ```
-- `modules/` is git-ignored; it holds the separately cloned dependencies `pymoveit2` and
-  `irob_lerobot_ros` (see [Installation](#installation), step 2). `modules/lerobot` is no longer
-  used by the install (lerobot comes from PyPI); it is kept as a source reference only.
+
+| Part | What it is | README |
+|---|---|---|
+| `guide_msgs` | every ROS 2 message and service GUIDE uses | [guide_msgs/README.md](guide_msgs/README.md) |
+| `guide_core` | the simulator node: Isaac Sim runtime, scenes, recorder | [guide_core/README.md](guide_core/README.md) |
+| `guide_ex` | GUIDE-EX: composite nodes, steps (motion, gripper, scene queries), utilities | [guide_ex/README.md](guide_ex/README.md) |
+| `guide_motion` | plain-Python motion layer: targets, Pink IK planner, OSCBF control, robot descriptions; `external/oscbf` is the OSCBF submodule | [guide_motion/README.md](guide_motion/README.md) |
+| `guide_tasks` | the tasks: `block_bin`, `cube_stack` here; `peg_transfer` and `libero` on their task branches | [guide_tasks/README.md](guide_tasks/README.md) |
+| `docker` | container image, runner, mock simulator | [docker/README.md](docker/README.md) |
+| `scripts` | `slice_joint_space.py` | [scripts/README.md](scripts/README.md) |
+| `docs` | design notes, task-authoring pages, troubleshooting | [docs/README.md](docs/README.md) |
+
+- `modules/` holds the git submodules `pymoveit2`, `irob_lerobot_ros` and `irob_franka_ros2`
+  (see [Installation](#installation), step 2). `modules/lerobot` is no longer used by the install
+  (lerobot comes from PyPI); it is kept as a source reference only.
 - `pixi.toml` and `pixi.lock` pin the Python environment (step 3); `.pixi/` is git-ignored.
 - Two companion packages are kept outside this repository: `block_bin_eval` (policy
   evaluation for `block_bin`) and `guide_dataset_tools` (building, merging and inspecting
@@ -71,7 +91,9 @@ guide/
 
 - [Ubuntu 24.04](https://ubuntu.com/)
 - [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation.html)
-- [MoveIt 2 (Jazzy)](https://moveit.picknik.ai/main/index.html)
+- [MoveIt 2 (Jazzy)](https://moveit.picknik.ai/main/index.html): needed to build even when every robot runs
+  OSCBF, because the task packages depend on `franka_fr3_moveit_config` and `irob_lerobot_ros` imports
+  `pymoveit2`; it only runs under `controller: moveit`
 - NVIDIA GPU with a recent driver (Isaac Sim 6.0 requirement)
 - [`pixi`](https://pixi.sh/) >= 0.84 — creates the Python 3.12 environment from `pixi.toml`
 
@@ -175,9 +197,8 @@ ros2 launch guide_core bringup.launch.py
 
 Register a task's scene with the simulator, then launch the task from `guide_tasks`. For
 example, the `block_bin` pick-and-place demonstration task (its launch file starts the task's
-solver node, under the pixi interpreter, for each scene, and MoveIt under
-`robots.franka.controller: moveit` (the shipped default is `oscbf`); after changing that switch, rebuild
-block_bin, restart GUIDE, register the scene, then launch):
+solver node, under the pixi interpreter, for each scene; the shipped controller is `oscbf`, so no
+MoveIt is started, see [Known gaps](#known-gaps)):
 
 ```bash
 ros2 service call /Sim_0/Register guide_msgs/srv/RegisterScene "{path: 'block_bin'}"
@@ -186,7 +207,7 @@ ros2 launch block_bin bringup.launch.py
 
 ```bash
 # Register can also fetch a task (a directory or s3://bucket/task.tar.gz), build it with its
-# dependencies, and start its MoveIt + solver for the new scene -- one call instead of two:
+# dependencies, and start its solver (plus MoveIt under controller: moveit) -- one call instead of two:
 ros2 service call /Sim_0/Register guide_msgs/srv/RegisterScene "{path: 'block_bin', bringup: true}"
 ```
 
@@ -544,6 +565,18 @@ which the injection does not reach.
 - **Depth videos do not play in a browser or the Hugging Face viewer:** browsers cannot decode
   12-bit HEVC; read them with the `pyav` backend as above.
 - Official docs: [Isaac Sim 6.0](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html) · [MoveIt 2](https://moveit.picknik.ai/main/index.html) · [LeRobot](https://github.com/huggingface/lerobot)
+
+## Known gaps
+
+- The MoveIt path is only half-wired. Both task bring-ups start MoveIt and pass `--controller moveit`
+  when `init.yaml` says `moveit`, but `block_bin` runs the shared solver (`guide_ex.recipe.solve`),
+  which accepts only `--controller oscbf`; only `cube_stack`'s own `solve_task` still takes `moveit`.
+- A robot whose `init.yaml` entry omits `controller` gets `moveit` in `guide_core`
+  (`SceneOrchestrator.create_robot_graphs`, `_cmd_simulator`) but `oscbf` in the bring-up
+  launches and the solvers; both shipped tasks set `controller: oscbf` explicitly.
+- `docker/Dockerfile` and `docker/entrypoint.sh` disagree with their own header comments; see
+  [docker/README.md](docker/README.md#known-gaps).
+- Per-component defects are listed in each component's README under *Known gaps*.
 
 ## Author
 
