@@ -101,7 +101,7 @@ guide_tasks/cube_stack/
 |   |-- reset.yaml               Reset service
 |   |-- success.yaml             success query
 |   |-- recipes/                 GUIDE-EX recipes of the episode tree (9 files)
-|   `-- variants/                flawless, light_fail, hard_fail, retry, retry_mixed
+|   `-- variants/                the variants (see CATALOGUE.md)
 `-- test/                        test_scene.py, test_solve_task.py, ament linters
 ```
 
@@ -265,17 +265,7 @@ Dotted arrows are the `false_branch` and the recover lists. `Episode.yaml` also 
 `LocateScene` (the scene frame), `AnnounceFirst` (first task and subtask, before the first
 frame), `MeasureTower` and `TowerHeight` between `Unclutch` and `BuildTower`.
 
-| Recipe file | Node (level) | Role |
-|---|---|---|
-| `Episode.yaml` | `StackingDemonstration` (PROCEDURE) | setup, recording start, then `BuildTower`, or `AlreadyStacked` (fails) if the tower already stands |
-| `StackUnclutch.yaml` | `Unclutch` (SUBTASK) | home joints, then a pose about 10 cm lower, offset and turned per episode (`${unclutch.*}`), hand opened |
-| `BuildTower.yaml` | `BuildTower` (PROCEDURE), `NextCube` (TASK) | the loop: each pass measures the tower, `NoDrop` fails the episode if the count of standing cubes ever falls, then `Finish` or `StackPutOn`; `max_loops: ${tower.max_loops}` |
-| `MeasureTower.yaml` | `GetPrimPoses` | poses of the cubes in `order` -> `tower_poses` |
-| `TowerHeight.yaml` | `ChainLength` | `built` (cubes standing on each other from the bottom) and `done`, tolerance `${tower.stacked}` |
-| `StackPutOn.yaml` | `PutOn` (TASK) | selects the cube, support and prompts (`GetItem`), locates the cube (`TopDownPose`), tilts the grasp, runs `StackPick` and the library `PlaceOn`, with the recover lists below; overrides `PlaceOn.MeasureSupport` for free-yaw placing |
-| `StackPick.yaml` | `Pick` (SUBTASK) | open hand, face the narrow side toward the tower, 27.5 cm over the cube, 6 cm hover, slow descent to 1 cm, close to 0.01 m per finger, lift, fail `NotHolding` unless the fingers touch the cube |
-| `Finish.yaml` | `Finish` (TASK) | `Return home.` prompt, `GoHome` (pose move to the tool pose at the home joints, via the home joints if refused), 2 s settle, `CheckSuccess`, `StopEpisode` |
-| `SceneOracle.yaml` | `SceneOracle` (SUBTASK) | measurement tree for `cube_stack.oracle`; not part of the episode |
+Every recipe file, its node, level and role are listed in [CATALOGUE.md](CATALOGUE.md#recipes).
 
 Library nodes used: `TopDownPose`, `PlaceOn` (`CarryToSupport`, `Release`),
 `RetryViaHome`, `MoveHome`, `SetPrompt`, `MissPose`, `FaceNarrowSide`, `StartEpisode`,
@@ -320,7 +310,7 @@ below. Every scenario-mode run strips them too.
 ## Variants
 
 A variant is a file in `config/variants/`, chosen with `--recipe NAME[,NAME...]` (default
-`flawless`); several names are taken in turn, one per episode. Two forms exist.
+`flawless`); several names are taken in turn, one per episode. Two forms exist, set by these keys.
 
 | Key | Type | Form | Effect |
 |---|---|---|---|
@@ -330,13 +320,7 @@ A variant is a file in `config/variants/`, chosen with `--recipe NAME[,NAME...]`
 | `tower.stacked` | `[x, y, z]` m | both | tower tolerance for `TowerHeight`; default `scene.STACKED` |
 | `grasp.tilt_deg` | float | both | tilt every grasp, uniform in +-this; default 0 (commented in `flawless.yaml`) |
 
-| Variant | Form | What it records |
-|---|---|---|
-| `flawless` | fixed, `miss: {}` | no planned miss |
-| `light_fail` | fixed | pre-grasp and pre-place may end off the goal (the descent corrects them); the release lands 1.2-1.8 cm off, the cube stands askew, tolerance tightened to 8 mm, the loop places it again |
-| `hard_fail` | fixed | grasp closes on air 4.5-6 cm beside the cube (`Regrasp`); release 3-4 cm off, the cube falls, the loop picks it up again |
-| `retry` | planned | every episode fails 1-3 times (40/35/25 %) at distinct cells: `pick_aim`, `air_grasp`, `place_aim`, `askew`, `fall` |
-| `retry_mixed` | planned | as `retry` without the aim stages; 40 % of episodes do not fail (counts 0-3, weights 0.40/0.30/0.20/0.10) |
+The shipped variants are listed in [CATALOGUE.md](CATALOGUE.md#variants).
 
 Variation lives in recipe targets only (the unclutch offset, the grasp tilt, `MissPose`); the
 robot executes perfect trajectories.
