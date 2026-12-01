@@ -511,18 +511,24 @@ class SceneManager:
             scene.state = SceneState.PAUSED
             scene.recorder.clear_start_recording()
 
-    def set_prompt(self, scene_id: int, task: str = "", subtask: str = "") -> None:
+    def set_prompt(self, scene_id: int, task: str = "", subtask: str = "", event: str = "") -> None:
         """Stamp every frame recorded from now on with this task and/or subtask prompt.
 
         Both change under the scene lock the capture takes, so no frame pairs a new task
         with the last one's subtask; "" leaves a level as it is. A prompt holds until the
         next one of its level or the end of the episode (stop_recording clears both).
+        An ``event`` goes on the next recorded frame only. A ``dagger:*`` event also sets the
+        frames' intervention flag: True on dagger:takeover, False on any other (the expert hands back).
         """
         with self._locks[scene_id]:
             prompts = self._scenes[scene_id].prompts
             for level, prompt in (("task", task), ("subtask", subtask)):
                 if prompt:
                     prompts[level] = prompt
+            if event:
+                self._scenes[scene_id].events.append(event)
+                if event.startswith("dagger:"):
+                    self._scenes[scene_id].intervention = event == "dagger:takeover"
 
     def stop_recording(self, scene_id: int, save_episode: bool = True) -> bool:
         """End the episode, saving or discarding it. Returns False if nothing was recording."""
@@ -530,6 +536,8 @@ class SceneManager:
             scene = self._scenes[scene_id]
             # Prompts belong to their episode; the next one starts without.
             scene.prompts = dict.fromkeys(scene.prompts, "")
+            scene.events = []
+            scene.intervention = None
             if scene.state in (SceneState.IDLE, SceneState.FINALIZING):
                 # No episode is open, and the signal below would sit in the queue of a
                 # writer that is not reading it: the caller would wait forever.

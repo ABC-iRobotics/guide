@@ -1,6 +1,7 @@
 import numpy as np
 
 from guide_core.types.geometry import Point, Pose, Transform
+from guide_ex.core import events
 from guide_ex.core.base_node import BaseNode
 from guide_ex.core.states import DemoStatus, ExecutionResult, Layer
 from guide_ex.recipe import node
@@ -162,5 +163,6 @@ class MissPose(BaseNode):
                 return ExecutionResult(status=DemoStatus.PERFECT, outputs={"pose": pose})
             self._missed.append(goal)
         offset = pose.orientation.to_numpy() @ miss_offset(rng, miss["axes"], miss["r"])
+        events.emit(f"miss:{events.where(self.name)}" + (f":{key}" if key else ""))
         return ExecutionResult(status=DemoStatus.PERFECT, outputs={
             "pose": Pose(position=Point.from_numpy(goal + offset), orientation=pose.orientation)})

@@ -11,7 +11,8 @@
         "scene_id",
         "scene_namespace",
         "sim_namespace",
-        "target"
+        "target",
+        "${oc.select:episode.fresh,true}"
       ],
       "kind": "recipe",
       "level": "TASK",
@@ -192,7 +193,7 @@
       ]
     },
     {
-      "doc": "Pick's fallback when the straight lift cannot run: up through the (high) rest pose instead, then resume at the grasp check, so the arm never sweeps across at grasp height.",
+      "doc": "Pick's recovery when the straight lift cannot run: up through the (high) rest pose instead, then resume at the grasp check, so the arm never sweeps across at grasp height.",
       "inputs": [
         "rest_pose",
         "robot"

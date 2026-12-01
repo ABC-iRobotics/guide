@@ -24,7 +24,7 @@ def test_the_papers_fig3_loads_verbatim():
 
     assert (tree.name, tree.level) == ("PickAndPlace", Layer.TASK)
     assert [c.name for c in tree.children] == ["Unclutch", "GetTargetPose", "Pick", "Place", "Return"]
-    recovery = tree.fallbacks["Pick"]
+    recovery = tree.recover["Pick"][0].node
     assert isinstance(recovery, RecoveryNode)
     assert (recovery.name, recovery.level, recovery.resume_target) == ("PickRecovery", Layer.SUBTASK, "Pick")
     assert [c.name for c in recovery.children] == ["GetTargetPose", "OpenGripperRecovery", "RotateCubePose"]

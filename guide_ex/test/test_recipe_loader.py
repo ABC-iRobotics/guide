@@ -141,7 +141,9 @@ def test_a_recovery_node_takes_resume_target_and_max_retries():
                 "max_retries": 2, "children": [wait("Breathe")]}
     tree = load(seq(wait("A"), name="Task", level="SUBTASK", fallbacks={"A": recovery}))
 
-    again = tree.fallbacks["A"]
+    (item,) = tree.recover["A"]  # legacy `fallbacks` = recover: [{fail: any, node: ..}]
+    again = item.node
+    assert item.fail == "any" and item.post is None
     assert isinstance(again, RecoveryNode) and again.resume_target == "A" and again.max_retries == 2
 
 
@@ -164,11 +166,11 @@ def test_a_recovery_node_takes_resume_target_and_max_retries():
     (seq(seq(wait("A"), name="Inner"), name="Outer"), "'Outer' \\(SEQUENCE\\) cannot contain child 'Inner'"),
     (seq(wait("A"), fallbacks={"B": {"node_type": "RecoveryNode", "name": "R", "level": "STEP",
                                      "resume_target": "A", "children": []}}),
-     r"fallback for 'B', which is no child \(children: \['A'\]\)"),
+     r"recover for 'B', which is no child \(children: \['A'\]\)"),
     (seq(wait("A"), fallbacks={"A": {"node_type": "RecoveryNode", "name": "R", "level": "STEP",
                                      "resume_target": "Z", "children": []}}),
      "R resumes at 'Z', which is no child"),
-    (seq(wait("A"), fallbacks={"A": wait("NotARecovery")}), "fallback 'A' must be a RecoveryNode"),
+    (seq(wait("A"), fallbacks={"A": wait("NotARecovery")}), "recover node 'NotARecovery' for 'A' must be a RecoveryNode"),
 ])
 def test_a_bad_recipe_is_refused_naming_the_node(spec, message):
     with pytest.raises(RecipeError, match=message):

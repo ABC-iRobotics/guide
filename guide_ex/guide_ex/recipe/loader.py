@@ -10,7 +10,7 @@ from omegaconf import OmegaConf
 from omegaconf.errors import OmegaConfBaseException
 
 from guide_ex.core.base_node import BaseNode
-from guide_ex.core.composite_node import CompositeNode, RecoveryNode, ranked
+from guide_ex.core.composite_node import CompositeNode, Recover, RecoveryNode, ranked
 from guide_ex.core.parallel import ParallelExecuter
 from guide_ex.core.states import Layer
 from guide_ex.recipe.registry import Registry, RecipeError, RecipeTemplate, load_defaults, read_spec
@@ -26,6 +26,7 @@ RECOVERY_KEYS = {"resume_target", "max_retries"}
 PARALLEL_KEYS = {"node_type", "name", "alias", "level", "branches", "prefix",
                  "dynamic_map", "static_args", "output_map", "when"}
 COMPOSITES = {"CompositeNode": CompositeNode, "RecoveryNode": RecoveryNode}
+TRIGGERS = ("fail", "post", "guard")  # a recover item takes exactly one
 
 
 def load(
@@ -117,6 +118,8 @@ class _Loader:
         here = f"{where}: {path or '<top>'}"
         if not isinstance(spec, dict):
             raise RecipeError(f"{here}: a node is a mapping, got {spec!r}")
+        if "recover" in spec:
+            raise RecipeError(f"{here}: `recover` goes on an item of a composite's `children` list")
         unknown = set(spec) - NODE_KEYS
         if unknown:
             raise RecipeError(f"{here}: unknown key(s) {sorted(unknown)}; a node takes {sorted(NODE_KEYS)}")
@@ -215,11 +218,22 @@ class _Loader:
         def sub(item, label):
             return self.build(item, where, f"{path}.{label}", chain)
 
+        children, recover = [], {}
+        for i, c in enumerate(spec.get("children") or []):
+            items = c.get("recover") if isinstance(c, dict) else None
+            n = sub({k: v for k, v in c.items() if k != "recover"} if items is not None else c, f"children[{i}]")
+            if n is None:
+                continue
+            children.append(n)
+            if items is not None:
+                recover[n.name] = self._recover(items, where, f"{path}.children[{i}].recover", chain)
+        # legacy `fallbacks: {child: node}` = recover: [{fail: any, node: node}] on that child
+        for k, v in (spec.get("fallbacks") or {}).items():
+            if (n := sub(v, f"fallbacks.{k}")) is not None:
+                recover.setdefault(k, []).append(Recover(n, fail="any"))
         kwargs = {
-            "children": [n for i, c in enumerate(spec.get("children") or [])
-                         if (n := sub(c, f"children[{i}]")) is not None],
-            "fallbacks": {k: n for k, v in (spec.get("fallbacks") or {}).items()
-                          if (n := sub(v, f"fallbacks.{k}")) is not None},
+            "children": children,
+            "recover": recover,
             "true_branch": sub(spec["true_branch"], "true_branch") if spec.get("true_branch") else None,
             "false_branch": sub(spec["false_branch"], "false_branch") if spec.get("false_branch") else None,
             "alias": spec.get("alias"),
@@ -248,6 +262,33 @@ class _Loader:
         return node
 
 
+    def _recover(self, items, where: str, path: str, chain: tuple) -> list:
+        """A child's `recover:` list: items {fail|post|guard: .., node: <RecoveryNode spec>}, in priority order."""
+        if not isinstance(items, list):
+            raise RecipeError(f"{where}: {path}: `recover` is a list of {{fail|post: .., node: ..}}, got {items!r}")
+        out = []
+        for i, item in enumerate(items):
+            here = f"{where}: {path}[{i}]"
+            if not isinstance(item, dict) or set(item) - {*TRIGGERS, "node"} or "node" not in item:
+                raise RecipeError(f"{here}: a recover item is {{fail|post: .., node: ..}}, got {item!r}")
+            given = [k for k in TRIGGERS if k in item]
+            if len(given) != 1:
+                raise RecipeError(f"{here}: give exactly one of {list(TRIGGERS)}, got {given}")
+            if "guard" in item:
+                raise RecipeError(f"{here}: `guard` (a check before the child runs) is not implemented yet")
+            if not isinstance(item.get("fail", item.get("post")), str):
+                raise RecipeError(f"{here}: `{given[0]}` takes a string, got {item[given[0]]!r}")
+            if "post" in item:
+                try:
+                    compile(item["post"], "<post>", "eval")
+                except SyntaxError as e:
+                    raise RecipeError(f"{here}: post {item['post']!r}: {e.msg}") from None
+            node = self.build(item["node"], where, f"{path}[{i}]", chain)
+            if node is not None:
+                out.append(Recover(node, fail=item.get("fail"), post=item.get("post")))
+        return out
+
+
 def _check_inputs(cls: type, given: dict, here: str) -> None:
     """Every input a leaf is given is a run() argument, and every argument without a default is given."""
     params = {n: p for n, p in inspect.signature(cls.run).parameters.items() if n != "self"}
@@ -264,11 +305,11 @@ def _check_inputs(cls: type, given: dict, here: str) -> None:
 
 
 def _below(node: BaseNode) -> list[BaseNode]:
-    """The nodes an override path can name below `node`: children, fallbacks, branches."""
+    """The nodes an override path can name below `node`: children, recovery nodes, branches."""
     if not isinstance(node, CompositeNode):
         return []
     branches = [b for b in (node.true_branch, node.false_branch) if b is not None]
-    return [*node.children, *node.fallbacks.values(), *branches]
+    return [*node.children, *(r.node for items in node.recover.values() for r in items), *branches]
 
 
 def _find(node: BaseNode, dotted: str) -> bool:
@@ -277,7 +318,7 @@ def _find(node: BaseNode, dotted: str) -> bool:
 
 
 def _check(node: BaseNode, where: str, path: str = "") -> None:
-    """The whole tree, overrides applied: levels fit, and every fallback guards a child and
+    """The whole tree, overrides applied: levels fit, and every recover item is a child's and
     resumes at one."""
     path = f"{path}.{node.name}" if path else node.name
     if isinstance(node, ParallelExecuter):
@@ -290,15 +331,16 @@ def _check(node: BaseNode, where: str, path: str = "") -> None:
         if child.level >= node.level:
             raise RecipeError(
                 f"{where}: {path}: child {child.name} ({child.level.name}) is not below {node.level.name}")
-    for key, recovery in node.fallbacks.items():
+    for key, recovery in ((k, r.node) for k, items in node.recover.items() for r in items):
         if key not in names:
-            raise RecipeError(f"{where}: {path}: fallback for '{key}', which is no child (children: {names})")
+            raise RecipeError(f"{where}: {path}: recover for '{key}', which is no child (children: {names})")
         if not isinstance(recovery, RecoveryNode):
-            raise RecipeError(f"{where}: {path}: fallback '{key}' must be a RecoveryNode")
+            raise RecipeError(f"{where}: {path}: recover node '{recovery.name}' for '{key}' must be a RecoveryNode")
         if recovery.resume_target not in names:
             raise RecipeError(f"{where}: {path}: {recovery.name} resumes at '{recovery.resume_target}', "
                               f"which is no child (children: {names})")
     for sub in _below(node):
-        if sub.level > node.level:
-            raise RecipeError(f"{where}: {path}: {sub.name} ({sub.level.name}) is above {node.level.name}")
+        for ranks in ranked(sub):  # a branch or recovery node: up to this level, a UTILITY one as the nodes it runs
+            if ranks.level > node.level:
+                raise RecipeError(f"{where}: {path}: {ranks.name} ({ranks.level.name}) is above {node.level.name}")
         _check(sub, where, path)

@@ -67,14 +67,14 @@ def camera_transition(config: dict) -> dict | None:
 
 
 def register_guide_styles() -> None:
-    """Make LeRobot accept GUIDE's ``procedure`` style as a persistent one and ``dart`` (the
-    DART label rows of the 2026-10-31 recordings, before it moved into the action) as an event-only
-    one (idempotent)."""
+    """Make LeRobot accept GUIDE's ``procedure`` style as a persistent one, and ``dart`` (the
+    DART label rows of the 2026-10-31 recordings, before it moved into the action) and ``event``
+    (SetPrompt's event: misses, failures, recoveries) as event-only ones (idempotent)."""
     from lerobot.datasets import language
 
-    language.EXTENDED_STYLES.update({"procedure", "dart"})
+    language.EXTENDED_STYLES.update({"procedure", "dart", "event"})
     language.PERSISTENT_STYLES.add("procedure")
-    language.EVENT_ONLY_STYLES.add("dart")
+    language.EVENT_ONLY_STYLES.update({"dart", "event"})
 
 
 def dart_action(c, s) -> list:
@@ -412,6 +412,10 @@ class SceneRecorder(Thread):
         if "observation.state" in obs_features:
             obs_features["observation.state"] = with_info(obs_features["observation.state"], prismatic=self._prismatic)
         features = {**action_features, **obs_features}
+        # DAgger: a dataset whose first frame carries the flag (a dagger:* event came before it) keeps
+        # LeRobot DAgger's per-frame `intervention` (the expert drives); other datasets keep their schema.
+        if first_item.get("intervention") is not None:
+            features["intervention"] = {"dtype": "bool", "shape": (1,), "names": None}
 
         self._logger.info(f"Creating LeRobotDataset with features: {list(features)}")
 
@@ -458,10 +462,14 @@ class SceneRecorder(Thread):
 
         task_str = item.pop("task", self.task_name)
         prompts = item.pop("prompts", {})
+        events = item.pop("events", [])
         dart = item.pop("dart", None)
         if dart and "clean" in dart:  # one cartesian robot (bare x .. rz); several come as robot -> dart
             dart = {None: dart}
         frame = {**observation_frame, **action_frame, "task": task_str}
+        intervention = item.pop("intervention", None)
+        if "intervention" in features:
+            frame["intervention"] = np.array([bool(intervention)])
 
         # With a clean target (OSCBF host), the pose action is the DART label c[t+1] (-) s[t]: the frame
         # waits for the next one; without, it keeps the orchestrator's executed delta.
@@ -481,6 +489,8 @@ class SceneRecorder(Thread):
             last = changes[-1][1] if changes else ""
             if prompt != last and (prompt or last == self._transition_label):
                 changes.append((self._episode_frames, prompt))
+        # Events are not change-detected: every one is recorded at its frame.
+        self._language.setdefault("event", []).extend((self._episode_frames, e) for e in events)
         self._episode_frames += 1
         self._logger.info(
             f"Frame added successfully at time={current_time:.2f} (relative={relative_time:.2f}). Total frames: {len(self.dataset)}"
@@ -587,6 +597,7 @@ class SceneRecorder(Thread):
             line = {"episode_index": int(episode_index), "schema_version": GUIDE_META_SCHEMA}
             if self._pending_episode_meta:
                 line.update(self._pending_episode_meta)
+            line["events"] = [list(e) for e in self._language.get("event", [])]
             # Authoritative LeRobot index (never the orchestrator draw counter).
             line["episode_index"] = int(episode_index)
             meta_dir = Path(self.dataset.root) / "meta"

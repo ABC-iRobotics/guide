@@ -70,6 +70,7 @@ def test_saved_episodes_resolve_every_frame_to_its_procedure_task_and_subtask(tm
 
     info = json.loads((root / "meta" / "info.json").read_text())
     assert "language_persistent" in info["features"]
+    assert "intervention" not in info["features"]  # no dagger:* event, the schema stays as it was
     ds = lerobot_dataset.LeRobotDataset("pkg", root=root)
     tasks = {}
     for i in range(len(ds)):
@@ -80,6 +81,63 @@ def test_saved_episodes_resolve_every_frame_to_its_procedure_task_and_subtask(tm
         0: ["Pick up the red cube."] * 2 + ["Place it on the blue cube."] * 3,
         1: [None, None] + ["Pick up the red cube."] * 3 + ["Return home."] * 2,
     }
+
+
+def test_events_land_on_their_frame_in_the_episode_meta_and_language_events(tmp_path):
+    recorder = SceneRecorder("pkg", "events", {"dataset": {"fps": 10}})
+    recorder._logger = logging.getLogger("test_subtasks")
+    recorder.LeRobotDataset = lerobot_dataset.LeRobotDataset
+    recorder.set_output_path(str(tmp_path))
+
+    # What SceneManager hands over: the events set since the last frame, on the next one.
+    per_frame = [[], ["miss:Episode:Pick:MissGrasp:red"], [], ["fail:Episode:Pick:Grasp", "noise:franka:aim"],
+                 ["recover:Episode:Pick:Grasp"]]
+    start = None
+    for i, events in enumerate(per_frame):
+        start = recorder._process_frame(
+            {"timestamp": i, "observation": {"joint1.pos": float(i), **POSE},
+             "action": {"joint1.pos": float(i), **POSE}, "task": PROCEDURE,
+             "prompts": {"procedure": PROCEDURE, "subtask": ""}, "events": events},
+            start,
+        )
+    recorder._finalize_episode()
+    root = recorder.dataset.root
+    recorder._finalize_dataset()
+
+    expected = [[i, e] for i, events in enumerate(per_frame) for e in events]
+    meta = json.loads((root / "meta" / "guide_episodes.jsonl").read_text().splitlines()[0])
+    assert meta["events"] == expected
+    register_guide_styles()
+    ds = lerobot_dataset.LeRobotDataset("pkg", root=root)
+    rows = ds.hf_dataset.select_columns(["frame_index", "language_events"])
+    assert [[int(r["frame_index"]), e["content"]] for r in rows
+            for e in r["language_events"] if e["style"] == "event"] == expected
+
+
+def test_a_dagger_rollout_flags_each_frame_the_expert_drives_as_an_intervention(tmp_path):
+    recorder = SceneRecorder("pkg", "dagger", {"dataset": {"fps": 10}})
+    recorder._logger = logging.getLogger("test_subtasks")
+    recorder.LeRobotDataset = lerobot_dataset.LeRobotDataset
+    recorder.set_output_path(str(tmp_path))
+
+    # SceneManager.set_prompt's flag: False from dagger:rollout, True from dagger:takeover, False from the hand-back.
+    flags = [False, False, True, True, True, False, False]
+    start = None
+    for i, flag in enumerate(flags):
+        start = recorder._process_frame(
+            {"timestamp": i, "observation": {"joint1.pos": float(i), **POSE},
+             "action": {"joint1.pos": float(i), **POSE}, "task": PROCEDURE,
+             "prompts": {"procedure": PROCEDURE, "subtask": ""}, "intervention": flag},
+            start,
+        )
+    recorder._finalize_episode()
+    root = recorder.dataset.root
+    recorder._finalize_dataset()
+
+    info = json.loads((root / "meta" / "info.json").read_text())
+    assert info["features"]["intervention"] == {"dtype": "bool", "shape": [1], "names": None}
+    ds = lerobot_dataset.LeRobotDataset("pkg", root=root)
+    assert [bool(ds[i]["intervention"]) for i in range(len(ds))] == flags
 
 
 def test_the_camera_transition_label_holds_for_its_own_frames_only(tmp_path):

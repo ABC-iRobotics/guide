@@ -12,7 +12,8 @@ VALUES = {"robot": {"gripper_joint": "fr3_finger_joint1",
 def test_retry_via_home_caller_sets_target():
     carry = load({"ref": "CarryToSupport"}, values=VALUES)
 
-    retry = carry.fallbacks["MoveOverSupport"]
+    (item,) = carry.recover["MoveOverSupport"]
+    retry = item.node
     assert isinstance(retry, RecoveryNode)
     assert (retry.node_type, retry.resume_target, retry.max_retries) == ("RetryViaHome", "MoveOverSupport", 2)
     assert [type(c).__name__ for c in retry.children] == ["MoveToJointConfiguration"]
@@ -28,7 +29,7 @@ def test_go_to_rest_defaults_is_return():
     assert rest.name == "Return"
     assert _leaves(rest) == ["MoveToCartesianPose", "WaitForSeconds"]
     assert rest.children[1].static_args["seconds"] == 1.0
-    retry = rest.fallbacks["MoveToRest"]
+    retry = rest.recover["MoveToRest"][0].node
     assert (retry.node_type, retry.resume_target, retry.max_retries) == ("RetryViaHome", "MoveToRest", 1)
 
 

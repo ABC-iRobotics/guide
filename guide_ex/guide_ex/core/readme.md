@@ -7,8 +7,12 @@ The GUIDE-EX execution model every node builds on:
 - `base_node.py`: `BaseNode`, which fills `run()`'s arguments from the parent context
   (`dynamic_map`, `static_args`) and maps its outputs back (`output_map`).
 - `composite_node.py`: `CompositeNode`, which runs children of a lower layer in `normal`,
-  `condition` or `loop` mode, and `RecoveryNode`, the fallback for a failed child that resumes
-  its parent at `resume_target`.
+  `condition` or `loop` mode; `RecoveryNode`, a composite that fixes what went wrong and resumes
+  its parent at `resume_target` (at most `max_retries` times, default 3); and `Recover`, one item
+  of a child's `recover:` list (`../../README.md`, Recover lists).
+- `events.py`: what happens while a tree runs, reported to an optional `sink`
+  (`solve.recorded_events` sends each to the scene's recorder, which stamps it on the next
+  frame as the `event` language style and lists it in `meta/guide_episodes.jsonl`).
 - `parallel.py`: `ParallelExecuter`, a UTILITY node that runs its branches at the same time
   (below).
 
