@@ -20,22 +20,109 @@ dynamic_map:
 children:
   # `built` cubes stand: the next one goes on the last of them.
   - {ref: GetItem, alias: NextTop, dynamic_map: {items: order, index: built}, static_args: {shift: 0}, output_map: {item: top}}
+
   - {ref: GetItem, alias: NextSupport, dynamic_map: {items: order, index: built}, static_args: {shift: -1}, output_map: {item: support}}
+
   - {ref: GetItem, alias: NextTask, dynamic_map: {items: tasks, index: built}, static_args: {shift: -1}, output_map: {item: task_prompt}}
+
   - {ref: GetItem, alias: NextPick, dynamic_map: {items: picks, index: built}, static_args: {shift: -1}, output_map: {item: pick}}
+
   - {ref: GetItem, alias: NextPlace, dynamic_map: {items: places, index: built}, static_args: {shift: -1}, output_map: {item: place}}
+
   - {ref: GetItem, alias: NextSetDown, dynamic_map: {items: set_downs, index: built}, static_args: {shift: -1}, output_map: {item: set_down}}
+
   - ref: SetPrompt
     alias: AnnounceTask
+    when: "${oc.select:episode.announce_pick,true}"
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, task: task_prompt, subtask: pick}
+
+  # Taken over mid-task from the hand (solve.takeover): the task only, as the expert may enter past Pick; the
+  # policy's subtask stands until the expert's own subtask announces itself.
+  - ref: SetPrompt
+    alias: AnnounceTakenTask
+    when: "${oc.select:episode.from_hand,false}"
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, task: task_prompt}
+
   - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+
   # The episode's grasp tilt about the fingers' free axis (the variant's grasp.tilt_deg, drawn by
   # solve_task.values; 0 = straight down), after every LocateCube.
   - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
+
+  # Taken over with Pick done by the policy: PlaceOn and RepickDropped start from the hand as it stands
+  # (Pick's grasp_pose and over_cube_pose, which a Pick that runs replaces).
+  - ref: TransformPose
+    alias: HeldGrasp
+    when: "${oc.select:episode.from_hand,false}"
+    dynamic_map: {l_pose: scene_pose_inv}
+    static_args: {r_pose: "${oc.select:episode.hand_pose,null}"}
+    output_map: {pose: grasp_pose}
+
+  - ref: TransformPose
+    alias: HeldOverCube
+    when: "${oc.select:episode.from_hand,false}"
+    dynamic_map: {r_pose: grasp_pose}
+    static_args: {l_pose: {position: [0.0, 0.0, 0.265]}}
+    output_map: {pose: over_cube_pose}
+
   - ref: StackPick
+    recover:
+      # grip missed or slipped (NotHolding): reopen, measure the cube again, turn the grasp 90 deg, pick again
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: Regrasp
+          level: SUBTASK
+          dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, scene_pose_inv: scene_pose_inv, top: top}
+          resume_target: Pick
+          max_retries: 2
+          children:
+            - {ref: SetGripperState, alias: OpenForRegrasp, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
+            # 1 s of sim time: the lift's free tail runs out first, so Pick's free MoveOverCube starts afresh
+            - {ref: WaitForSeconds, alias: OpenForRegraspSettle, dynamic_map: {timer: robot}, static_args: {seconds: 1.0}}
+            - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+            - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
+            - ref: TransformPose
+              alias: TurnGrasp
+              dynamic_map: {l_pose: cube_pose}
+              static_args:
+                r_pose: {orientation: {euler: ['z', 1.5707963267948966]}}
+              output_map: {pose: cube_pose}
+
   # grasp_pose: the hand's yaw at the grasp, kept while carrying (place.free_yaw, MeasureSupport's keep_turn)
   - ref: PlaceOn
     dynamic_map: {grasp_pose: grasp_pose}
+    recover:
+      # cube never reached the tower: set it down where it was picked, then pick it again
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: RepickDropped
+          level: SUBTASK
+          dynamic_map:
+            robot: robot
+            sim_namespace: sim_namespace
+            scene_namespace: scene_namespace
+            scene_id: scene_id
+            scene_pose_inv: scene_pose_inv
+            top: top
+            over_cube_pose: over_cube_pose
+            grasp_pose: grasp_pose
+            set_down: set_down
+          resume_target: Pick
+          max_retries: 2
+          children:
+            - ref: SetPrompt
+              alias: AnnounceSetDown
+              dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: set_down}
+            - {ref: MoveToCartesianPose, alias: BackOverCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}}
+            - {ref: MoveToCartesianPose, alias: SetDown, dynamic_map: {robot: robot, target_pose: grasp_pose}, static_args: {speed: 0.2, cartesian: true}}
+            - {ref: SetGripperState, alias: OpenForRepick, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
+            - {ref: WaitForSeconds, alias: OpenForRepickSettle, static_args: {seconds: 1.0}}
+            - {ref: MoveToCartesianPose, alias: LeaveCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.2, cartesian: true}}
+            - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
+            - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
+
 overrides:
   # place.free_yaw (unset = off): the support measured with the held cube's yaw (copy_yaw), not its own,
   # so the cube is set down at any turn (it only has to face the one below), and of its 4 equivalent yaws
@@ -51,53 +138,3 @@ overrides:
       copy_yaw: "${oc.select:place.free_yaw,false}"
       keep_turn: "${oc.select:place.free_yaw,false}"
     output_map: {pose: support_pose}
-fallbacks:
-  # Route 1: the other pair of faces, on a freshly measured cube.
-  Pick:
-    node_type: RecoveryNode
-    name: Regrasp
-    level: SUBTASK
-    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, scene_pose_inv: scene_pose_inv, top: top}
-    resume_target: Pick
-    max_retries: 2
-    children:
-      - {ref: SetGripperState, alias: OpenForRegrasp, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
-      # 1 s of sim time: the lift's free tail runs out first, so Pick's free MoveOverCube starts afresh
-      - {ref: WaitForSeconds, alias: OpenForRegraspSettle, dynamic_map: {timer: robot}, static_args: {seconds: 1.0}}
-      - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
-      - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}
-      - ref: TransformPose
-        alias: TurnGrasp
-        dynamic_map: {l_pose: cube_pose}
-        static_args:
-          r_pose: {orientation: {euler: ['z', 1.5707963267948966]}}
-        output_map: {pose: cube_pose}
-  # Route 3: the cube did not get to the tower. Set it down where it was picked (opening anywhere
-  # else drops it from height), then pick it up again from wherever it is.
-  PlaceOn:
-    node_type: RecoveryNode
-    name: RepickDropped
-    level: SUBTASK
-    dynamic_map:
-      robot: robot
-      sim_namespace: sim_namespace
-      scene_namespace: scene_namespace
-      scene_id: scene_id
-      scene_pose_inv: scene_pose_inv
-      top: top
-      over_cube_pose: over_cube_pose
-      grasp_pose: grasp_pose
-      set_down: set_down
-    resume_target: Pick
-    max_retries: 2
-    children:
-      - ref: SetPrompt
-        alias: AnnounceSetDown
-        dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: set_down}
-      - {ref: MoveToCartesianPose, alias: BackOverCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}}
-      - {ref: MoveToCartesianPose, alias: SetDown, dynamic_map: {robot: robot, target_pose: grasp_pose}, static_args: {speed: 0.2, cartesian: true}}
-      - {ref: SetGripperState, alias: OpenForRepick, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
-      - {ref: WaitForSeconds, alias: OpenForRepickSettle, static_args: {seconds: 1.0}}
-      - {ref: MoveToCartesianPose, alias: LeaveCube, dynamic_map: {robot: robot, target_pose: over_cube_pose}, static_args: {speed: 0.2, cartesian: true}}
-      - {ref: TopDownPose, alias: LocateCube, dynamic_map: {prim: top, frame_inv: scene_pose_inv}, static_args: {in_frame: true, heading_axis: auto}, output_map: {pose: cube_pose}}
-      - {ref: TransformPose, alias: TiltGrasp, dynamic_map: {l_pose: cube_pose}, static_args: {r_pose: {orientation: {euler: ['x', "${grasp.tilt}"]}}}, output_map: {pose: cube_pose}}

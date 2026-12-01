@@ -9,6 +9,7 @@ children:
   - ref: SetPrompt
     alias: AnnounceFinish
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, task: finish, subtask: finish}
+
   - node_type: CompositeNode
     name: GoHome
     level: SUBTASK
@@ -18,16 +19,20 @@ children:
         alias: MoveToHome
         dynamic_map: {robot: robot}
         static_args: {target_pose: "${robot.home_pose}", speed: 1.0, perturb: true}
+        recover:
+          # pose move home refused: home by joints, pose move again
+          - fail: any
+            node:
+              node_type: RecoveryNode
+              name: HomeViaJoints
+              level: SEQUENCE
+              dynamic_map: {robot: robot}
+              resume_target: MoveToHome
+              max_retries: 1
+              children:
+                - {ref: MoveHome, alias: HomeViaJointsToHome}
       - {ref: WaitForSeconds, alias: WaitForTower, static_args: {seconds: 2.0}}
-    fallbacks:
-      MoveToHome:
-        node_type: RecoveryNode
-        name: HomeViaJoints
-        level: SEQUENCE
-        dynamic_map: {robot: robot}
-        resume_target: MoveToHome
-        max_retries: 1
-        children:
-          - {ref: MoveHome, alias: HomeViaJointsToHome}
+
   - ref: CheckSuccess
-  - ref: StopEpisode
+
+  - {ref: StopEpisode, when: "${oc.select:episode.record,true}"}

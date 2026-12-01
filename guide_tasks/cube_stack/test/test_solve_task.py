@@ -41,6 +41,7 @@ class World:
         self.flags = []  # (move, perturb, precise_end, aim) per arm move, home joints included; ("wait",) per wait
         self.yaws = []  # (move, heading of the hand's x in degrees)
         self.scattered = 0  # cubes let go of from height
+        self.grips = []  # (width, arm moves before it) per gripper command
 
     def landing(self, cube, x, y):
         below = [
@@ -99,6 +100,7 @@ def world(monkeypatch):
         return PERFECT
 
     def grip(self, robot, width):
+        w.grips.append((width, len(w.moves)))
         if width == CLOSED:
             under = [p for p, c in w.cubes.items() if np.allclose(c + (0, 0, GRASP), w.tcp)]
             if under and not w.misses:
@@ -188,7 +190,7 @@ def test_the_layers_are_guide_exs():
     def walk(node):
         found[getattr(node, "name", None)] = getattr(node, "level", None)
         for child in [*getattr(node, "children", []), getattr(node, "true_branch", None),
-                      getattr(node, "false_branch", None), *getattr(node, "fallbacks", {}).values()]:
+                      getattr(node, "false_branch", None), *(r.node for items in getattr(node, "recover", {}).values() for r in items)]:
             if child is not None:
                 walk(child)
 
@@ -314,6 +316,19 @@ def test_the_oracle_names_the_task_and_subtask_the_demonstration_announces(world
     assert oracle() == {"task": "Return home.", "subtask": "Return home."} and oracle.done
 
 
+def test_the_oracle_counts_a_cube_the_open_fingers_still_touch_as_placed(world):
+    from cube_stack.oracle import SceneOracle
+
+    drawn = plan(COLOURS)
+    world.cubes[ORDER[1]] = world.cubes[ORDER[0]] + (0.0, 0.0, 0.05)  # red on blue
+    world.held = ORDER[1]  # the fingers clash with it
+    fingers = SimpleNamespace(name=["fr3_finger_joint1"], position=[0.04])
+    robot = SimpleNamespace(config=ROBOT.config, joint_state=fingers)
+    assert SceneOracle(robot, "/Sim_0", 0, drawn)() == {"task": drawn["tasks"][1], "subtask": drawn["subtasks"]["pick"][1]}
+    fingers.position = [0.025]  # closed on it: still being placed
+    assert SceneOracle(robot, "/Sim_0", 0, drawn)() == {"task": drawn["tasks"][0], "subtask": drawn["subtasks"]["place"][0]}
+
+
 def test_the_tree_works_in_the_robot_base_frame():
     """OSCBF takes poses in the robot's base frame only (S2b Ruling 4): LocateScene measures the
     base itself, so the scene conversion is the identity, and rest is 0.3 m in front of the base."""
@@ -402,3 +417,101 @@ def test_the_motion_rules_hold_on_every_route(world, trouble):
     assert all(perturb for n, perturb, *_ in moves if n in FREE | {"MoveToPreGrasp", "MoveOverSupport", "MoveToHome"})
     ends = [f[2] if f[0] != "wait" else "wait" for f in world.flags]
     assert not any(a is False and b is False for a, b in zip(ends, ends[1:])), world.flags
+
+
+class Arm(SimpleNamespace):
+    """The expert's robot for solve.takeover: its own service calls and waits, logged."""
+
+    def callService(self, client, request, timeout_sec=None):
+        self.calls.append((client, request))
+        return SimpleNamespace(success=True, message="")
+
+    def sleep(self, seconds):
+        self.calls.append(("sleep", seconds))
+
+    def hold_off(self):
+        self.calls.append(("hold_off",))
+
+
+def test_a_takeover_finishes_the_tower_from_where_the_policy_left_it(world):
+    """DAgger, hand_back off: one layer stands and the hand is open over the table; the expert builds the rest with no
+    unclutch or first prompt before the frame, after the policy's prompt and a still second, then lets go."""
+    drawn = plan(COLOURS)
+    world.cubes[ORDER[1]] = world.cubes[ORDER[0]] + (0.0, 0.0, 0.05)  # red on blue
+    world.tcp = np.array([0.3, 0.1, 0.2])
+    arm = Arm(config=ROBOT.config, calls=[], set_prompt="set_prompt", stop_recording="stop_recording")
+
+    saved, info = solve.takeover(st, {"franka": arm}, "/Sim_0", 0, drawn, "/tmp/d", ("policy task", "policy sub"),
+                                 hand_back=False)
+
+    assert saved and world.tower() and world.saved is True and info["recipe"] == "flawless"
+    assert "MoveHome" not in world.moves and "MoveToUnclutch" not in world.moves
+    assert world.prompts[:2] == [("task", drawn["tasks"][1]), ("subtask", drawn["subtasks"]["pick"][1])]
+    (c0, r0), c1 = arm.calls[0], arm.calls[1]
+    assert c0 == "set_prompt" and (r0.task, r0.subtask) == ("policy task", "policy sub") and c1 == ("sleep", 1.0)
+    assert arm.calls[-1] == ("hold_off",)
+
+
+def hand_back(world, monkeypatch, drawn, subtask, hand=None, record=True):
+    """solve.takeover with red on blue standing, the policy told the green cube's `subtask`; `hand`: the
+    TCP the policy left (its pose given to the expert, gripper down); `record` False: inside the rollout's
+    own episode."""
+    monkeypatch.setattr(recording, "_call_recording_service",
+                        lambda robot, name, srv, ns, request, *a: robot.calls.append((name, request)) or PERFECT)
+    world.cubes[ORDER[1]] = world.cubes[ORDER[0]] + (0.0, 0.0, 0.05)
+    world.tcp = np.array([0.3, 0.1, 0.2]) if hand is None else hand
+    pose = {"position": [float(v) for v in world.tcp], "orientation": {"euler": ["x", np.pi]}}
+    arm = Arm(config=ROBOT.config, calls=[], set_prompt="set_prompt", stop_recording="stop_recording")
+    prompt = (drawn["tasks"][1], drawn["subtasks"][subtask][1])
+    saved, info = solve.takeover(st, {"franka": arm}, "/Sim_0", 0, drawn, "/tmp/d", prompt, hand_pose=pose,
+                                 record=record)
+    stops = [r.save_episode for c, r in arm.calls[:-1] if c == "stop_recording"]
+    if record:
+        assert saved and stops[0] is True and world.saved is None, stops  # saved at the hand-back, not the tree's end
+    else:  # the rollout's episode goes on: nothing started, saved or discarded
+        assert saved and not stops and not [c for c, *_ in arm.calls if c == "start_recording"], arm.calls
+    assert arm.calls[-1] == ("hold_off",)
+    sent = [r.event for c, r in arm.calls[:-1] if c == "set_prompt" and getattr(r, "event", "")]
+    assert sent[0] == "dagger:takeover" and sent[-1] == f"dagger:hand_back:{info['handed_back']}", sent
+    return info
+
+
+def test_a_hand_back_takeover_solves_the_policys_pick_and_hands_back(world, monkeypatch):
+    drawn = plan(COLOURS)
+    info = hand_back(world, monkeypatch, drawn, "pick")
+    assert info["handed_back"] == "Pick" and world.held == ORDER[2]
+    assert ("subtask", drawn["subtasks"]["place"][1]) not in world.prompts
+
+
+def test_a_takeover_inside_the_rollouts_episode_hands_back_without_touching_the_recording(world, monkeypatch):
+    drawn = plan(COLOURS)
+    info = hand_back(world, monkeypatch, drawn, "pick", record=False)
+    assert info["handed_back"] == "Pick" and info["episode_index"] is None and world.held == ORDER[2]
+
+
+def test_a_takeover_into_pick_with_the_hand_closed_opens_it_before_moving(world, monkeypatch):
+    drawn = plan(COLOURS)
+    world.grips.append((CLOSED, 0))  # the policy left the hand closed on air
+    hand_back(world, monkeypatch, drawn, "pick")
+    first = world.moves.index("MoveOverCube")
+    assert [w for w, before in world.grips[1:] if before <= first] == [0.04], world.grips
+
+
+def test_a_hand_back_takeover_places_the_held_cube_from_the_hand_without_picking(world, monkeypatch):
+    drawn = plan(COLOURS)
+    hand = world.cubes[ORDER[2]] + (0.1, 0.0, 0.15 + GRASP)  # green carried 15 cm up, 10 cm aside
+    world.cubes[ORDER[2]], world.held = hand - (0, 0, GRASP), ORDER[2]
+    info = hand_back(world, monkeypatch, drawn, "place", hand)
+    assert info["handed_back"] == "PlaceOn" and world.held is None
+    assert not {"MoveOverCube", "MoveToGrasp", "LiftCube"} & set(world.moves), world.moves
+    assert np.allclose(world.cubes[ORDER[2]], world.cubes[ORDER[1]] + (0.0, 0.0, 0.05))
+    assert ("subtask", drawn["subtasks"]["pick"][1]) not in world.prompts
+    assert world.prompts[0] == ("task", drawn["tasks"][1])
+
+
+def test_a_hand_back_takeover_told_to_place_a_dropped_cube_repicks_it_through_the_recovery(world, monkeypatch):
+    drawn = plan(COLOURS)
+    info = hand_back(world, monkeypatch, drawn, "place")
+    assert info["handed_back"] == "PlaceOn" and world.held is None
+    assert world.moves.index("SetDown") < world.moves.index("MoveToGrasp"), world.moves
+    assert np.allclose(world.cubes[ORDER[2]], world.cubes[ORDER[1]] + (0.0, 0.0, 0.05))

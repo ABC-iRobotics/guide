@@ -25,6 +25,9 @@ children:
   - ref: SetPrompt
     alias: AnnouncePick
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: pick}
+  # Open first: a DAgger takeover (or a retry) may enter with the hand closed; descending with closed
+  # fingers lands them on the cube. Already open, it returns at once.
+  - {ref: SetGripperState, alias: OpenGripper, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
   # Near the tower (a cube that fell off it) the hand's narrow side faces the tower, the fingers
   # closing along it, so the re-pick leaves the tower alone.
   - ref: GetPrimPose
@@ -49,6 +52,9 @@ children:
     alias: MoveOverCube
     dynamic_map: {robot: robot, target_pose: over_cube_pose}
     static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
+    recover:
+      # move over the cube refused: home by joints, retry
+      - {fail: any, node: {ref: RetryViaHome, alias: OverCubeViaHome, resume_target: MoveOverCube}}
   - ref: TransformPose
     alias: PreGraspPose
     dynamic_map: {r_pose: cube_pose}
@@ -64,6 +70,9 @@ children:
     alias: MoveToPreGrasp
     dynamic_map: {robot: robot, target_pose: pre_grasp_target}
     static_args: {speed: 0.2, cartesian: true, perturb: true}
+    recover:
+      # pre-grasp hover refused: home by joints, approach again from over the cube
+      - {fail: any, node: {ref: RetryViaHome, alias: PreGraspViaHome, resume_target: MoveOverCube}}
   - ref: TransformPose
     alias: GraspPose
     dynamic_map: {r_pose: cube_pose}
@@ -79,6 +88,9 @@ children:
     alias: MoveToGrasp
     dynamic_map: {robot: robot, target_pose: grasp_target}
     static_args: {speed: 0.1, cartesian: true}
+    recover:
+      # grasp descent refused: home by joints, approach again from over the cube
+      - {fail: any, node: {ref: RetryViaHome, alias: GraspViaHome, resume_target: MoveOverCube}}
   # 0.01 m per finger: past the cube's faces, so the stalled fingers keep squeezing.
   - {ref: SetGripperState, alias: CloseGripper, dynamic_map: {robot: robot}, static_args: {width: 0.01}}
   - ref: WaitForSeconds
@@ -88,6 +100,9 @@ children:
     alias: LiftCube
     dynamic_map: {robot: robot, target_pose: over_cube_pose}
     static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
+    recover:
+      # lift refused: home by joints (cube in hand), then check the grip
+      - {fail: any, node: {ref: RetryViaHome, alias: LiftViaHome, resume_target: CheckHolding}}
   - ref: IsPrimClashing
     alias: CheckHolding
     dynamic_map:
@@ -100,8 +115,3 @@ children:
 mode: condition
 condition_expr: holding
 false_branch: {ref: NodeException, alias: NotHolding}
-fallbacks:
-  MoveOverCube: {ref: RetryViaHome, alias: OverCubeViaHome, resume_target: MoveOverCube}
-  MoveToPreGrasp: {ref: RetryViaHome, alias: PreGraspViaHome, resume_target: MoveOverCube}
-  MoveToGrasp: {ref: RetryViaHome, alias: GraspViaHome, resume_target: MoveOverCube}
-  LiftCube: {ref: RetryViaHome, alias: LiftViaHome, resume_target: CheckHolding}

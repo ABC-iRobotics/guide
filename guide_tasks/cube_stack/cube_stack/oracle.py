@@ -26,6 +26,8 @@ from guide_ex.recipe.solve import episode_context, init_yaml
 from cube_stack import solve_task as st
 from cube_stack.scene import CUBE
 
+HAND_OPEN = 0.035  # m per finger: above a 5 cm cube's 0.025 m grip, below the 0.04 m fully open
+
 
 class SceneOracle:
     """``oracle()`` -> {"task": ..., "subtask": ...} the scene is at."""
@@ -36,7 +38,18 @@ class SceneOracle:
                          search_paths=[recipes])
         self.context = episode_context(st, {"franka": robot}, sim_namespace, scene_id, plan)
         self.plan = plan
+        self.robot = robot
         self.done = False
+
+    def hand_closed(self) -> bool:
+        """The first finger narrower than HAND_OPEN. Open fingers still touch a cube just let go of, and
+        IsPrimClashing alone kept it "being placed" (DAgger run 003: the expert redid a finished Place).
+        No finger reading (an arm-only joint_state): closed, the clash alone decides."""
+        state = getattr(self.robot, "joint_state", None)
+        joint = self.robot.config.gripper_joint_names[0]
+        if state is None or joint not in state.name:
+            return True
+        return state.position[state.name.index(joint)] < HAND_OPEN
 
     def __call__(self) -> dict:
         result = self.tree.execute(dict(self.context))
@@ -44,7 +57,7 @@ class SceneOracle:
             raise RuntimeError(f"measuring the scene failed: {result.error_message}")
         out = result.outputs
         built, poses = out["built"], out["tower_poses"]
-        if out["holding"] and built > 1:  # still in the fingers: not placed, being placed
+        if out["holding"] and built > 1 and self.hand_closed():  # still in the fingers: not placed, being placed
             standing, next_held = built - 1, True
         else:
             standing, next_held = built, out.get("next_held", False)

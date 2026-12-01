@@ -20,7 +20,10 @@ dynamic_map:
   rest_pose: rest_pose
   dataset_path: dataset_path
 children:
-  - ref: StackUnclutch
+  # Setup before the first frame, skipped when the episode takes over mid-task (episode.fresh false:
+  # solve.takeover): the arm stays where the policy left it and the policy's prompt stands.
+  - {ref: StackUnclutch, when: "${oc.select:episode.fresh,true}"}
+
   - node_type: CompositeNode
     name: LocateScene
     level: SEQUENCE
@@ -31,14 +34,20 @@ children:
         dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: scene_path}
         output_map: {pose: scene_pose}
       - {ref: InvertPose, alias: InvertScenePose, dynamic_map: {pose: scene_pose}, output_map: {pose: scene_pose_inv}}
+
   # Before the first frame, so the whole episode carries a task and a subtask.
   - ref: SetPrompt
     alias: AnnounceFirst
+    when: "${oc.select:episode.fresh,true}"
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {task: "${plan.tasks[0]}", subtask: "${plan.subtasks.pick[0]}"}
-  # The episode starts once the arm is at rest, not at randomization.
-  - ref: StartEpisode
+
+  # The episode starts once the arm is at rest, not at randomization; not at all in an episode another
+  # controller already records (solve.takeover record=False: the expert's frames join the policy's).
+  - {ref: StartEpisode, when: "${oc.select:episode.record,true}"}
+
   - ref: MeasureTower
+
   - ref: TowerHeight
 mode: condition
 condition_expr: not done
