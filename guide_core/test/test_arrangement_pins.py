@@ -79,6 +79,14 @@ def test_zone_objects_resolve_to_one_zoned_prim_each():
         rg.zone_paths(state, {"block": 1})  # a whole path element, not a substring
 
 
+def test_a_zone_target_without_a_slot_raises():
+    state = {"grid": object(), "zone_slots": {"/Scene_0/blocks/red_block": None}}
+    rg.check_zone_slots(state, {"/Scene_0/blocks/red_block": 3})
+    with pytest.raises(ValueError, match="green_block"):
+        rg.check_zone_slots(state, {"/Scene_0/blocks/green_block": 3})
+    rg.check_zone_slots({"grid": None}, {"/x": 1})  # no zoning in this scene
+
+
 def test_the_zone_redraw_bounds():
     g = Grid([-0.15, 0.0, 0.042], [0.15, 0.4, 0.042], 0.1)
     low, high = rg.zone_bounds(g, None, [0.05, 0.2, 0.042])

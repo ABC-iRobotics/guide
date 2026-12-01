@@ -486,6 +486,15 @@ def zone_paths(state: dict, zones: dict) -> dict:
     return out
 
 
+def check_zone_slots(state: dict, targets: dict) -> None:
+    """A zone target the grid redraw has no slot for would be drawn free, ignoring its zone: raise instead."""
+    if state.get("grid") is None:
+        return
+    for path in targets:
+        if path not in state.get("zone_slots", {}):
+            raise ValueError(f"zone target {path!r} has no zone slot (zoned prims: {list(state.get('zone_slots', {}))})")
+
+
 def zone_bounds(g: Grid, zone: int | None, pinned) -> tuple[np.ndarray, np.ndarray]:
     """(low, high) of the zone redraw: the pinned position, the zone's cell, or the whole region."""
     if pinned is not None:
@@ -534,6 +543,7 @@ def fire(
     app = omni.kit.app.get_app()
     values = values or {}
     targets = zone_paths(state, zones) if zones else ({zone_target: zone} if zone_target else {})
+    check_zone_slots(state, targets)
     pinned_zone = zone_pin(state, values, targets)
     with pinning(state["named"], values):
         t0 = time.perf_counter()
