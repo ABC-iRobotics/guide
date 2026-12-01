@@ -67,6 +67,9 @@ children:
     alias: MoveToCubeRetreat
     dynamic_map: {robot: robot, target_pose: cube_retreat_pose}
     static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
+    recover:
+      # straight lift refused: up through the high rest pose, then check the grip
+      - {fail: any, node: {ref: RetreatViaRest}}
   - ref: IsPrimClashing
     alias: CheckClash
     dynamic_map:
@@ -80,5 +83,3 @@ output_map: {grasp_success: grasp_success}
 mode: condition
 condition_expr: grasp_success
 false_branch: {ref: NodeException, alias: NoGrasp}
-fallbacks:
-  MoveToCubeRetreat: {ref: RetreatViaRest}

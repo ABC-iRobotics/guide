@@ -103,9 +103,12 @@ def node_name(spec: dict, registry: Registry) -> str:
         return spec.get("ref", "?")
 
 
-def kids(spec: dict) -> list[tuple[str, dict, object, object]]:
-    """The nodes directly under `spec` as (row prefix, node, container, key): children, branches, fallbacks."""
-    out = [("", child, spec["children"], i) for i, child in enumerate(spec.get("children") or [])]
+def kids(spec: dict, recover: list | None = None) -> list[tuple[str, dict, object, object]]:
+    """The nodes directly under `spec` as (row prefix, node, container, key): its recover list (`recover`
+    when given), children, branches, legacy fallbacks."""
+    items = recover if recover is not None else spec.get("recover") or []
+    out = [(f"on {item.get('fail', 'any')} failing: ", item["node"], item, "node") for item in items]
+    out += [("", child, spec["children"], i) for i, child in enumerate(spec.get("children") or [])]
     out += [(f"{k}: ", spec[k], spec, k) for k in ("true_branch", "false_branch") if spec.get(k)]
     fallbacks = spec.get("fallbacks") or {}
     return out + [(f"on {k} failing: ", node, fallbacks, k) for k, node in fallbacks.items()]
@@ -157,9 +160,10 @@ def rows(doc: dict, registry: Registry) -> list[Row]:
                   index)
         out.append(row)
         own = slot is not None and row.eff is spec  # its kids are in the file too
-        for kid_prefix, kid, container, key in kids(row.eff):
+        mine = spec.get("recover") if slot is not None else None  # a call site's recover list is the file's too
+        for kid_prefix, kid, container, key in kids(row.eff, mine):
             kid_path = below(scope, node_name(kid, registry))
-            kid_slot, hit = ((container, key) if own else None), False
+            kid_slot, hit = ((container, key) if own or any(container is i for i in mine or ()) else None), False
             for above in row.chain():
                 rel, mine = relative(kid_path, above), (above.spec.get("overrides") if above.slot else None) or {}
                 if rel in mine:
@@ -177,7 +181,7 @@ def rows(doc: dict, registry: Registry) -> list[Row]:
 
 def timeline(node, context: set, out: list, depth: int = 0, prefix: str = "") -> set:
     """Append (depth, name, reads, missing, gives, context after) for `node` run in `context` and every node
-    under it, in run order; return the keys it gives its parent. A fallback is listed under the child it
+    under it, in run order; return the keys it gives its parent. A recovery is listed under the child it
     guards, run in the context there; what it gives is not added (it runs only on a failure)."""
     reads = set(node.dynamic_map.values())
     row = [depth, prefix + node.name, sorted(reads), sorted(reads - context), [], []]
@@ -186,8 +190,8 @@ def timeline(node, context: set, out: list, depth: int = 0, prefix: str = "") ->
         local = set(node.static_args) | set(node.dynamic_map)  # a composite runs its nodes in its own scope
         for child in node.children:
             local |= timeline(child, local, out, depth + 1)
-            if child.name in node.fallbacks:
-                timeline(node.fallbacks[child.name], local, out, depth + 1, "on failure: ")
+            for item in node.recover.get(child.name, ()):
+                timeline(item.node, local, out, depth + 1, "on failure: ")
         if node.condition_expr:  # judged after the children, in the composite's scope
             condition = set(compile(node.condition_expr, "<condition_expr>", "eval").co_names) - {"_iteration"}
             row[2], row[3] = sorted(reads | condition), sorted((reads - context) | (condition - local))

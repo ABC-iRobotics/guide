@@ -187,5 +187,14 @@ def test_a_branch_not_below_the_executer_parent_is_refused():
         load(comp("Seq", "SEQUENCE", par(par(comp("A", "SEQUENCE", wait("a"))))))
 
 
+def test_an_executer_as_a_branch_ranks_as_its_branches():
+    def cond(branch):
+        return {**comp("Seq", "SEQUENCE", wait("a")), "mode": "condition", "condition_expr": "True",
+                "true_branch": branch}
+    assert load(cond(par(comp("A", "SEQUENCE", wait("a"))))).true_branch.branches[0].name == "A"
+    with pytest.raises(RecipeError, match=r"A \(SUBTASK\) is above SEQUENCE"):
+        load(cond(par(comp("A", "SUBTASK", wait("a")))))
+
+
 def test_a_root_executer_is_unconstrained():
     assert isinstance(load(par(comp("A", "TASK", wait("a")), comp("B", "PROCEDURE", wait("b")))), ParallelExecuter)

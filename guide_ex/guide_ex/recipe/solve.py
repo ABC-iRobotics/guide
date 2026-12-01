@@ -24,6 +24,7 @@ motion noise, the misses kept), recoveries stripped but the Contact closes when 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import functools
 import itertools
 import json
@@ -37,7 +38,8 @@ import numpy as np
 import yaml
 from scipy.spatial.transform import Rotation as R
 
-from guide_ex.recipe.loader import load, recipes_dir
+from guide_ex.core import events
+from guide_ex.recipe.loader import RecipeError, load, recipes_dir
 
 SETTLE_S = 2.0  # sim s after Randomize: LIBERO's free draws drop movables from 7 cm
 REST = ([0.3, 0.0, 0.5], [np.pi, 0.0, 0.0])  # block_bin's rest pose, robot base frame (S2b Ruling 4)
@@ -142,12 +144,29 @@ def make_robots(init: dict, namespace: str, **config) -> dict:
         cfg = RobotConfig.get_choice_class(entry.get("profile", "fr3"))(
             id=name, namespace=f"{namespace}/{name}", controller=entry.get("controller", "oscbf"),
             gripper_action_type=ActionType.JOINT_POSITION, **config)
-        if not cfg.joints_only:
+        if not getattr(cfg, "joints_only", False):  # irob before c060091 (no ECM) lacks the field
             cfg.arm_action_type = ActionType.CARTESIAN_POSE
         cfg.cameras = {}  # ROS2Robot reads config.cameras; the recorder takes its images inside GUIDE (init.yaml cameras)
         # ponytail: the PSM/ECM configs lack FR3's directly_publish, which ROS2Robot reads; move it to ROS2RobotConfig
         cfg.directly_publish = getattr(cfg, "directly_publish", False)
         robots[name] = ROS2Robot(config=cfg)
+    return robots
+
+
+def connect_robots(init: dict, namespace: str, **config) -> dict:
+    """make_robots', connected, each with a client per SERVICES entry and set_prompt on the scene's
+    /Sim_<n> (one per service per node: rmw_cyclonedds reply routing)."""
+    from guide_msgs import srv
+
+    sim_namespace = "/" + namespace.strip("/").split("/")[0]
+    robots = make_robots(init, namespace, **config)
+    for r in robots.values():
+        r.connect()
+    time.sleep(5)  # let the connections come up
+    for r in robots.values():
+        for attr, (service, kind) in {**SERVICES, "set_prompt": ("set_prompt", "SetPrompt")}.items():
+            setattr(r, attr, r.node.create_client(getattr(srv, kind), f"{sim_namespace}/{service}",
+                                                  callback_group=r._reentrant_callback_group))
     return robots
 
 
@@ -189,9 +208,40 @@ def log_moves(name, robot):
         else:
             goal = {"position": [action.position.x, action.position.y, action.position.z]}
         if goal:
+            noise = [k for k in ("perturb", "aim") if kwargs.get(k)]
+            if noise:
+                events.emit(f"noise:{name}:{'+'.join(noise)}")
             MOVES.append({"robot": name, **goal, **{k: kwargs[k] for k in ("speed", "perturb", "precise_end", "aim") if k in kwargs}})
         return send(action, *args, **kwargs)
     robot.send_action = logged
+
+
+@contextlib.contextmanager
+def recorded_events(robot, sim_namespace, scene_id):
+    """While it is open, the tree's events (guide_ex.core.events: misses, fallbacks, recoveries, noisy
+    moves) go to the scene's recorder, each stamped on the next frame (SetPrompt's event)."""
+    from guide_msgs import srv
+
+    from guide_ex.utility.recording import _call_recording_service
+
+    def send(event):
+        try:  # a lost event must never fail the episode
+            result = _call_recording_service(robot, "set_prompt", srv.SetPrompt, sim_namespace,
+                                             srv.SetPrompt.Request(id=scene_id, event=event), 30.0, f"Event {event!r}")
+            if result.error_message:
+                logging.getLogger("guide_ex").warning(result.error_message)
+        except Exception as e:
+            logging.getLogger("guide_ex").warning(f"Event {event!r} not recorded: {e}")
+
+    # guide_msgs built before SetPrompt had `event`: no events, the rest records as before.
+    has_event = "event" in srv.SetPrompt.Request.get_fields_and_field_types()
+    if not has_event:
+        logging.getLogger("guide_ex").warning("guide_msgs SetPrompt has no `event` field: events are not recorded")
+    events.sink = send if has_event else None
+    try:
+        yield
+    finally:
+        events.sink = None
 
 
 def config_dir(task) -> Path:
@@ -238,11 +288,12 @@ def planned_misses(v, slots, rng) -> tuple[dict, list[str]]:
 
 
 def without_recoveries(node, keep=("Contact",)):
-    """Drop every recovery (fallback) in the tree but those whose name ends in one of `keep` (a descent
-    stalled on contact a millimetre short closes where it stopped: no retry in the data): a failing step
-    then ends the episode. A loop's own passes are not recoveries and stay."""
-    if getattr(node, "fallbacks", None):
-        node.fallbacks = {k: r for k, r in node.fallbacks.items() if r.name.endswith(keep)}
+    """Drop every recovery (recover item) in the tree but those whose node name ends in one of `keep` (a
+    descent stalled on contact a millimetre short closes where it stopped: no retry in the data): a failing
+    step then ends the episode. A loop's own passes are not recoveries and stay."""
+    if getattr(node, "recover", None):
+        node.recover = {k: kept for k, items in node.recover.items()
+                        if (kept := [r for r in items if r.node.name.endswith(keep)])}
     for child in [*getattr(node, "children", []), *getattr(node, "branches", []), getattr(node, "true_branch", None),
                   getattr(node, "false_branch", None)]:
         if child is not None:
@@ -265,10 +316,16 @@ def home_pose(entry) -> dict:
     return {"position": [float(v) for v in p], "orientation": {"quat": [float(v) for v in R.from_matrix(rot).as_quat()]}}
 
 
-def build_tree(task, init, plan, miss=None, v=None, rng=None):
-    """The task's config/recipes/Episode.yaml as a GUIDE-EX tree, with task.values(init, plan, miss, v, rng)."""
+def build_tree(task, init, plan, miss=None, v=None, rng=None, episode=None):
+    """The task's config/recipes/Episode.yaml as a GUIDE-EX tree, with task.values(init, plan, miss, v, rng).
+    `episode` is merged into the `episode` values; takeover's {fresh: false, from_hand, hand_pose}
+    leaves the recipes' setup children out (`when: ${oc.select:episode.fresh,true}`: unclutch, homing, the
+    first prompt) and puts in what an episode taken over mid-task starts from (the hand's pose)."""
     recipes = recipes_dir(task.__package__, task.__file__)
-    return load(recipes / "Episode.yaml", values=task.values(init, plan, miss or {}, v or {}, rng), search_paths=[recipes])
+    values = task.values(init, plan, miss or {}, v or {}, rng)
+    if episode:
+        values = {**values, "episode": {**values.get("episode", {}), **episode}}
+    return load(recipes / "Episode.yaml", values=values, search_paths=[recipes])
 
 
 def episode_context(task, robots, sim_namespace, scene_id, plan, path="") -> dict:
@@ -313,7 +370,8 @@ def solve_episode(task, scene_id, robots, sim_namespace, init, path="", draw=0, 
     fatal.emit = lambda r: fatal.failed.extend(re.findall(r"\[FATAL\] '(\w+)' failed", r.getMessage()))
     logging.getLogger("guide_ex").addHandler(fatal)
     try:
-        result = tree.execute(episode_context(task, robots, sim_namespace, scene_id, plan, path))
+        with recorded_events(next(iter(robots.values())), sim_namespace, scene_id):
+            result = tree.execute(episode_context(task, robots, sim_namespace, scene_id, plan, path))
     finally:
         logging.getLogger("guide_ex").removeHandler(fatal)
     saved = result.status == DemoStatus.PERFECT and bool(result.outputs.get("task_success"))
@@ -321,6 +379,75 @@ def solve_episode(task, scene_id, robots, sim_namespace, init, path="", draw=0, 
         log.error(f"[FAILURE] Scene {scene_id}: {result.outputs.get('task_reason') or result.error_message or 'aborted'}")
     return saved, {"recipe": recipe, "misses": stages, "master": masters[0],
                    **(task.info(plan) if hasattr(task, "info") else {}), "failed": fatal.failed}
+
+
+def takeover(task, robots, sim_namespace, scene_id, plan, path, prompt=("", ""), hand_pose=None, settle=1.0,
+             recipe="flawless", hand_back=True, record=True):
+    """DAgger's correction: the task's own expert takes over a scene another controller (a policy) left
+    mid-task, from where the arms stand, and records what it does as one episode under `path`. The tree is
+    the task's Episode.yaml, built clean (the `recipe` variant, no misses, no draws) with episode.fresh false,
+    so the setup before the first frame is skipped; the recoveries stay, as the hand-over state is off the
+    demonstrations' path. `robots`: connect_robots'; `plan`: the scene's Randomize reply; `prompt`: (task,
+    subtask) the policy worked on, set before the first frame (the tree's own SetPrompts take over as it
+    goes); `hand_pose`: the first arm's TCP in its base frame, a static_args pose ({position, orientation:
+    {quat|rotvec|euler}}), what a subtask entered without its predecessors starts from (episode.hand_pose).
+
+    hand_back: the expert solves the policy's subtask only (composite_node.HandBackAfter): it enters the
+    tree there, returns to that subtask's start through its recover list when the scene is off it, and
+    stops once it is accepted; the episode is saved then. Off: it runs the whole tree, saved on success.
+
+    record False (LeRobot DAgger's record_autonomous): the caller records the whole rollout as one episode;
+    the expert's frames join it, flagged by the dataset's `intervention` (true from dagger:takeover to the
+    next dagger:* event: hand_back, or expert_done / expert_failed without a hand-back), and nothing is
+    saved or discarded here. The task's tree must skip its StartEpisode/StopEpisode on episode.record false
+    (cube_stack's `when:`).
+    Returns (saved, provenance {recipe, reason, handed_back: the subtask, episode_index})."""
+    from guide_msgs import srv
+
+    from guide_ex.core import composite_node
+    from guide_ex.core.composite_node import HandBack, HandBackAfter
+    from guide_ex.core.states import DemoStatus
+
+    robot = next(iter(robots.values()))
+    if any(prompt):
+        robot.callService(robot.set_prompt, srv.SetPrompt.Request(id=scene_id, task=prompt[0], subtask=prompt[1]),
+                          timeout_sec=60.0)
+    if record:
+        robot.sleep(settle)  # still before the first frame: the recorder's first action is c[1] - s[0]
+    episode = {"fresh": False, "from_hand": hand_pose is not None, "announce_pick": hand_pose is None,
+               "hand_pose": hand_pose, "record": record}
+    tree = build_tree(task, init_yaml(task), plan, {}, variant(task, recipe), None, episode)
+    before, handed, result = episodes_saved(path), None, None
+    composite_node.hand_back = HandBackAfter(prompt[1]) if hand_back else None
+    try:
+        with recorded_events(robot, sim_namespace, scene_id):
+            events.emit("dagger:takeover")  # waits for the episode's first frame
+            try:
+                result = tree.execute(episode_context(task, robots, sim_namespace, scene_id, plan, path))
+            except HandBack as done:
+                handed = str(done)
+                events.emit(f"dagger:hand_back:{handed}")
+                if record:
+                    robot.sleep(0.2)  # ponytail: 2 still frames at 10 fps so one carries the event; a flush-on-stop would not need them
+                    robot.callService(robot.stop_recording, srv.StopRecording.Request(id=scene_id, save_episode=True),
+                                      timeout_sec=300.0)
+            finally:
+                if handed is None and not record:  # the policy drives the rollout's episode again
+                    done = result is not None and result.status == DemoStatus.PERFECT
+                    events.emit("dagger:expert_done" if done else "dagger:expert_failed")
+    finally:
+        composite_node.hand_back = None
+        if record:
+            discard(robot, scene_id)  # a tree that broke off leaves its episode open
+        for r in robots.values():
+            r.hold_off()  # the arm goes to whoever commands it next, not back to the expert's last goal
+    if handed is None:
+        saved = result.status == DemoStatus.PERFECT and bool(result.outputs.get("task_success"))
+        reason = result.outputs.get("task_reason") or result.error_message or ""
+    else:
+        saved, reason = True, ""
+    return saved, {"recipe": recipe, "reason": reason, "handed_back": handed,
+                   "episode_index": before if episodes_saved(path) > before else None}
 
 
 def discard(robot, scene_id):
@@ -343,7 +470,8 @@ def finalize(robot, scene_id):
     except Exception as e:
         robot.node.get_logger().error(f"Finalize failed: {e}")
     finally:
-        _generating.release()
+        if _generating.locked():  # takeover's caller finalizes without serve's lock
+            _generating.release()
 
 
 def _attempts(task, scene_id, robots, sim_namespace, init, path):
@@ -361,6 +489,8 @@ def _attempts(task, scene_id, robots, sim_namespace, init, path):
         try:
             saved, info = solve_episode(task, scene_id, robots, sim_namespace, init, path, count["draws"], key["seed"], **kw)
             count["errors"] = 0
+        except RecipeError:  # a plan that breaks the rules ends the run, it is no failed attempt
+            raise
         except Exception as e:
             count["errors"] += 1
             log.error(f"Attempt failed ({count['errors']} in a row): {e}")
@@ -470,16 +600,9 @@ def serve(task):
 
     init = init_yaml(task)
     noise = None if args.motion_noise is None else NoiseParams(**{**noise_defaults, **json.loads(args.motion_noise)})
-    robots = make_robots(init, namespace, motion_noise=noise)
+    robots = connect_robots(init, namespace, motion_noise=noise)
     for name, r in robots.items():
-        r.connect()
         log_moves(name, r)
-    time.sleep(5)  # let the connections come up
-    # every client on every robot, one per service per node (rmw_cyclonedds reply routing)
-    for r in robots.values():
-        for attr, (service, kind) in {**SERVICES, "set_prompt": ("set_prompt", "SetPrompt")}.items():
-            setattr(r, attr, r.node.create_client(getattr(srv, kind), f"{sim_namespace}/{service}",
-                                                  callback_group=r._reentrant_callback_group))
     robot = next(iter(robots.values()))
     grid = zone_grid(config_dir(task) / "randomize.yaml")
 
@@ -569,6 +692,8 @@ def main(argv=None) -> int:
             result = load(recipes / "Episode.yaml", values=values, search_paths=[recipes]).execute(ctx)
             ok = result.status == DemoStatus.PERFECT and bool(result.outputs.get("task_success"))  # as block_bin's solver
             why = result.outputs.get("task_reason") or result.error_message
+        except RecipeError:  # a plan that breaks the rules ends the run, it is no failed attempt
+            raise
         except Exception as e:  # a failed attempt, not a failed run (block_bin's generator)
             ok, why = False, repr(e)
         if ok and episodes_saved(dataset) <= saved:  # Plan C Task 18: a solved episode the recorder never wrote

@@ -243,6 +243,11 @@ class SceneOrchestrator(ABC):
         # The GUIDE-EX task and subtask being worked on, set through
         # SceneManager.set_prompt; "" = none. The task is each frame's LeRobot task.
         self.prompts = {"task": "", "subtask": ""}
+        # Events (SceneManager.set_prompt) not yet stamped on a recorded frame.
+        self.events = []
+        # DAgger's per-frame intervention flag (SceneManager.set_prompt): None until a dagger:* event
+        # in this episode, then True from dagger:takeover to the next dagger:* event.
+        self.intervention = None
 
         # Getting init.yaml
         package_name = self.__class__.__module__.split(".")[0]
@@ -1392,8 +1397,13 @@ class SceneOrchestrator(ABC):
             extras = self._record_extras()
             observation.update({k: extras[k] for k in ex["obs"]})
             action.update({k: extras[k] for k in ex["act"]})
+        # Events set since the last frame go on this one (under the scene lock, like the prompts).
+        # ponytail: a frame dropped on a full recorder queue drops its events too.
+        events, self.events = getattr(self, "events", []), []
         return {
             "timestamp": current_step,
+            "events": events,
+            "intervention": getattr(self, "intervention", False),
             "observation": observation,
             "action": action,
             # The frame's LeRobot task is the GUIDE-EX task under way; a tree that announces

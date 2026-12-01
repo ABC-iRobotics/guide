@@ -7,7 +7,7 @@ package_name = "guide_ex"
 
 setup(
     name=package_name,
-    version="2.0.0",
+    version="2.1.0",
     packages=find_namespace_packages(include=[package_name, f"{package_name}.*"]),
     # The recipe library, beside the modules that load it.
     package_data={package_name: [f"{d}/*.yaml" for d in ("steps", "sequences", "subtasks", "tasks", "utility")] + ["CATALOGUE.md", "catalogue.json"]},

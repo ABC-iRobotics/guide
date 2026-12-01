@@ -536,8 +536,10 @@ class GUIDEROS2Interface(Node):
     ) -> SetPrompt.Response:
         response = SetPrompt.Response()
         try:
-            self._logger.info(f"Prompts of scene {request.id}: task {request.task!r}, subtask {request.subtask!r}")
-            self._backend._scene_manager.set_prompt(request.id, request.task, request.subtask)
+            event = getattr(request, "event", "")  # guide_msgs built before the field: none
+            self._logger.info(f"Prompts of scene {request.id}: task {request.task!r}, subtask {request.subtask!r}, "
+                              f"event {event!r}")
+            self._backend._scene_manager.set_prompt(request.id, request.task, request.subtask, event)
             response.success = True
         except Exception as e:
             response.message = str(e)
