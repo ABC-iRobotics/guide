@@ -26,7 +26,7 @@ CONTEXT = {"robot": object(), "sim_namespace": "sim", "scene_namespace": "scene"
 def moves(monkeypatch):
     log, failing = [], []
 
-    def move(self, robot, target_pose, speed=1.0, cartesian=False, perturb=False, precise_end=True, jitter=None, aim=False):
+    def move(self, robot, target_pose, speed=1.0, cartesian=False, perturb=False, precise_end=True, aim=False):
         log.append((self.name, perturb, precise_end, aim))
         if self.name in failing:
             failing.remove(self.name)
