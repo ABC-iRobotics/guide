@@ -65,9 +65,7 @@ LABEL org.opencontainers.image.title="guide-${TASK}" \
 COPY --from=builder /root/exec-deps.txt /tmp/
 RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
-# ros-jazzy-foonathan-memory-vendor / ament-cmake-core hard-depend on cmake, but nothing runs it at runtime:
-# drop it with --force-depends so the image ships no build tool (dpkg metadata for those two is knowingly inconsistent).
-RUN dpkg --purge --force-depends cmake cmake-data
+# ROS debs pull cmake/gcc in through their -dev dependencies; nothing compiles at runtime.
 COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
 COPY docker/runner/guide_container.py /opt/guide/guide_container.py
 COPY docker/entrypoint.sh /opt/guide/entrypoint.sh
