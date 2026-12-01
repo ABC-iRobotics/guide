@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "porcelain_mug"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "porcelain_mug"
+{
+    def Scope "Materials"
+    {
+        def Material "porcelain_mug" (
+            prepend references = @../../../goal/models/porcelain_mug/MaterialsLibrary.usdc@</Materials/porcelain_mug>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "porcelain_mug_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </porcelain_mug/Materials/porcelain_mug>
+                }
+            }
+        }
+    }
+}
+

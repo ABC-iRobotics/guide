@@ -1,0 +1,106 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "basket"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "basket" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "basket"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.086666, -0.080868, -0.000022), (0.086746, 0.081326, 0.147591), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.06108, -0.06108, -0.065), (0.06108, 0.06108, 0.14134)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00092054636, 0.000059524107, 0.067436896)
+                float3 physics:diagonalInertia = (0.0023939188, 0.0020898667, 0.0018893195)
+                float physics:mass = 0.5531701
+                quatf physics:principalAxes = (-0.016817681, 0.7039045, -0.0061687087, 0.7100687)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "basket_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </basket/Materials/guide_weave>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_weave"
+        {
+            token outputs:mdl:displacement.connect = </basket/Materials/guide_weave/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </basket/Materials/guide_weave/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </basket/Materials/guide_weave/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./Payload/Textures/texture.png@
+                float inputs:metallic_constant = 0
+                float inputs:reflection_roughness_constant = 0.6
+                float inputs:specular_level = 0.3
+                token outputs:out
+            }
+        }
+    }
+}
+

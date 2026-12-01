@@ -1,0 +1,52 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "moka_pot"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "moka_pot"
+{
+    def Scope "Materials"
+    {
+        def Material "moka_pot_body" (
+            prepend references = @../../../goal/models/moka_pot/MaterialsLibrary.usdc@</Materials/moka_pot_body>
+        )
+        {
+        }
+
+        def Material "moka_pot_handle" (
+            prepend references = @../../../goal/models/moka_pot/MaterialsLibrary.usdc@</Materials/moka_pot_handle>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "moka_pot_body_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </moka_pot/Materials/moka_pot_body>
+                }
+
+                over "moka_pot_handle_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </moka_pot/Materials/moka_pot_handle>
+                }
+            }
+        }
+    }
+}
+

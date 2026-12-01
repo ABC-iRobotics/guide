@@ -1,0 +1,97 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "wooden_two_layer_shelf"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "wooden_two_layer_shelf" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "wooden_two_layer_shelf"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.17078143, -0.079175405, 0.00019999583), (0.18074144, 0.11174305, 0.21061894), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.17061, -0.07871, -0.065), (0.18053, 0.11005, 0.20835)]
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0046447646, 0.042924806, 0.12018874)
+                float3 physics:diagonalInertia = (0.031239105, 0.029709397, 0.012733856)
+                float physics:mass = 2.320508
+                quatf physics:principalAxes = (0.35747522, 0.610431, 0.35604152, 0.6105898)
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "wooden_two_layer_shelf_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </wooden_two_layer_shelf/Materials/guide_wood>
+                }
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_wood"
+        {
+            token outputs:mdl:displacement.connect = </wooden_two_layer_shelf/Materials/guide_wood/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </wooden_two_layer_shelf/Materials/guide_wood/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </wooden_two_layer_shelf/Materials/guide_wood/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wood/Walnut.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Walnut"
+                color3f inputs:diffuse_tint = (0.63, 0.78, 0.93)
+                float2 inputs:texture_scale = (3, 3)
+                float2 inputs:texture_translate = (0, 0)
+                token outputs:out
+            }
+        }
+    }
+}
+

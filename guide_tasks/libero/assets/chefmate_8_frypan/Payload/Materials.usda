@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "chefmate_8_frypan"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "chefmate_8_frypan"
+{
+    def Scope "Materials"
+    {
+        def Material "chefmate_8_frypan" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/chefmate_8_frypan>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "chefmate_8_frypan_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </chefmate_8_frypan/Materials/chefmate_8_frypan>
+                }
+            }
+        }
+    }
+}
+

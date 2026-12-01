@@ -1,0 +1,230 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "microwave"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "microwave" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "microwave"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.1725, -0.152, -3.218651e-9), (0.1725, 0.11105, 0.1885), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.12, -0.0735, -0.065), (0.12, 0.093499996, 0.205)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            prepend apiSchemas = ["PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.05, 0.05, 0.05)
+            float physics:mass = 3.26
+
+            over "object" (
+                prepend apiSchemas = ["PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.0050833332, 0.0020833334, 0.09391667)
+                float3 physics:diagonalInertia = (0.052060496, 0.05169947, 0.02507046)
+                float physics:mass = 3
+                quatf physics:principalAxes = (0.5749405, 0.57786554, 0.40856832, 0.4105932)
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "microdoorroot" (
+                    prepend apiSchemas = ["PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.15442307, -0.019923076, 0)
+                    float3 physics:diagonalInertia = (0.0024463804, 0.0017195203, 0.00082255254)
+                    float physics:mass = 0.26
+                    quatf physics:principalAxes = (0.52260894, 0.52261186, 0.47631595, 0.4763191)
+
+                    over "Capsule_3"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Capsule_4"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Capsule_5"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "Box"
+                    {
+                        uniform token purpose = "guide"
+                    }
+
+                    over "microjoint" (
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.08726646
+                        float drive:angular:physics:stiffness = 0
+                        float drive:angular:physics:targetVelocity = 0
+                    }
+
+                    over "microwindow" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/guide_window>
+                    }
+
+                    over "microdoor" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/guide_body>
+                    }
+
+                    over "Capsule" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/guide_steel>
+                    }
+
+                    over "Capsule_1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/guide_steel>
+                    }
+
+                    over "Capsule_2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/guide_steel>
+                    }
+                }
+
+                over "micro" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/guide_body>
+                }
+
+                over "microbutton" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/guide_steel>
+                }
+
+                over "microfeet" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/guide_steel>
+                }
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_window"
+        {
+            token outputs:mdl:displacement.connect = </microwave/Materials/guide_window/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </microwave/Materials/guide_window/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </microwave/Materials/guide_window/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_color_constant = (0.4, 0.4, 0.4)
+                bool inputs:enable_opacity = 1
+                float inputs:metallic_constant = 0
+                float inputs:opacity_constant = 0.25
+                float inputs:reflection_roughness_constant = 0.1
+                token outputs:out
+            }
+        }
+
+        def Material "guide_body"
+        {
+            token outputs:mdl:displacement.connect = </microwave/Materials/guide_body/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </microwave/Materials/guide_body/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </microwave/Materials/guide_body/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR_ClearCoat.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR_ClearCoat"
+                float inputs:clearcoat_reflection_roughness = 0.03
+                float inputs:clearcoat_weight = 0.2
+                color3f inputs:diffuse_color_constant = (0.2, 0.2, 0.2)
+                bool inputs:enable_clearcoat = 1
+                float inputs:reflection_roughness_constant = 0.3
+                token outputs:out
+            }
+        }
+
+        def Material "guide_steel"
+        {
+            token outputs:mdl:displacement.connect = </microwave/Materials/guide_steel/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </microwave/Materials/guide_steel/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </microwave/Materials/guide_steel/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Metals/Steel_Stainless.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Steel_Stainless"
+                float inputs:albedo_brightness = 5.5
+                color3f inputs:diffuse_tint = (1, 1, 1)
+                token outputs:out
+            }
+        }
+    }
+}
+

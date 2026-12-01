@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "alphabet_soup"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "alphabet_soup"
+{
+    def Scope "Materials"
+    {
+        def Material "textured" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/textured>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "textured_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </alphabet_soup/Materials/textured>
+                }
+            }
+        }
+    }
+}
+

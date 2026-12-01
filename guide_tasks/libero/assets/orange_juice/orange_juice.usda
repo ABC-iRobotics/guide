@@ -1,0 +1,101 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "orange_juice"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "orange_juice" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "orange_juice"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.026904464, -0.07218108, -0.027332062), (0.026783084, 0.072181076, 0.027254062), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00018885062, -0.010045984, 0.000042661424)
+                float3 physics:diagonalInertia = (0.000098769466, 0.00009844511, 0.00003062184)
+                float physics:mass = 0.067647085
+                quatf physics:principalAxes = (0.54891443, 0.5491218, -0.44704878, 0.4441909)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "textured_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </orange_juice/Materials/guide_print>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_print"
+        {
+            token outputs:mdl:displacement.connect = </orange_juice/Materials/guide_print/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </orange_juice/Materials/guide_print/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </orange_juice/Materials/guide_print/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./Payload/Textures/texture_map.png@
+                float inputs:metallic_constant = 0
+                float inputs:reflection_roughness_constant = 0.6
+                float inputs:specular_level = 0.3
+                token outputs:out
+            }
+        }
+    }
+}
+

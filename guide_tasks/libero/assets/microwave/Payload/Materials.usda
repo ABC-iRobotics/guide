@@ -1,0 +1,179 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "microwave"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "microwave"
+{
+    def Scope "Materials"
+    {
+        def Material "micro_black" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/micro_black>
+        )
+        {
+        }
+
+        def Material "micro_metal" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/micro_metal>
+        )
+        {
+        }
+
+        def Material "micro_collision_blue" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/micro_collision_blue>
+        )
+        {
+        }
+
+        def Material "micro_window" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/micro_window>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "micro" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_black>
+                }
+
+                over "microbutton" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_metal>
+                }
+
+                over "microfeet" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_metal>
+                }
+
+                over "Box" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "Box_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "Box_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "Box_3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "Box_4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "Box_5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </microwave/Materials/micro_collision_blue>
+                }
+
+                over "microdoorroot"
+                {
+                    over "microdoor" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_black>
+                    }
+
+                    over "microwindow" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_window>
+                    }
+
+                    over "Capsule" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_metal>
+                    }
+
+                    over "Capsule_1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_metal>
+                    }
+
+                    over "Capsule_2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_metal>
+                    }
+
+                    over "Capsule_3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_collision_blue>
+                    }
+
+                    over "Capsule_4" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_collision_blue>
+                    }
+
+                    over "Capsule_5" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_collision_blue>
+                    }
+
+                    over "Box" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </microwave/Materials/micro_collision_blue>
+                    }
+                }
+            }
+        }
+    }
+}
+

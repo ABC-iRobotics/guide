@@ -1,0 +1,133 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "red_coffee_mug"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "red_coffee_mug" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "red_coffee_mug"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.063069, -0.04721656, -0.0018392149), (0.063253, 0.04597883, 0.134908), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.013723581, -0.001017813, 0.063634165)
+                float3 physics:diagonalInertia = (0.00021304571, 0.00018932908, 0.00012465271)
+                float physics:mass = 0.12397824
+                quatf physics:principalAxes = (0.6832535, 0.029224172, 0.027670786, 0.72907126)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_6"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_7"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_8"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_9"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_10"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "red_coffee_mug_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </red_coffee_mug/Materials/guide_glaze>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_glaze"
+        {
+            token outputs:mdl:displacement.connect = </red_coffee_mug/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </red_coffee_mug/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </red_coffee_mug/Materials/guide_glaze/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Stone/Porcelain_Smooth.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Porcelain_Smooth"
+                asset inputs:diffuse_texture = @../../goal/models/red_coffee_mug/Textures/red_coffee_mug_texture.png@
+                token outputs:out
+            }
+        }
+    }
+}
+

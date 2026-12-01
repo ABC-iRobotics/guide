@@ -47,6 +47,17 @@ def Xform "flat_stove" (
                             uniform token purpose = "guide"
                         }
 
+                        # LIBERO's red burner site: shown only while the stove is on (the scene's
+                        # `indicators` toggle it on the knob joint), hidden otherwise
+                        over "burner" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            uniform token purpose = "default"
+                            token visibility = "invisible"
+                            rel material:binding = </flat_stove/Materials/guide_flame>
+                        }
+
                         over "burner_plate" (
                             prepend apiSchemas = ["PhysicsMassAPI"]
                         )
@@ -72,13 +83,15 @@ def Xform "flat_stove" (
                         }
                     }
 
+                    # a knob's inertia, not LIBERO's MJCF (3 kg, 1 kg m^2): with its damping that made the knob
+                    # creep under the arm's last-mm force and the Turn sweeps stall 2-4 mm short (2026-10-22)
                     over "button" (
                         prepend apiSchemas = ["PhysicsMassAPI"]
                     )
                     {
                         point3f physics:centerOfMass = (0, 0, 0)
-                        float3 physics:diagonalInertia = (1, 1, 1)
-                        float physics:mass = 3
+                        float3 physics:diagonalInertia = (0.0001, 0.0001, 0.0001)
+                        float physics:mass = 0.05
                         quatf physics:principalAxes = (1, 0, 0, 0)
 
                         over "Box"
@@ -175,7 +188,7 @@ def Xform "flat_stove" (
                             prepend apiSchemas = ["PhysicsDriveAPI:angular"]
                         )
                         {
-                            float drive:angular:physics:damping = 0.017453292
+                            float drive:angular:physics:damping = 0.0017453292  # 0.1 N m s/rad (MJCF: 1)
                             float drive:angular:physics:stiffness = 0
                             float drive:angular:physics:targetVelocity = 0
                         }
@@ -203,11 +216,8 @@ def Xform "flat_stove" (
             def Shader "Shader"
             {
                 uniform token info:implementationSource = "sourceAsset"
-                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
-                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
-                color3f inputs:diffuse_color_constant = (0.4, 0.4, 0.4)
-                float inputs:metallic_constant = 0
-                float inputs:reflection_roughness_constant = 0.45
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/vMaterials_2/Paint/Carpaint/Carpaint_Solid.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Agent_Gray_Matte"
                 token outputs:out
             }
         }
@@ -221,11 +231,26 @@ def Xform "flat_stove" (
             def Shader "Shader"
             {
                 uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/vMaterials_2/Paint/Carpaint/Carpaint_Solid.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Agent_Gray_Matte"
+                token outputs:out
+            }
+        }
+
+        def Material "guide_flame"
+        {
+            token outputs:mdl:displacement.connect = </flat_stove/Materials/guide_flame/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </flat_stove/Materials/guide_flame/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </flat_stove/Materials/guide_flame/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
                 uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
                 uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
-                color3f inputs:diffuse_color_constant = (0.4, 0.4, 0.4)
+                color3f inputs:diffuse_color_constant = (0.9, 0.05, 0.05)
                 float inputs:metallic_constant = 0
-                float inputs:reflection_roughness_constant = 0.45
+                float inputs:reflection_roughness_constant = 0.5
                 token outputs:out
             }
         }

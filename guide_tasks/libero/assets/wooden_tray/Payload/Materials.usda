@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "wooden_tray"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "wooden_tray"
+{
+    def Scope "Materials"
+    {
+        def Material "wooden_tray" (
+            prepend references = @../../../goal/models/wooden_tray/MaterialsLibrary.usdc@</Materials/wooden_tray>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "wooden_tray_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </wooden_tray/Materials/wooden_tray>
+                }
+            }
+        }
+    }
+}
+

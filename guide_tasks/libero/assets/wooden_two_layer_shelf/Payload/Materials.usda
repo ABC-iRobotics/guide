@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "wooden_two_layer_shelf"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "wooden_two_layer_shelf"
+{
+    def Scope "Materials"
+    {
+        def Material "wooden_two_layer_shelf" (
+            prepend references = @../../../goal/models/wooden_two_layer_shelf/MaterialsLibrary.usdc@</Materials/wooden_two_layer_shelf>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "wooden_two_layer_shelf_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </wooden_two_layer_shelf/Materials/wooden_two_layer_shelf>
+                }
+            }
+        }
+    }
+}
+

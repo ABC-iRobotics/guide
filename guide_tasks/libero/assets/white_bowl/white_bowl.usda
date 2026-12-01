@@ -1,0 +1,262 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "white_bowl"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "white_bowl" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "white_bowl"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.0424525, -0.0415755, -0.0000165), (0.042428, 0.041587, 0.0353455), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.000042382635, 0.00023387847, 0.018059473)
+                float3 physics:diagonalInertia = (0.000017813756, 0.000010358213, 0.000010099071)
+                float physics:mass = 0.022332055
+                quatf physics:principalAxes = (-0.0023880997, 0.7105371, -0.0073844832, 0.703617)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_6"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_7"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_8"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_9"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_10"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_11"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_12"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_13"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_14"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_15"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_16"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_17"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_18"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_19"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_20"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_21"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_22"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_23"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_24"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_25"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_26"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_27"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_28"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_29"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_30"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_31"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_32"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_33"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_34"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_35"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "model_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </white_bowl/Materials/guide_glaze>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_glaze"
+        {
+            token outputs:mdl:displacement.connect = </white_bowl/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </white_bowl/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </white_bowl/Materials/guide_glaze/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR_ClearCoat.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR_ClearCoat"
+                float inputs:clearcoat_reflection_roughness = 0.03
+                float inputs:clearcoat_weight = 0.03
+                asset inputs:diffuse_texture = @./Payload/Textures/texture.png@
+                bool inputs:enable_clearcoat = 1
+                float inputs:reflection_roughness_constant = 0.25
+                token outputs:out
+            }
+        }
+    }
+}
+

@@ -1,0 +1,175 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "moka_pot"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "moka_pot" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "moka_pot"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.04056817, -0.0607243, -0.06712797), (0.04084817, 0.09122807, 0.0870684), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.000034215962, 0.002093156, 0.006077097)
+                float3 physics:diagonalInertia = (0.0002780806, 0.00025163643, 0.00010925998)
+                float physics:mass = 0.13111602
+                quatf physics:principalAxes = (0.9995753, -0.028817344, 0.00004801536, 0.0043281293)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_6"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_7"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_8"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_9"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_10"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_11"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_12"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_13"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_14"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "moka_pot_body_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </moka_pot/Materials/guide_aluminium>
+                }
+
+                over "moka_pot_handle_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </moka_pot/Materials/guide_handle>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_aluminium"
+        {
+            token outputs:mdl:displacement.connect = </moka_pot/Materials/guide_aluminium/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </moka_pot/Materials/guide_aluminium/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </moka_pot/Materials/guide_aluminium/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Metals/Aluminum_Cast.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Aluminum_Cast"
+                float inputs:albedo_brightness = 1
+                token outputs:out
+            }
+        }
+
+        def Material "guide_handle"
+        {
+            token outputs:mdl:displacement.connect = </moka_pot/Materials/guide_handle/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </moka_pot/Materials/guide_handle/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </moka_pot/Materials/guide_handle/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Plastics/Plastic_ABS.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Plastic_ABS"
+                token outputs:out
+            }
+        }
+    }
+}
+

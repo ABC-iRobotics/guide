@@ -1,0 +1,273 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "white_yellow_mug"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "white_yellow_mug" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "white_yellow_mug"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.07127798, -0.052952245, -0.0000972932), (0.06913, 0.053109482, 0.104783), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.013736903, -0.0003769314, 0.051333003)
+                float3 physics:diagonalInertia = (0.00017914592, 0.00016589358, 0.00014550547)
+                float physics:mass = 0.12086439
+                quatf physics:principalAxes = (0.52679765, 0.48484746, 0.48392555, 0.5032129)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_1"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_2"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_3"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_4"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_5"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_6"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_7"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_8"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_9"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_10"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_11"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_12"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_13"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_14"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_15"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_16"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_17"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_18"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_19"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_20"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_21"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_22"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_23"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_24"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_25"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_26"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_27"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_28"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_29"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_30"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_31"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_32"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_33"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_34"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_35"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_36"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_37"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "Box_38"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "white_yellow_mug_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </white_yellow_mug/Materials/guide_glaze>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_glaze"
+        {
+            token outputs:mdl:displacement.connect = </white_yellow_mug/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </white_yellow_mug/Materials/guide_glaze/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </white_yellow_mug/Materials/guide_glaze/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Stone/Porcelain_Smooth.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Porcelain_Smooth"
+                asset inputs:diffuse_texture = @../../goal/models/white_yellow_mug/Textures/white_yellow_mug_texture.png@
+                token outputs:out
+            }
+        }
+    }
+}
+

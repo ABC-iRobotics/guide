@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "bbq_sauce"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "bbq_sauce"
+{
+    def Scope "Materials"
+    {
+        def Material "bbq_sauce" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/bbq_sauce>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "bbq_sauce_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </bbq_sauce/Materials/bbq_sauce>
+                }
+            }
+        }
+    }
+}
+

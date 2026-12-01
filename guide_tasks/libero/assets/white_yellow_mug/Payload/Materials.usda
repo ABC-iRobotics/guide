@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "white_yellow_mug"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "white_yellow_mug"
+{
+    def Scope "Materials"
+    {
+        def Material "white_yellow_mug" (
+            prepend references = @../../../goal/models/white_yellow_mug/MaterialsLibrary.usdc@</Materials/white_yellow_mug>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "white_yellow_mug_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </white_yellow_mug/Materials/white_yellow_mug>
+                }
+            }
+        }
+    }
+}
+
