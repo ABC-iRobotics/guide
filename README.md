@@ -144,10 +144,15 @@ source install/setup.bash                 # or setup.zsh
 
 ## Branches
 
-- `dev` is the usable framework. `task/base` follows `dev` automatically (a workflow fast-forwards it on every push).
-- New task: `git switch -c task/<name> origin/task/base`. Finish: merge `task/<name>` into `dev`.
-- Keep a task current with `git rebase origin/task/base` (or merge it).
-- Old `feat/*` branches keep the per-commit history.
+- `main` holds the releases; `dev` is development. One version covers the whole repository, kept in tags
+  (`vMAJOR.MINOR.PATCH`); `git describe` names the version of any commit.
+- `feat/<name>` branches off `dev` and merges back with one `--no-ff` merge: +1 minor.
+- `fix/<name>` branches off the branch it fixes (`dev` or a feature branch) and merges back into it: +1 patch.
+  A hotfix on `main` reaches `dev` by cherry-pick. A major version is a deliberate release decision.
+- `task/<name>` branches off `dev` and holds one task. When the task needs a newer `dev` feature, merge `dev`
+  into the task. Task-only features merge back into the task branch. A task merges into `dev` once it has
+  produced a dataset of at least 100 episodes.
+- A task version is `<GUIDE major>.<GUIDE minor>.<task changes>`, tagged `<task>/vX.Y.Z` on its branch.
 
 ## Usage
 
