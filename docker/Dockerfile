@@ -55,3 +55,20 @@ ENV TASK=${TASK}
 WORKDIR /root/ros2_ws/src/guide
 # Runs guide_core, guide_ex, the task's tests and docker/runner. No GPU: Isaac is stubbed.
 CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /root/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q guide_core/test guide_ex/test guide_tasks/${TASK}/test docker/runner --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'"]
+
+# Compiler-free runtime: env + the task's exec-only apt packages + install/ + the runner. No build tools, build/ or log/.
+FROM env AS runtime
+ARG TASK VERSION REVISION
+LABEL org.opencontainers.image.title="guide-${TASK}" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
+COPY --from=builder /root/exec-deps.txt /tmp/
+RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
+# ros-jazzy-foonathan-memory-vendor / ament-cmake-core hard-depend on cmake, but nothing runs it at runtime:
+# drop it with --force-depends so the image ships no build tool (dpkg metadata for those two is knowingly inconsistent).
+RUN dpkg --purge --force-depends cmake cmake-data
+COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
+COPY docker/runner/guide_container.py /opt/guide/guide_container.py
+COPY docker/entrypoint.sh /opt/guide/entrypoint.sh
+ENTRYPOINT ["/opt/guide/entrypoint.sh"]
