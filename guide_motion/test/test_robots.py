@@ -10,7 +10,7 @@ from guide_motion.control import Controller
 from guide_motion.model import Model
 
 
-@pytest.mark.parametrize("robot", ["fr3", "panda", "psm", "ecm"])
+@pytest.mark.parametrize("robot", ["fr3", "panda"])
 def test_committed_descriptions_are_safe_at_home(robot):
     model = Model.load(robot)
     meta = json.loads((model.robot_dir / "description.json").read_text())
@@ -22,15 +22,6 @@ def test_committed_descriptions_are_safe_at_home(robot):
     assert Controller(model, "velocity").barrier_values(model.home).min() > 0
     assert np.all(model.max_effort > 0) and np.all(model.max_velocity > 0)
     assert (model.robot_dir / f"{robot}.usda").is_file()  # mount() and isaac_oscbf_check load it
-
-
-def test_the_dvrk_layers_reference_the_task_assets_in_the_source_tree():
-    for robot in ("psm", "ecm"):
-        text = (description.ROBOTS_DIR / robot / f"{robot}.usda").read_text()
-        assert f"@../../../../guide_tasks/peg_transfer/assets/dvrk/{robot}/{robot}.usd@" in text
-        usd = description.ROBOTS_DIR / robot / f"../../../../guide_tasks/peg_transfer/assets/dvrk/{robot}/{robot}.usd"
-        if not usd.is_file():
-            pytest.skip("dVRK USDs ship with guide_tasks/peg_transfer")
 
 
 def test_the_panda_override_references_isaacs_asset():

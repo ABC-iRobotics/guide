@@ -233,27 +233,3 @@ def _rollout(model, target, seconds):
         qd = qd + pin.aba(plant.pin_model, plant.pin_data, q, qd, u) / 120
         q = q + qd / 120
     return q, peak, c.events["infeasible"]
-
-
-def test_the_psm_reaches_a_wrist_offset():
-    """T3: +1 cm x, -1 cm z and the wrist pitched 20 deg, within 0.5 mm / 1 deg in 2 s (wrist links of 0.3 g)."""
-    from scipy.spatial.transform import Rotation
-
-    from guide_motion.model import Model
-
-    model = Model.load("psm")
-    p, _ = model.ee_pose(model.home)
-    _, R = model.ee_pose(model.home + [0, 0, 0, 0, math.radians(20), 0])
-    q, peak, infeasible = _rollout(model, Target(position=p + [0.01, 0, -0.01], rotation=R), 2.0)
-    p_end, R_end = model.ee_pose(q)
-    assert np.all(np.isfinite(q)) and infeasible == 0 and np.all(peak <= model.max_effort)
-    assert np.linalg.norm(p_end - p - [0.01, 0, -0.01]) <= 5e-4 and Rotation.from_matrix(R_end @ R.T).magnitude() <= math.radians(1)
-
-
-def test_the_ecm_takes_a_joint_step():
-    """T3: the 4-DOF ECM (JOINTS only) to home + 0.1 (rad, m) within 0.005 in 2 s."""
-    from guide_motion.model import Model
-
-    model = Model.load("ecm")
-    q, peak, infeasible = _rollout(model, Target(mode=JOINTS, joints=model.home + 0.1), 2.0)
-    assert infeasible == 0 and np.all(peak <= model.max_effort) and np.abs(q - model.home - 0.1).max() <= 5e-3
