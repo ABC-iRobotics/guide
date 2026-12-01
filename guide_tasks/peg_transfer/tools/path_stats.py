@@ -6,7 +6,7 @@ Run (the package's sources and guide_motion importable):
     ~/ros2_ws/.venv/bin/python guide_tasks/peg_transfer/tools/path_stats.py ~/dataset/peg_transfer_v2 \
         [--twin ~/dataset/peg_transfer_clean] [--plot out.png --episode 0] [--gate]
 
-Reads <path>/dataset_*/ (observation.state psmN.x/y/z: each tip in its arm's base frame, 20 fps) and
+Reads <path>/dataset_*/ (observation.state psmN.x/y/z: each tip in its arm's base frame, at the dataset's fps) and
 <path>.provenance.jsonl, whose i-th saved attempt is episode i and lists its arm goals (`moves`,
 guide_ex.recipe.solve.log_moves; a joint goal's tip by robots/psm's forward kinematics). Goals are matched to the path
 in order: a precise one where the tip first comes within TOL of it, a free one where it passes closest.

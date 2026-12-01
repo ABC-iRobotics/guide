@@ -333,12 +333,12 @@ def check(log: Path, out: Path, skip: set) -> int:
             got_a = feats.get("action", {}).get("names")
             images = {k: v.get("shape") for k, v in feats.items() if k.startswith("observation.images")}
             gate("7_recording", started.success and stopped.success and final.success and got == want and got_a == want_a
-                 and sorted(map(tuple, images.values())) == [(480, 720, 3)] * 2 and info.get("fps") == 20,
+                 and sorted(map(tuple, images.values())) == [(480, 640, 3)] and info.get("fps") == 30,
                  messages=[started.message, stopped.message, final.message], dataset=str(infos[-1].parent.parent) if infos else None,
                  state_names_match=got == want, action_names_match=got_a == want_a, images=images, fps=info.get("fps"),
                  frames=info.get("total_frames"))
             if infos:
-                frame(infos[-1].parent.parent, out.parent / "left.png")
+                frame(infos[-1].parent.parent, out.parent / "d435i.png")
     except Exception as e:  # noqa: BLE001 -- the report says where it stopped
         import traceback
         gate("ran_to_the_end", False, error=f"{type(e).__name__}: {e}", trace=traceback.format_exc()[-1500:])
@@ -349,10 +349,10 @@ def check(log: Path, out: Path, skip: set) -> int:
 
 
 def frame(dataset: Path, png: Path) -> None:
-    """The first frame of the left camera's video, saved for the by-eye image check."""
+    """The first frame of the D435i's colour video, saved for the by-eye image check."""
     import av
     from PIL import Image
-    video = sorted(dataset.rglob("*left*/*.mp4")) or sorted(dataset.rglob("*.mp4"))
+    video = sorted(dataset.rglob("*d435i/*.mp4")) or sorted(dataset.rglob("*.mp4"))
     with av.open(str(video[0])) as container:
         Image.fromarray(next(container.decode(video=0)).to_ndarray(format="rgb24")).save(png)
 

@@ -9,11 +9,13 @@ children:
     alias: AnnounceLift
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {subtask: "${prompts.lift}"}
+
   - ref: TransformPose
     alias: LiftPose
     dynamic_map: {l_pose: grasp_pose}
     static_args: {r_pose: {position: [0.0, 0.0, "${offsets.lift}"]}}
     output_map: {pose: lifted}
+
   - ref: MoveToCartesianPose
     alias: Lift
     dynamic_map: {robot: giver, target_pose: lifted}

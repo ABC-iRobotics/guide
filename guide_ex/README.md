@@ -190,5 +190,5 @@ children:
   succeeded (`<path>` = the node names from the root, `:`-joined). `MissPose` reports
   `miss:<path>[:<key>]`.
 - `solve.without_recoveries` drops every item but those whose node name ends in a kept suffix
-  (`Contact`).
+  (`Contact`, `ByJoints`).
 

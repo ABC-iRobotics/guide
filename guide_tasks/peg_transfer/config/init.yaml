@@ -1,10 +1,11 @@
-# Bimanual peg transfer on the dVRK: PSM1 and PSM2 hand a block across the SurRoL peg board,
-# seen by the ECM's stereo endoscope. The scene is the flattened, self-contained export of
-# davinci_sim (assets/peg_transfer.usd, tools/export_scene.py).
+# Bimanual peg transfer on the dVRK: PSM1 and PSM2 hand a block across the lab's peg board (Open-H PegTransfer rig),
+# seen by a RealSense D435i on the ECM (the lab rig). The scene is the flattened, self-contained export of
+# davinci_sim (assets/peg_transfer.usd, tools/export_scene.py) under assets/peg_transfer_openh.usd
+# (tools/openh_scene.py): the lab board, pegs and blocks and the D435i, placed as calibrated on the Open-H demos.
 #
 # Paths are scene-relative: the USD's defaultPrim /World is referenced at /Scene_<id>, so the
 # file's /World/PSM1/psm is /PSM1/psm here (and /Scene_<id>/PSM1/psm on the stage).
-usd_path: 'package://peg_transfer/assets/peg_transfer.usd'
+usd_path: 'package://peg_transfer/assets/peg_transfer_openh.usd'
 
 # Image topics off for dataset generation: the recorder captures images GUIDE-side (see
 # cube_stack's init.yaml). `ros2 launch guide_core bringup.launch.py camera_topics:=true` at inference.
@@ -16,58 +17,61 @@ camera_encoding: rgb_h264
 # names, jaws, tool and base frames and home; controller: oscbf with oscbf.robot = profile.
 # default_joint_states (the arm, then the jaws) is each arm's home, where Reset puts it and where an
 # episode starts: the PSMs tool down (jaws down), tips 4.5 cm either side of the board's centre line and
-# 5.5 cm over it, in view (mirrored arms: one profile home cannot serve both); the ECM pulled out to
-# insertion 0.005 and tilted 0.05 rad up from davinci_sim's pose, 0.24 m from the pegs' centre, the
-# whole board, the handover box and both start tips in both images (fx 772: 50 deg across).
+# 6.5 cm over its top (IK, tools/openh_scene.py's board, tool yaw held to 0.4 so PSM_START_JITTER stays inside
+# its 0.52 limit: the tool 12 deg off the old home's; mirrored arms: one profile home cannot serve both);
+# the ECM fitted so its left camera sees the board as the Open-H endoscope did (0.17 m off, 61 deg down).
 robots:
   psm1:
     profile: psm
     in_scene: true
     path: '/PSM1/psm'
     oscbf: {mode: torque}   # gains/barriers come from robots/psm
-    default_joint_states: [0.231, 0.114, 0.153, -1.504, -1.065, 0.0, 0.0, 0.0]
+    default_joint_states: [-0.132, -0.486, 0.124, -1.191, -0.54, -0.4, 0.0, 0.0]
   psm2:
     profile: psm
     in_scene: true
     path: '/PSM2/psm'
     oscbf: {mode: torque}
-    default_joint_states: [-0.231, 0.114, 0.153, 1.504, -1.065, 0.0, 0.0, 0.0]
+    default_joint_states: [0.132, -0.486, 0.124, 1.191, -0.54, 0.4, 0.0, 0.0]
   ecm:
     profile: ecm
     in_scene: true
     path: '/ECM/ecm'
     oscbf: {mode: torque}
-    default_joint_states: [0.0, 0.0786, 0.005, 0.0]
+    default_joint_states: [-0.0194, -0.2786, 0.0189, -0.2263]
 
-# The ECM's stereo pair (nominal da Vinci Classic SD, davinci_sim/scene/scene_info.json camera).
+# The D435i's colour stream at its 640x480 mode, with depth rendered from the same camera: the RealSense
+# depth aligned to colour (the model reads rgb only; depth is recorded for later use); and the endoscope's
+# left image (Open-H's main view; stereo_right is not rendered).
 cameras:
+  d435i:
+    path: '/ECM/ecm/ecm_tool_link/d435i_mount/d435i'
+    width: 640
+    height: 480
+    topic: '/d435i/color'
+    rgb: true
+    depth: true
   left:
     path: '/ECM/ecm/ecm_tool_link/stereo_left'
     width: 720
     height: 480
     topic: '/cam_left'
     rgb: true
-  right:
-    path: '/ECM/ecm/ecm_tool_link/stereo_right'
-    width: 720
-    height: 480
-    topic: '/cam_right'
-    rgb: true
 
 dataset:
   tracked_objects:
-    red_block: '/PegTransfer/Blocks/red'
-    green_block: '/PegTransfer/Blocks/green'
-    blue_block: '/PegTransfer/Blocks/blue'
-    yellow_block: '/PegTransfer/Blocks/yellow'
-    orange_block: '/PegTransfer/Blocks/orange'
-    purple_block: '/PegTransfer/Blocks/purple'
+    red_0: '/PegTransfer/Blocks/red_0'
+    red_1: '/PegTransfer/Blocks/red_1'
+    red_2: '/PegTransfer/Blocks/red_2'
+    blue_0: '/PegTransfer/Blocks/blue_0'
+    blue_1: '/PegTransfer/Blocks/blue_1'
+    blue_2: '/PegTransfer/Blocks/blue_2'
     psm1: '/PSM1'
     psm2: '/PSM2'
-  fps: 20
+  fps: 30  # the D435i's colour rate; step_freq 60 renders every 2nd frame
   images:
+    - d435i: d435i
     - left: left
-    - right: right
   # Each PSM records its own tool pose, psm1.x .. psm1.rz, in its own base frame.
   cartesian_robots: [psm1, psm2]
   # Every joint key names its robot: psm1 and psm2 share joint names. Grouped per robot in

@@ -6,7 +6,7 @@ import yaml
 
 PKG = Path(__file__).resolve().parents[1]
 INIT = yaml.safe_load((PKG / "config/init.yaml").read_text())
-USD = PKG / "assets/peg_transfer.usd"
+USD = PKG / "assets" / INIT["usd_path"].rsplit("/", 1)[1]  # what GUIDE loads: the D435i layer over the export
 
 
 def test_every_joint_key_names_its_robot():

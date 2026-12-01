@@ -2,7 +2,7 @@
 # block from over its peg to the handover marker (/PegTransfer/handover, jittered by randomize.yaml), its
 # jaws pointing at the receiver and holding the block out sideways (one joint move); the receiver, waiting
 # level near there (ReceiverToExchange), comes in along its own jaws onto the block's other end face,
-# pointing back at the giver, opened wide before it sets off, and takes it (Receive, which fails NotReceived
+# pointing back at the giver, opened (OPEN_RAD) before it sets off, and takes it (Receive, which fails NotReceived
 # unless the block sits in its jaws: targets.IsHeld). The giver lets go; the receiver's place is planned
 # (Finish's targets.PlacePoses, from the block now in its jaws alone); the giver backs out along its own jaws
 # past the block (targets.RETREAT), a free end GiverReturns' move home blends out of (planned before it,
@@ -18,38 +18,81 @@ children:
     alias: AnnounceHandover
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {subtask: "${prompts.handover}"}
+
   - ref: GetPrimPose
     alias: LocateHeldBlock
     dynamic_map: {robot: giver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${plan.block}"}
     output_map: {pose: held_block}
+
   - ref: GetPrimPose
     alias: LocateHoldingTip
     dynamic_map: {robot: giver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${tip_prim.giver}"}
     output_map: {pose: holding_tip}
+
   - ref: HandoverPoses
     dynamic_map: {marker: marker, block: held_block, held: holding_tip, giver_scene: giver_scene, receiver_scene: receiver_scene}
+
   - {ref: JointsFor, alias: GiveJoints, dynamic_map: {pose: give, robot: giver}, output_map: {joints: give_joints}}
-  - {ref: MoveToJointConfiguration, alias: TurnLevel, dynamic_map: {robot: giver, target_configuration: give_joints}, static_args: {speed: 0.1}}
+
+  - ref: MoveToJointConfiguration
+    alias: TurnLevel
+    dynamic_map: {robot: giver, target_configuration: give_joints}
+    static_args: {speed: 0.1}
+    recover:
+      # stalled a joint 0.01 rad short under the block's load (tip within 0.5 mm, 1 deg): ReceivePoses plans from where the block is
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: TurnLevelContact
+          level: SEQUENCE
+          resume_target: GiveSettle
+          max_retries: 1
+          children:
+            - {ref: WaitForSeconds, alias: TurnLevelStalled, static_args: {seconds: 0.1}}
+
   - {ref: WaitForSeconds, alias: GiveSettle, static_args: {seconds: 0.5}}
+
   # the receiver's grip from the block where it now sits in the giver's jaws (it may have turned in them)
   - ref: GetPrimPose
     alias: LocateGivenBlock
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${plan.block}"}
     output_map: {pose: given_block}
+
   - ref: GetPrimPose
     alias: LocateGivingTip
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${tip_prim.giver}"}
     output_map: {pose: giving_tip}
-  - {ref: ReceivePoses, dynamic_map: {block: given_block, giver_tip: giving_tip, scene: receiver_scene}}
+
+  - {ref: ReceivePoses, dynamic_map: {block: given_block, giver_tip: giving_tip, scene: receiver_scene, robot: receiver}}
+
   # open before the approach: the jaws' settle between the two moves would outlast their blend
-  - {ref: OpenJaw, alias: ReceiverOpens, dynamic_map: {robot: receiver}, static_args: {gripper_goal_pos: {"${jaw.joint}": "${jaw.wide}"}}}
+  - {ref: OpenJaw, alias: ReceiverOpens, dynamic_map: {robot: receiver}}
+
   # a free end MoveToReceive blends into. No aim: its horizontal miss (12 mm) runs along the level jaws, and
   # receive_pre leaves 11 mm to the block's end face
-  - {ref: MoveToCartesianPose, alias: ApproachReceive, dynamic_map: {robot: receiver, target_pose: receive_pre}, static_args: {speed: 0.1, cartesian: true, perturb: true, precise_end: false}}
+  - ref: MoveToCartesianPose
+    alias: ApproachReceive
+    dynamic_map: {robot: receiver, target_pose: receive_pre}
+    static_args: {speed: 0.1, cartesian: true, perturb: true, precise_end: false}
+    recover:
+      # no grip on the receiver's wrist branch (targets.receive_pose): a joint move swaps it
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: ApproachReceiveByJoints
+          level: SEQUENCE
+          dynamic_map: {receiver: receiver, receive_pre: receive_pre}
+          resume_target: Receive
+          max_retries: 1
+          children:
+            - {ref: JointsFor, alias: ReceivePreJoints, dynamic_map: {pose: receive_pre, robot: receiver}, output_map: {joints: receive_pre_joints}}
+
+            - {ref: MoveToJointConfiguration, alias: ApproachReceiveJoints, dynamic_map: {robot: receiver, target_configuration: receive_pre_joints}, static_args: {speed: 0.1}}
+
   - node_type: CompositeNode
     name: Receive
     level: SEQUENCE
@@ -58,8 +101,9 @@ children:
       - ref: MissPose
         alias: MissReceive
         dynamic_map: {pose: receive}
-        static_args: {key: "${plan.colour}", miss: "${oc.select:miss.receive,null}", seed: "${oc.select:miss.seed,0}"}
+        static_args: {key: "${plan.name}", miss: "${oc.select:miss.receive,null}", seed: "${oc.select:miss.seed,0}"}
         output_map: {pose: receive_target}
+
       - ref: MoveToCartesianPose
         alias: MoveToReceive
         dynamic_map: {robot: receiver, target_pose: receive_target}
@@ -75,18 +119,23 @@ children:
               max_retries: 1
               children:
                 - {ref: WaitForSeconds, alias: MoveToReceiveStalled, static_args: {seconds: 0.1}}
+
       - {ref: CloseJaw, alias: ReceiverCloses, dynamic_map: {robot: receiver}}
+
       - {ref: WaitForSeconds, alias: ReceiveSettle, static_args: {seconds: 1.0}}
+
       - ref: GetPrimPose
         alias: LocateReceiverTip
         dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
         static_args: {prim_path: "${tip_prim.receiver}"}
         output_map: {pose: receiver_tip}
+
       - ref: GetPrimPose
         alias: LocateReceived
         dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
         static_args: {prim_path: "${plan.block}"}
         output_map: {pose: received_block}
+
       - {ref: IsHeld, alias: CheckReceived, dynamic_map: {tip: receiver_tip, block: received_block}, output_map: {held: received}}
     mode: condition
     condition_expr: received
@@ -106,38 +155,66 @@ children:
               alias: AnnounceRereceive
               dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
               static_args: {subtask: "${prompts.rereceive}"}
-            - {ref: OpenJaw, alias: ReopenToReceive, dynamic_map: {robot: receiver}, static_args: {gripper_goal_pos: {"${jaw.joint}": "${jaw.wide}"}}}
+
+            - {ref: OpenJaw, alias: ReopenToReceive, dynamic_map: {robot: receiver}}
+
             - ref: TransformPose
               alias: BackOutPose
               dynamic_map: {l_pose: receive_target}
               static_args: {r_pose: {position: [0.0, 0.0, "${offsets.approach}"]}}  # back along its jaws
               output_map: {pose: receive_back}
+
             # out of the miss along its jaws, blending into the move back in front of the wall, and that (perturbed,
             # no aim: ApproachReceive's) into MoveToReceive
             - {ref: MoveToCartesianPose, alias: BackOutOfMiss, dynamic_map: {robot: receiver, target_pose: receive_back}, static_args: {speed: 0.05, cartesian: true}}  # precise: BackToReceivePre ends free
+
             - {ref: MoveToCartesianPose, alias: BackToReceivePre, dynamic_map: {robot: receiver, target_pose: receive_pre}, static_args: {speed: 0.1, cartesian: true, perturb: true, precise_end: false}}
+
             - ref: SetPrompt
               alias: BackToHandover
               dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
               static_args: {subtask: "${prompts.handover}"}
+
   - {ref: OpenJaw, alias: GiverLetsGo, dynamic_map: {robot: giver}, static_args: {gripper_goal_pos: {"${jaw.joint}": "${jaw.wide}"}}}
+
   - {ref: WaitForSeconds, alias: LetGoSettle, static_args: {seconds: 0.5}}
+
   - ref: GetPrimPose
     alias: LocatePeg
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${plan.target_peg}"}
     output_map: {pose: peg_pose}
+
   - ref: GetPrimPose
     alias: LocatePlacingTip
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${tip_prim.receiver}"}
     output_map: {pose: placing_tip}
+
   - ref: GetPrimPose
     alias: LocateCarried
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${plan.block}"}
     output_map: {pose: carried}
-  - {ref: PlacePoses, dynamic_map: {peg: peg_pose, scene: receiver_scene, tip: placing_tip, block: carried, robot: receiver}}
-  # straight out of the jaws' reach (unperturbed: they straddle the wall for the first mm), a free end
-  - {ref: MoveToCartesianPose, alias: GiverBacksOff, dynamic_map: {robot: giver, target_pose: give_back}, static_args: {speed: 0.1, cartesian: true, precise_end: false}}
 
+  - {ref: PlacePoses, dynamic_map: {peg: peg_pose, scene: receiver_scene, tip: placing_tip, block: carried, robot: receiver}}
+
+  # straight out of the jaws' reach (unperturbed: they straddle the wall for the first mm), a free end
+  - ref: MoveToCartesianPose
+    alias: GiverBacksOff
+    dynamic_map: {robot: giver, target_pose: give_back}
+    static_args: {speed: 0.1, cartesian: true, precise_end: false}
+    recover:
+      # stalled 14-16 mm short of RETREAT (c00: 9 of 45 failures), the jaws 9+ mm out, past the wall (GRIP_DEPTH 3 mm): clear
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: GiverBacksOffContact
+          level: SEQUENCE
+          resume_target: GiverClear
+          max_retries: 1
+          children:
+            - {ref: WaitForSeconds, alias: GiverBacksOffStalled, static_args: {seconds: 0.1}}
+
+  # GiverBacksOffContact's resume point (no wait: GiverReturns' move home still blends out of the free end)
+  - {ref: WaitForSeconds, alias: GiverClear, static_args: {seconds: 0.0}}

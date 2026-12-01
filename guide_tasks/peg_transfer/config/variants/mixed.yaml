@@ -1,0 +1,7 @@
+# Mixed: no, one or two planned misses per episode (60 / 30 / 10 %) at distinct stages, each recovered.
+# Stages as light_fail.yaml. The GR00T-H fine-tuning set (2026-11-29).
+failures: {counts: [0, 1, 2], weights: [0.6, 0.3, 0.1]}
+stages:
+  grasp: {grasp: {axes: y, r: [0.018, 0.022]}}
+  handover: {receive: {axes: y, r: [0.018, 0.022]}}
+  place: {place: {axes: xy, r: [0.0045, 0.0055]}}

@@ -1,5 +1,7 @@
 # The receiver back home (the giver went home after the handover: GiverReturns): a pose move to the home
-# joints' tip pose, perturbed, blending out of PlaceOnPeg's Retreat.
+# joints' tip pose, perturbed, blending out of PlaceOnPeg's Retreat. The place can leave the wrist on its
+# flipped branch (tool roll +-pi, tool pitch sign swapped), where home's roll is past the joint limit and the
+# local IK refuses the pose (pilot 2026-11-29: 3 of 38 attempts): then a joint move home instead.
 node_type: CompositeNode
 name: ReturnToStart
 level: SUBTASK
@@ -9,4 +11,22 @@ children:
     alias: AnnounceReturn
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {subtask: "${prompts.return}"}
-  - {ref: MoveToCartesianPose, alias: ReceiverHome, dynamic_map: {robot: receiver}, static_args: {target_pose: "${psm.home_pose.receiver}", speed: 0.2, cartesian: true, perturb: true}}
+
+  - ref: MoveToCartesianPose
+    alias: ReceiverHome
+    dynamic_map: {robot: receiver}
+    static_args: {target_pose: "${psm.home_pose.receiver}", speed: 0.2, cartesian: true, perturb: true}
+    recover:
+      # local IK refused home's pose from the flipped wrist branch: a joint move home
+      - fail: any
+        node:
+          node_type: RecoveryNode
+          name: ReceiverHomeByJoints
+          level: SEQUENCE
+          dynamic_map: {receiver: receiver}
+          resume_target: ReceiverAtHome
+          max_retries: 1
+          children:
+            - {ref: MoveToJointConfiguration, alias: ReceiverHomeJoints, dynamic_map: {robot: receiver}, static_args: {target_configuration: "${psm.home.receiver}", speed: 0.2}}
+
+  - {ref: WaitForSeconds, alias: ReceiverAtHome, static_args: {seconds: 0.1}}

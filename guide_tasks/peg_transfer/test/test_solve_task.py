@@ -59,11 +59,11 @@ def make_plan(seed, giver):
 class World:
     def __init__(self, plan):
         sx = -1 if plan["giver"] == "psm1" else 1  # the giver's pegs are on its side
-        self.pegs = {plan["source_peg"]: np.array([sx * 0.043, 0.69, 0.80 + PEG_H / 2]),
-                     plan["target_peg"]: np.array([-sx * 0.043, 0.75, 0.80 + PEG_H / 2])}
+        self.pegs = {plan["source_peg"]: np.array([sx * 0.035, 0.83, 0.7958 + PEG_H / 2]),
+                     plan["target_peg"]: np.array([-sx * 0.035, 0.82, 0.7958 + PEG_H / 2])}
         self.plan, self.target = plan, self.pegs[plan["target_peg"]]
         self.block = self.pegs[plan["source_peg"]] + [0, 0, BLOCK_HALF_H - PEG_H / 2]
-        self.yaw = R.from_euler("z", plan["yaw"][plan["layout"].index(plan["colour"])], degrees=True)  # turns with a holder
+        self.yaw = R.from_euler("z", plan["yaw"][plan["layout"].index(plan["name"])], degrees=True)  # turns with a holder
         self.tips = {k: BASES[k] * HOME for k in ("psm1", "psm2")}
         self.holders, self.prompts, self.calls, self.saved = {}, [], [], None  # arm: the block in its tip (Pose)
         self.flags = {}  # a Cartesian move's (perturb, precise_end, aim), by name
@@ -136,6 +136,9 @@ def world(monkeypatch):
             w.holders[arm(robot)] = tip.inv() * w.world(w.plan["block"])
         elif q < 0:
             w.holders.pop(arm(robot), None)
+            threaded = np.hypot(*(w.block[:2] - w.target[:2])) <= 0.0025 and w.block[2] - BLOCK_HALF_H < w.target[2] + PEG_H / 2
+            if threaded and not w.holders:  # let go on the peg: it slides down to the board
+                w.block = w.target + [0, 0, BLOCK_HALF_H - PEG_H / 2]
         return PERFECT
 
     def prompt(self, robot, sim_namespace, scene_id, task="", subtask="", timeout_sec=30.0):
@@ -312,7 +315,31 @@ def test_light_fail_plans_exactly_one_miss_and_retry_mixed_one_or_two():
     assert counts == {1, 2}
 
 
-def test_without_recoveries_strips_every_fallback_but_the_contact_closes():
+def test_mixed_plans_none_one_or_two_misses_sixty_thirty_ten():
+    v = solve.variant(st, "mixed")
+    rng = np.random.default_rng(0)
+    counts = [len(solve.planned_misses(v, [{"*": "red"}], rng)[1]) for _ in range(1000)]
+    assert [counts.count(n) for n in (0, 1, 2)] == pytest.approx([600, 300, 100], abs=50)
+
+
+def test_the_psm_start_is_home_jittered_and_the_return_goes_back_to_it():
+    from guide_core.scene.robot_profile import resolve
+
+    init = solve.init_yaml(st)
+    entry = resolve(init["robots"]["psm1"])
+    home = np.asarray(entry["default_joint_states"])
+    n = len(st.PSM_START_JITTER)
+    for seed in range(20):
+        q = np.asarray(st.psm_start(entry, np.random.default_rng(seed))["default_joint_states"])
+        assert np.all(np.abs(q[:n] - home[:n]) <= st.PSM_START_JITTER) and np.array_equal(q[n:], home[n:])  # jaws stay
+    assert st.psm_start(entry, None) is entry
+    v = st.values(init, make_plan(0, "psm1"), {}, {}, np.random.default_rng(3))
+    start = [v["psm"]["home"]["giver"][f"{j}.pos"] for j in entry["joint_names"][:n]]
+    assert not np.allclose(start, home[:n])
+    assert v["psm"]["home_pose"]["giver"] == solve.home_pose({**entry, "default_joint_states": start})
+
+
+def test_without_recoveries_strips_every_fallback_but_the_contact_closes_and_home_by_joints():
     tree = solve.without_recoveries(solve.build_tree(st, solve.init_yaml(st), make_plan(0, "psm1")))
     stack, kept = [tree], set()
     while stack:
@@ -320,7 +347,8 @@ def test_without_recoveries_strips_every_fallback_but_the_contact_closes():
         kept |= {r.node.name for items in getattr(node, "recover", {}).values() for r in items}
         stack += [c for c in [*getattr(node, "children", []), *getattr(node, "branches", []), getattr(node, "true_branch", None),
                               getattr(node, "false_branch", None)] if c is not None]
-    assert kept == {"MoveToGraspContact", "MoveToReceiveContact", "LowerContact", "SeatContact"}
+    assert kept == {"MoveToGraspContact", "MoveToReceiveContact", "LowerContact", "SeatContact", "ReceiverHomeByJoints",
+                    "TurnLevelContact", "TurnDownContact", "ApproachReceiveByJoints", "GiverBacksOffContact"}
 
 
 def test_the_ecm_hold_is_a_jittered_joint_target():
@@ -336,7 +364,7 @@ def test_the_ecm_hold_is_a_jittered_joint_target():
     assert st.ecm_hold(entry, None) == dict(zip(hold, map(float, entry["default_joint_states"])))
 
 
-@pytest.mark.parametrize("recipe", ["flawless", "light_fail", "retry_mixed"])
+@pytest.mark.parametrize("recipe", ["flawless", "light_fail", "retry_mixed", "mixed"])
 def test_solve_task_randomizes_draws_the_variant_and_saves(world, recipe):
     import json
 

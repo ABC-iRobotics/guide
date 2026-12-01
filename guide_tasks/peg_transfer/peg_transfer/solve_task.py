@@ -41,18 +41,23 @@ SUBTASKS = {"reach": "Reach for the block.", "exchange": "Move to the exchange p
             # a recovery announces itself: the subtask timeline shows the miss and its retry
             "regrasp": "Open and grasp it again.", "rereceive": "Open and take it again.",
             "replace": "Lift it and place it again."}
-# Jaw opening (rad between the jaws, 2x each jaw's angle; 0 closes). The grasp straddles the 0.7 mm wall
-# with 0.082 rad per jaw (0.77 mm at the tips); wider jaws land on the peg (T10: tip 6.5-7 mm high).
-OPEN_RAD = 0.164
-# Wide, where no peg is near a jaw's outside (the handover) or the peg leaves the inner jaw 2.6 mm (the release):
-# 0.2 rad per jaw (1.9 mm at the tips). At OPEN_RAD the receiver's tips, +-0.4 mm about the wall, landed on its
-# end and closed on air (NotReceived x3); opening there, the jaws stay on the wall.
-WIDE_RAD = 0.4
+# Jaw opening (rad between the jaws, 2x each jaw's angle; 0 closes), from the jaw geometry in targets.py (the
+# V narrowing upward). The pick straddles the 2.2 mm wall at GRIP_DEPTH: 0.26 rad per jaw clears the wall's top
+# edge by 0.5 mm inside and 0.4 mm outside; at the tips the inner jaw's back (its 1.8 mm collider) then sits
+# 0.31 mm from the block's centre, 0.51 mm off the peg the block leans on (scene.LEAN). The receiver opens as far (no peg in the air).
+OPEN_RAD = 0.52
+# Letting go, the block threaded on a peg (the jaw tips over its top: targets.SEAT_GAP) or held out to the receiver:
+# 0.2 rad per jaw clears the wall's top edge.
+WIDE_RAD = 0.40
 # Closing aims past shut, like the dVRK's negative jaw angles: on a wall the drive (0.5 N m/rad) then
 # squeezes with 0.05 rad of error, not the 0.003 left at 0, and the block no longer droops out of level
 SQUEEZE_RAD = 0.1
-# +- per ECM joint about its home (init.yaml): yaw, pitch (rad), insertion (m; home 0.005, its limit 0), tool roll
-ECM_JITTER = (0.02, 0.02, 0.004, 0.0)
+# +- per ECM joint about its home (init.yaml): yaw, pitch (rad; 0.04 ~7 mm at the board), insertion (m; home 0.0189,
+# its limit 0), tool roll (rad, ~5 deg: the image turns)
+ECM_JITTER = (0.04, 0.04, 0.01, 0.08)
+# +- per PSM arm joint about its home (init.yaml), the episode's start and where its arm returns: yaw, pitch (rad;
+# ~1.5 cm at the tip each), insertion (m), tool roll (rad, ~30 deg), tool pitch, tool yaw (rad). The jaws stay.
+PSM_START_JITTER = (0.08, 0.08, 0.01, 0.5, 0.1, 0.1)
 # cube_stack's motion noise (guide_motion NoiseParams, FR3 scale) x 0.4 in every length (x 0.1, sigma 1.2 mm
 # and blend 4 mm, was some 3 px in the ECM image: no visible noise or blending). The aim miss fades within the
 # next move (aim_late off): Noise as the robot runs it leaves a precise descent after an aimed hover 0.30 mm
@@ -71,18 +76,29 @@ def ecm_hold(entry, rng) -> dict:
     return {f"{j}.pos": float(v) for j, v in zip(entry["joint_names"], q)}
 
 
+def psm_start(entry, rng) -> dict:
+    """The robot entry with its default joints moved uniformly within PSM_START_JITTER (rng None: as is)."""
+    if rng is None:
+        return entry
+    q = np.asarray(entry["default_joint_states"], float)
+    q[:len(PSM_START_JITTER)] += rng.uniform(-1, 1, len(PSM_START_JITTER)) * PSM_START_JITTER
+    return {**entry, "default_joint_states": [float(v) for v in q]}
+
+
 def slots(plan) -> list:
     """Where a planned miss lands: every MissPose target keyed on the block."""
-    return [{"*": plan["colour"]}]
+    return [{"*": plan["name"]}]
 
 
 def values(init, plan, miss, v, rng) -> dict:
     """What config/recipes/ interpolate: the roles (hand), the plan, the subtask prompts, each role's tool
-    tip prim, the PSM home and jaw (description.json's gripper scale), the ECM hold (jittered by rng) and the misses."""
+    tip prim, the PSM start (home jittered by rng: the start and the return) and jaw (description.json's gripper
+    scale), the ECM hold (jittered by rng) and the misses."""
     from guide_core.scene.robot_profile import resolve
     from guide_motion.description import ROBOTS_DIR
 
     robots = {k: resolve(e) for k, e in init["robots"].items()}
+    starts = {r: psm_start(robots[r], rng) for r in ("psm1", "psm2")}
     gripper = json.loads((ROBOTS_DIR / "psm" / "description.json").read_text())["gripper"]
     roles = {"giver": plan["giver"], "receiver": plan["receiver"]}
     sides = {r: side.capitalize() for r, side in IMAGE_SIDE.items()}  # ParallelExecuter's prefix, in prompt order
@@ -94,9 +110,9 @@ def values(init, plan, miss, v, rng) -> dict:
         # the first parallel block's joined subtask, announced before the first frame
         "prompts": {**SUBTASKS, "first": " ".join(f"{sides[r]}: {first[r]}" for r in sides)},
         "tip_prim": {role: f"{robots[r]['path']}/psm_tool_tip_link" for role, r in roles.items()},
-        "psm": {"home": {role: {f"{j}.pos": q for j, q in zip(robots[r]["joint_names"], robots[r]["default_joint_states"])}
-                         for role, r in roles.items()},  # each arm's own (init.yaml)
-                "home_pose": {role: home_pose(robots[r]) for role, r in roles.items()}},
+        "psm": {"home": {role: {f"{j}.pos": q for j, q in zip(starts[r]["joint_names"], starts[r]["default_joint_states"])}
+                         for role, r in roles.items()},  # each arm's own start (init.yaml's home, jittered)
+                "home_pose": {role: home_pose(starts[r]) for role, r in roles.items()}},
         "jaw": {"joint": gripper["joints"][0], "open": gripper["scale"][0] * OPEN_RAD, "wide": gripper["scale"][0] * WIDE_RAD, "closed": -gripper["scale"][0] * SQUEEZE_RAD},
         "camera": {"hold": ecm_hold(robots["ecm"], rng)},
         "offsets": {"approach": APPROACH, "lift": LIFT, "down": -DROP, "touch": -TOUCH},  # m along the tool's z
@@ -106,7 +122,8 @@ def values(init, plan, miss, v, rng) -> dict:
 
 def info(plan) -> dict:
     """The provenance's plan keys."""
-    return {"giver": plan["giver"], "colour": plan["colour"], "target_peg": plan["target_peg"]}
+    return {"giver": plan["giver"], "pair": plan["pair"], "name": plan["name"], "source_peg": plan["source_peg"], "target_peg": plan["target_peg"],
+            "camera_mount": plan["camera_mount"]}
 
 
 main = lambda: serve(sys.modules[__name__])  # noqa: E731

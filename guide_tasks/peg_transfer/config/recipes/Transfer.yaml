@@ -15,22 +15,27 @@ children:
     dynamic_map: {robot: giver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: /PegTransfer}
     output_map: {pose: giver_scene}
+
   - ref: GetPrimPose
     alias: ReceiverScene
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: /PegTransfer}
     output_map: {pose: receiver_scene}
+
   - ref: GetPrimPose
     alias: LocateHandover
     dynamic_map: {robot: giver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: /PegTransfer/handover}
     output_map: {pose: marker}
+
   - ref: GetPrimPose
     alias: LocateBlock
     dynamic_map: {robot: giver, sim_namespace: sim_namespace, scene_namespace: scene_namespace}
     static_args: {prim_path: "${plan.block}"}
     output_map: {pose: block_pose}
+
   - {ref: GraspPose, dynamic_map: {block: block_pose, scene: giver_scene, robot: giver}, output_map: {pose: grasp_pose}}
+
   # the giver goes for the block while the receiver moves to where it will take it
   - node_type: CompositeNode
     name: Reach
@@ -38,13 +43,16 @@ children:
     dynamic_map: {giver: giver, receiver: receiver, psm1: psm1, psm2: psm2, sim_namespace: sim_namespace, scene_id: scene_id, block_pose: block_pose, grasp_pose: grasp_pose, marker: marker, giver_scene: giver_scene, receiver_scene: receiver_scene}
     children:
       - {ref: ExchangePose, dynamic_map: {block: block_pose, grasp: grasp_pose, marker: marker, giver_scene: giver_scene, receiver_scene: receiver_scene}}
+
       - node_type: ParallelExecuter
         name: ReachBoth
         prefix: "${sides}"
         dynamic_map: {giver: giver, receiver: receiver, psm1: psm1, psm2: psm2, sim_namespace: sim_namespace, scene_id: scene_id, grasp_pose: grasp_pose, standby: standby}
         branches:
           - ref: GiverApproach
+
           - ref: ReceiverToExchange
+
   - ref: PickBlock
     recover:
       # grip missed (NotHolding): reopen, up out of the miss, back over the block, down and grasp again
@@ -61,15 +69,20 @@ children:
               alias: AnnounceRegrasp
               dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
               static_args: {subtask: "${prompts.regrasp}"}
+
             - {ref: OpenJaw, alias: OpenForRegrasp, dynamic_map: {robot: giver}}
+
             - ref: TransformPose
               alias: UpFromMissPose
               dynamic_map: {l_pose: grasp_target}
               static_args: {r_pose: {position: [0.0, 0.0, "${offsets.approach}"]}}  # straight up, out of the miss
               output_map: {pose: missed_up}
+
             # clear of the block, the rise blends into the move back over it, and that into the descent
             - {ref: MoveToCartesianPose, alias: UpFromMiss, dynamic_map: {robot: giver, target_pose: missed_up}, static_args: {speed: 0.05, cartesian: true}}  # precise: BackOverBlock ends free
+
             - {ref: MoveToCartesianPose, alias: BackOverBlock, dynamic_map: {robot: giver, target_pose: over_grasp}, static_args: {speed: 0.1, cartesian: true, perturb: true}}  # precise, as MoveOverBlock
+
             - ref: MoveToCartesianPose
               alias: DownToGrasp
               dynamic_map: {robot: giver, target_pose: grasp_pose}
@@ -85,9 +98,13 @@ children:
                     max_retries: 1
                     children:
                       - {ref: WaitForSeconds, alias: DownToGraspStalled, static_args: {seconds: 0.1}}
+
             - {ref: WaitForSeconds, alias: RegraspSettle, static_args: {seconds: 0.1}}
+
   - ref: LiftOff
+
   - ref: HandOver
+
   # the giver goes home while the receiver places the block
   - node_type: CompositeNode
     name: Finish
@@ -101,5 +118,7 @@ children:
         dynamic_map: {giver: giver, receiver: receiver, psm1: psm1, psm2: psm2, sim_namespace: sim_namespace, scene_namespace: scene_namespace, scene_id: scene_id, receiver_scene: receiver_scene, peg_pose: peg_pose, over: over}
         branches:
           - ref: GiverReturns
+
           - ref: PlaceOnPeg
+
   - ref: ReturnToStart

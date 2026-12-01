@@ -10,4 +10,5 @@ children:
     alias: AnnounceExchange
     dynamic_map: {robot: receiver, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {subtask: "${prompts.exchange}"}
+
   - {ref: MoveToCartesianPose, alias: ToExchange, dynamic_map: {robot: receiver, target_pose: standby}, static_args: {speed: 0.2, cartesian: true, perturb: true}}

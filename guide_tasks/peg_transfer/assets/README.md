@@ -3,6 +3,21 @@
 - `dvrk/`, `dvrk_model/`, `surrol/`: sources and licences, see [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 - `peg_transfer.usd`: the whole scene (SUJ cart, ECM with stereo cameras and scope light, PSM1, PSM2, peg board,
   6 blocks) as one flattened, self-contained usdc. Generated; do not edit by hand.
+- `pegboardstl.zip`: the lab's board, pegs and block (STL, mm), see [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+- `peg_transfer_openh.usd`: the scene `init.yaml` loads. An overlay that references `./peg_transfer.usd` and
+  swaps in the lab's board, 12 pegs and 3 red + 3 blue blocks, placed and the ECM posed (init.yaml) to match the
+  Open-H PegTransfer views, plus the D435i on the ECM. Generated; do not edit by hand.
+
+## Regenerating `peg_transfer_openh.usd`
+
+```
+cd <guide> && ~/ros2_ws/.venv/bin/python -I guide_tasks/peg_transfer/tools/openh_scene.py
+```
+
+Needs usd-core, trimesh and scipy. The placement (board pose, D435i in the stereo-left frame) comes from a PnP
+fit of board corners in one Open-H RealSense frame and one endoscope frame; the constants at the top of the
+script hold it. The D435i sits 4 cm above the fitted pose so it clears the sim ECM shell
+(`test/test_scene.py` occlusion test).
 
 ## Regenerating `peg_transfer.usd`
 

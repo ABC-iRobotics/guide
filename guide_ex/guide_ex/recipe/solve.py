@@ -287,10 +287,11 @@ def planned_misses(v, slots, rng) -> tuple[dict, list[str]]:
     return miss, chosen
 
 
-def without_recoveries(node, keep=("Contact",)):
+def without_recoveries(node, keep=("Contact", "ByJoints")):
     """Drop every recovery (recover item) in the tree but those whose node name ends in one of `keep` (a
-    descent stalled on contact a millimetre short closes where it stopped: no retry in the data): a failing
-    step then ends the episode. A loop's own passes are not recoveries and stay."""
+    descent stalled on contact a millimetre short closes where it stopped; a pose move the IK refused before
+    moving goes by joints instead: no retry in the data either): a failing step then ends the episode. A
+    loop's own passes are not recoveries and stay."""
     if getattr(node, "recover", None):
         node.recover = {k: kept for k, items in node.recover.items()
                         if (kept := [r for r in items if r.node.name.endswith(keep)])}

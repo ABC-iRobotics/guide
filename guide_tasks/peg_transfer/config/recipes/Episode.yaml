@@ -22,20 +22,28 @@ children:
     when: "${oc.select:episode.fresh,true}"  # setup: skipped on a mid-task takeover (solve.takeover)
     dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id}
     static_args: {task: "${plan.tasks[0]}", subtask: "${prompts.first}"}
+
   # The camera's pose jitter: a joint target drawn per episode (solve_task.ecm_hold).
   - ref: MoveToJointConfiguration
     alias: HoldCamera
     when: "${oc.select:episode.fresh,true}"
     dynamic_map: {robot: ecm}
     static_args: {target_configuration: "${camera.hold}", speed: 0.2}
+
   # Both PSMs home (init.yaml: tool down over the board, in view), unrecorded: a failed attempt
   # leaves its arms where it stopped (Randomize moves
   # only the blocks), and a wrist left at roll 232 deg could not reach the next grasp.
   - {ref: MoveToJointConfiguration, alias: GiverStartsHome, when: "${oc.select:episode.fresh,true}", dynamic_map: {robot: giver}, static_args: {target_configuration: "${psm.home.giver}", speed: 0.2}}
+
   - {ref: MoveToJointConfiguration, alias: ReceiverStartsHome, when: "${oc.select:episode.fresh,true}", dynamic_map: {robot: receiver}, static_args: {target_configuration: "${psm.home.receiver}", speed: 0.2}}
+
   # still before the first frame: the first frame shows both tools at their start, not moving there
   - {ref: WaitForSeconds, alias: StartSettle, static_args: {seconds: 0.5}}
+
   - ref: StartEpisode
+
   - ref: Transfer
+
   - ref: CheckSuccess
+
   - ref: StopEpisode

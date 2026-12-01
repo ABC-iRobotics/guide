@@ -1,7 +1,7 @@
 # peg_transfer randomization in Replicator YAML (guide_core/.../replicator_guide.py,
 # docs/design/replicator-front-end.md). Paths are scene-relative: GUIDE prefixes /Scene_<id>.
 # Positions are local to each prim's parent; /PegTransfer and /PegTransfer/Blocks are identity,
-# so these are scene-frame numbers (davinci_sim: board top z 0.80, centre (0, 0.72)).
+# so these are scene-frame numbers (tools/openh_scene.py: board top z 0.7958, centre (0, 0.813), yaw 103.4).
 #
 # The blocks are NOT placed here: Scene.randomize puts all six on the giver's pegs (drawn in
 # randomize_preprocess, recorded) once the board has moved, reading the pegs' new world poses.
@@ -18,14 +18,14 @@ place:
         modify.pose:
           write_to_usd: true                     # PhysX picks up USD writes, not Fabric
           position:
-            distribution.uniform:                # authored (0, 0.72, 0.789) +- 1 cm in xy
-              lower: [-0.01, 0.71, 0.789]
-              upper: [ 0.01, 0.73, 0.789]
+            distribution.uniform:                # authored (0, 0.813, 0.789) +- 1 cm in xy
+              lower: [-0.01, 0.803, 0.789]
+              upper: [ 0.01, 0.823, 0.789]
               name: board_position
           rotation:
-            distribution.uniform:                # Euler XYZ, degrees: authored 90 +- 5 about z
-              lower: [0, 0, 85]
-              upper: [0, 0, 95]
+            distribution.uniform:                # Euler XYZ, degrees: authored 103.4 +- 5 about z
+              lower: [0, 0, 98.4]
+              upper: [0, 0, 108.4]
               name: board_rotation
       handover:
         get.prims: { path_pattern: '/PegTransfer/handover$' }
@@ -33,9 +33,9 @@ place:
         modify.pose:
           write_to_usd: true
           position:
-            distribution.uniform:                # 4..6 cm above the board top, around its centre
-              lower: [-0.015, 0.71, 0.84]
-              upper: [ 0.015, 0.73, 0.86]
+            distribution.uniform:                # 4.4..6.4 cm above the board top, around its centre
+              lower: [-0.015, 0.803, 0.84]
+              upper: [ 0.015, 0.823, 0.86]
               name: handover_position
           rotation:
             distribution.uniform:                # the wrist roll at the handover, about x

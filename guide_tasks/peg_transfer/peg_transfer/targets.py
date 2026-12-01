@@ -28,21 +28,30 @@ from guide_core.types.geometry import Pose
 from guide_ex.core.base_node import BaseNode
 from guide_ex.core.states import DemoStatus, ExecutionResult, Layer
 from guide_ex.recipe import node
-from peg_transfer.scene import BLOCK_HALF_H, PEG_H, SEATED_XY, seated
+from peg_transfer.scene import BLOCK_HALF_H, PEG_H, SEATED_XY, WALLS, seated
 
-# block.obj (SurRoL): corners at 0, +-120 deg (r 9.7 mm), inner hexagon (inradius 4.16 mm), so the
-# walls are thinnest midway between corners, outer face 4.85 mm from the centre.
-WALLS = np.radians([60.0, 180.0, 300.0])  # wall normals, block frame
+# The lab block (assets/pegboardstl.zip): corners at 0, +-120 deg (scene.WALLS: walls midway), hole inradius
+# 3.4 mm (4.5 at its corners), outer faces 5.59-5.75 mm from the centre: a 2.2 mm wall. The jaws (robots/psm USD)
+# pivot 9.3 mm above the tip, each 1.8 mm thick (collider), its inner face on its own axis line: open, they form a
+# V that narrows upward, so the wall's top edge, not the tips, sets how far they must open
+# (solve_task.OPEN_RAD); test_targets checks the clearances.
 WALL_R = 0.0045  # m, block centre to the middle of a wall
-GRIP_DEPTH = 0.004  # m, jaw tip under the face it enters
+GRIP_DEPTH = 0.003  # m, jaw tip under the face it enters (4 mm needed the V too wide for the peg beside it)
 GRIP = np.array([WALL_R, 0.0, BLOCK_HALF_H - GRIP_DEPTH])  # tip from the block centre, tip frame
-APPROACH = 0.015  # m over the grasp before descending to it
+# m over the grasp before descending to it: the jaw tips 4 mm over the peg tops (a fixed 15 mm left them level
+# with the 26.5 mm pegs, where the wrist turned before the descent)
+APPROACH = PEG_H + 0.004 - (2 * BLOCK_HALF_H - GRIP_DEPTH)
 LIFT = PEG_H + 2 * BLOCK_HALF_H  # m straight up: the block's bottom a block height over the peg top
-SEAT_GAP = 0.001  # m left under the block when it is let go: the jaws never press it into the board
-DROP = PEG_H + 0.010  # m from over the peg (the block's bottom 1 cm over its top) down to the seat
-# m from over the peg down until the block's bottom is 1.5 mm onto it: after a miss it lands on the peg top and
-# the jaws push it 1.5 mm, still held (lowering all the way pushed it 8-34 mm up the jaws or out of them)
-TOUCH = DROP - PEG_H + 0.0015
+# m under the placed block's bottom when it is let go: the jaw tips 2 mm over the peg top, the block threaded
+# 10 mm on it, centred (the hole face 1.6 mm off the peg). Carried down to 1 mm over the board, the inner jaw
+# beside the peg and the far hole face 0.32 mm off it, the block caught on the peg and was pushed up out of the
+# jaws (c02: 4 of 24 attempts); let go here it slides down on its own.
+SEAT_GAP = PEG_H + 0.002 - (2 * BLOCK_HALF_H - GRIP_DEPTH)
+DROP = PEG_H + 0.010 - SEAT_GAP  # m from over the peg (the block's bottom 1 cm over its top) down to the seat
+# m from over the peg down until the block's bottom is 3 mm onto it: after a miss it lands on the peg top and
+# the jaws push it 3 mm up the jaws, still held (lowering all the way pushed it 8-34 mm up the jaws or out of them)
+TOUCH = 0.010 + 0.003
+ENTERED = 0.0015  # m the block's bottom must be under the peg top at TOUCH: on the peg, not caught on its top
 # Largest turn of the closing axis off the bend-free one: tool_yaw grows with it and with the bend
 # (IK on robots/psm: 15 deg needs <= 0.35 rad of its 0.52 at the lift height).
 MAX_DEVIATION = np.radians(15.0)
@@ -250,23 +259,31 @@ def handover_poses(block: Pose, held: Pose, marker: Pose, giver_base: Pose, rece
     return best[1], best[2]
 
 
-def receive_pose(block: Pose, toward, base: Pose, up) -> Pose:
+def receive_pose(block: Pose, toward, base: Pose, up, near=None) -> Pose:
     """The receiver's grip of `block` as it sits in the giver's jaws (measured, not as planned): its jaws
     in along the block's axis onto the end face that `toward` (the giver's jaws) points at (level, the
     axis's horizontal part, where that is out of reach), on the wall nearest the top
-    for the least wrist load (receiver base at `base`)."""
+    for the least wrist load (receiver base at `base`). The wrist reaches the grip and APPROACH back
+    along the jaws (ApproachReceive's receive_pre); given the arm's joints `near` (robots/psm order),
+    the grip whose wrist turns least from them, a rad of wrist turn costing a full wrist load: the
+    approach is Cartesian and cannot swap the wrist's branch (c00: the receiver waited on tool roll
+    2.8, every IK of the chosen grip's receive_pre at -1.6 -- the planner refused 9 of 45 failures)."""
     up = _unit(up)
     c, b = block.position.to_numpy(), block.orientation.to_numpy()
     face = b[:, 2] if b[:, 2] @ toward > 0 else -b[:, 2]  # the end face toward the receiver
     level = _unit(face - (face @ up) * up)
+    turn = (lambda q: 0.0) if near is None else (lambda q: np.abs(q - near)[3:].sum())
     tips, cost = [], []
     # along the block's axis; where a block drooping in the giver's jaws puts that out of reach, level
     for f, extra in ((face, 0.0), (level, 0.5)):
         for a in WALLS:
             t = tip_for(c, frame(b @ [np.cos(a), np.sin(a), 0.0], f))
+            rot = t.orientation.to_numpy()
             tips.append(t)
-            cost.append(wrist_load(base, t.position.to_numpy(), t.orientation.to_numpy()) + extra
-                        + VERTICAL_COST * off_up(t.orientation.to_numpy()[:, 0], up))
+            load = wrist_load(base, t.position.to_numpy(), rot)
+            pre = min((pl + turn(q) for pl, q in wrist_ik(base, back_off(t, APPROACH).position.to_numpy(), rot)),
+                      default=np.inf) if np.isfinite(load) else np.inf
+            cost.append(max(load, pre) + extra + VERTICAL_COST * off_up(rot[:, 0], up))
     if not np.isfinite(min(cost)):
         raise ValueError(f"no receiving grip within the PSM's joint limits (the block's axis "
                          f"{np.degrees(axis_deviation(face, toward)):.0f} deg off the giver's jaws)")
@@ -295,11 +312,11 @@ def place_poses(peg: Pose, up, tip: Pose, block: Pose, base: Pose, near=None, ke
     axis = axis if axis @ t[:, 2] >= 0 else -axis  # the block's axis on the shaft's side
     m = R.align_vectors([up], [axis])[0].as_matrix() @ t
     held = (tip.inv() * block).position.to_numpy()  # the block's centre in the tip frame
-    seat = p + up * (SEAT_GAP + BLOCK_HALF_H - PEG_H / 2)
+    centre = p + up * (SEAT_GAP + BLOCK_HALF_H - PEG_H / 2)
 
     def poses(rot):
         at = lambda c: Pose.from_numpy(c - rot @ held, R.from_matrix(rot))
-        return at(seat + up * DROP), at(seat)
+        return at(centre + up * DROP), at(centre)
     if keep:
         return poses(t)
 
@@ -394,18 +411,20 @@ class HandoverPoses(BaseNode):
 class ReceivePoses(BaseNode):
     """The receiver's grip (receive_pose) of the block held out at the marker, from the block and the
     giver's tip as the receiver measures them (its base frame): `receive` and `receive_pre` (APPROACH
-    back along its jaws)."""
+    back along its jaws), on the wrist branch nearest the receiver's (`robot`) joints now."""
 
     level = Layer.UTILITY
 
     def __init__(self, alias=None, dynamic_map=None, static_args=None, output_map=None):
         super().__init__("ReceivePoses", alias, dynamic_map, static_args, output_map)
 
-    def run(self, block: Pose, giver_tip: Pose, scene: Pose) -> ExecutionResult:
+    def run(self, block: Pose, giver_tip: Pose, scene: Pose, robot) -> ExecutionResult:
         if not holds(giver_tip, block):  # dropped, or left on its peg: no grip to plan from
             raise ValueError(f"the block is not in the giver's jaws "
                              f"({np.linalg.norm(block.position.to_numpy() - giver_tip.position.to_numpy()) * 1e3:.0f} mm from its tip)")
-        receive = receive_pose(block, -giver_tip.orientation.to_numpy()[:, 2], Pose(), up_of(scene))
+        now = arm_joints(robot)
+        near = np.array([now[f"{j}.pos"] for j in _model().arm_joints])
+        receive = receive_pose(block, -giver_tip.orientation.to_numpy()[:, 2], Pose(), up_of(scene), near)
         return ExecutionResult(status=DemoStatus.PERFECT, outputs={"receive": receive, "receive_pre": back_off(receive, APPROACH)})
 
 
@@ -444,7 +463,8 @@ class JointsFor(BaseNode):
 @node()
 class IsSeated(BaseNode):
     """Fails (NotSeated) unless the block sits down on the peg (scene.seated, the success check's), held or not.
-    `entering`: only that the block's axis is on the peg's (it went onto the peg, not onto its top)."""
+    `entering`: only that it went onto the peg, not onto its top: its axis on the peg's, its bottom ENTERED under
+    the peg top (on the top, its rim within SEATED_XY of the axis, it passed the axis test alone: c02)."""
 
     level = Layer.UTILITY
 
@@ -453,8 +473,9 @@ class IsSeated(BaseNode):
 
     def run(self, block: Pose, peg: Pose, scene: Pose, entering: bool = False) -> ExecutionResult:
         b, p = _in_scene(scene, block), _in_scene(scene, peg)
-        off = np.hypot(*(b.position.to_numpy() - p.position.to_numpy())[:2])
-        if not (off <= SEATED_XY if entering else seated(b, p)):
+        d = b.position.to_numpy() - p.position.to_numpy()
+        on = np.hypot(*d[:2]) <= SEATED_XY and d[2] - BLOCK_HALF_H <= PEG_H / 2 - ENTERED
+        if not (on if entering else seated(b, p)):
             return ExecutionResult(status=DemoStatus.FAILURE, error_message="NotSeated: the block is not down on the peg")
         return ExecutionResult(status=DemoStatus.PERFECT)
 

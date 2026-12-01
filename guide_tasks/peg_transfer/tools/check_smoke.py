@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from peg_transfer.scene import IMAGE_SIDE
+from peg_transfer.scene import IMAGE_SIDE, PEG_NAMES
 from guide_ex.recipe.solve import SEED_BLOCK
 from peg_transfer.solve_task import SUBTASKS
 
@@ -80,19 +80,22 @@ def main():
                    or k.endswith("jaw.pos") and unit.get(k) != "rad"]
             if bad:
                 ok, why = False, why + [f"{key} units {bad}"]
-        cams = {k: f.get(f"observation.images.{k}", {}).get("shape") for k in ("left", "right")}
-        if info["fps"] != 20 or any(s != [480, 720, 3] for s in cams.values()):
-            ok, why = False, why + [f"fps {info['fps']} cameras {cams}"]
-    gates["2 features/units/fps/cameras"] = (ok and bool(infos), "; ".join(why) or "T9 order, m/rad, 20 fps, 720x480")
+        want = {k: [guide["config"]["cameras"][c]["height"], guide["config"]["cameras"][c]["width"], 3]
+                for k, c in (next(iter(e.items())) for e in ds["images"])}
+        cams = {k: f.get(f"observation.images.{k}", {}).get("shape") for k in want}
+        if info["fps"] != ds["fps"] or cams != want:
+            ok, why = False, why + [f"fps {info['fps']} cameras {cams}, init.yaml {ds['fps']} {want}"]
+    gates["2 features/units/fps/cameras"] = (ok and bool(infos), "; ".join(why) or "T9 order, m/rad, fps and cameras as init.yaml")
 
-    # 3. language on every frame; the task names the plan's colour and sides
+    # 3. language on every frame; the task names the plan's colour, pegs and sides
     ok, why, timelines = True, [], []
     for ep, prov in zip(episodes, saved):
         rows = list(ep["language_persistent"].iloc[0]) if "language_persistent" in ep else []
         ts = ep["timestamp"].to_numpy()
         missing = sum(not (active(rows, "procedure", t) and active(rows, "subtask", t)) for t in ts)
-        want = (f"Move the {prov['colour']} block from the {IMAGE_SIDE[prov['giver']]} to the "
-                f"{IMAGE_SIDE['psm1' if prov['giver'] == 'psm2' else 'psm2']} side.")
+        src, dst = (PEG_NAMES[int(prov[k].rsplit("_", 1)[1])] for k in ("source_peg", "target_peg"))
+        want = (f"Move the {prov['name'].split('_')[0]} block from the {src} peg on the {IMAGE_SIDE[prov['giver']]} "
+                f"to the {dst} peg on the {IMAGE_SIDE['psm1' if prov['giver'] == 'psm2' else 'psm2']}.")
         tasks = set(ep["task"])
         # a parallel block's subtask names both arms, image right (psm1) first: never half of it
         half = [r["content"] for r in rows if r["style"] == "subtask" and ": " in r["content"]
@@ -131,7 +134,7 @@ def main():
 
     # 6. both directions twice; episodes <= 90 s
     dirs = collections.Counter(p["giver"] for p in saved)
-    longest = max((len(ep) / 20.0 for ep in episodes), default=math.inf)
+    longest = max((len(ep) / float(infos[0][0]["fps"]) for ep in episodes), default=math.inf)
     gates["6 directions + length"] = (min(dirs.get("psm1", 0), dirs.get("psm2", 0)) >= 2 and longest <= 90.0,
                                       f"givers {dict(dirs)}, longest {longest:.1f} s")
 
