@@ -5,7 +5,7 @@
 > generic solver runs it, and the recipe editor. Up: [GUIDE-EX README](../../README.md). Across:
 > [core](../core/readme.md), [steps](../steps/readme.md), [sequences](../sequences/readme.md),
 > [subtasks](../subtasks/readme.md), [tasks](../tasks/readme.md), [utility](../utility/readme.md),
-> [catalogue](../CATALOGUE.md).
+> [node catalogue](../CATALOGUE.md), [recipe catalogue](CATALOGUE.md).
 
 ## Modules
 
@@ -17,7 +17,7 @@
 | `solve.py` | `main`, `serve`, `build_tree`, `solve_episode`, ... | run a task's `Episode.yaml` on its scene |
 | `catalogue.py` | `write`, `render`, `entries` | generates `CATALOGUE.md` and `catalogue.json` |
 | `editor.py` | `Editor`, `main` | tkinter recipe editor |
-| `__main__.py` | | `python -m guide_ex.recipe catalogue` or `edit` |
+| `__main__.py` | | the `python -m guide_ex.recipe` subcommands ([recipe catalogue](CATALOGUE.md#command-line-entry-points)) |
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ and `node_type` is given.
 | Key | On | Meaning |
 |---|---|---|
 | `ref` | any | name of a leaf class or a recipe (its file stem) |
-| `node_type` | composite | `CompositeNode`, `RecoveryNode` or `ParallelExecuter` |
+| `node_type` | composite | one of the [composite kinds](CATALOGUE.md#composite-kinds) |
 | `name` | composite | required; the node's name |
 | `alias` | any | the node's name in the tree and in override paths (default: class or recipe name) |
 | `level` | composite | one of `UTILITY`, `PHYSICAL_PROCESS`, `PRIMITIVE`, `STEP`, `SEQUENCE`, `SUBTASK`, `TASK`, `PROCEDURE`, `SERVICE`; a leaf may restate its class's level, nothing else |
@@ -75,9 +75,8 @@ children:
 
 ### Poses in static_args
 
-`values.convert` turns a mapping whose keys are within `{position, orientation}` into a `Pose`;
-`orientation` is exactly one of `{euler: [axes, angle...]}` (radians, e.g. `['xyz', 3.14, 0, 0]`),
-`{quat: [x, y, z, w]}`, `{rotvec: [x, y, z]}`.
+`values.convert` turns a mapping whose keys are within `{position, orientation}` into a `Pose`.
+The orientation forms (`euler`, `quat`, `rotvec`) are in the [recipe catalogue](CATALOGUE.md#pose-orientation-forms).
 
 ### Refs and overrides
 

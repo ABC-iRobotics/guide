@@ -12,6 +12,10 @@ port, kept as history.
 >   source of truth; `pixi install --locked` reproduces it.
 > - The shell here is **zsh**: always source the `.zsh` ROS setup files.
 
+[`scripts/install.sh`](scripts/install.sh) runs §0, §1, §2 (`lr061` optional), §3 (when
+`~/.colcon/defaults.yaml` is missing), the §4 exports (optional, into the shell rc file) and §7
+(optional) interactively; see [scripts/README.md](scripts/README.md#installsh).
+
 ---
 
 ## ⭐ Current setup: Isaac Sim 6.0.1, Python 3.12, ROS 2 Jazzy

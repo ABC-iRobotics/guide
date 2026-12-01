@@ -1,14 +1,16 @@
 # GUIDE Framework
 
-[![Version](https://img.shields.io/github/v/tag/ABC-iRobotics/guide?sort=semver&label=version&color=blue)](https://github.com/ABC-iRobotics/guide/tags)
+[![Version](https://img.shields.io/github/v/tag/ABC-iRobotics/guide?filter=v*&sort=semver&label=version&color=blue)](https://github.com/ABC-iRobotics/guide/tags)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros)](https://docs.ros.org/en/jazzy/)
 [![Isaac Sim 6.0.1](https://img.shields.io/badge/Isaac%20Sim-6.0.1-76B900?logo=nvidia&logoColor=white)](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Control: OSCBF](https://img.shields.io/badge/control-OSCBF-orange)](https://github.com/StanfordASL/oscbf)
 [![MoveIt 2 optional](https://img.shields.io/badge/MoveIt%202-optional-lightgrey)](https://moveit.picknik.ai/main/index.html)
-[![LeRobot dataset v3.0](https://img.shields.io/badge/LeRobot-dataset%20v3.0-FFD21E)](https://github.com/huggingface/lerobot)
-[![DOI](https://img.shields.io/badge/DOI-10.1109%2FSISY67000.2025.11205394-informational)](https://doi.org/10.1109/SISY67000.2025.11205394)
+[![LeRobot 0.7.0, dataset v3.0](https://img.shields.io/badge/LeRobot-0.7.0%20%C2%B7%20dataset%20v3.0-FFD21E)](https://github.com/huggingface/lerobot)
+[![pixi](https://img.shields.io/badge/env-pixi-yellow?logo=prefix&logoColor=white)](https://pixi.sh/)
+[![GUIDE paper DOI](https://img.shields.io/badge/GUIDE%20DOI-10.1109%2FSISY67000.2025.11205394-informational)](https://doi.org/10.1109/SISY67000.2025.11205394)
+[![GUIDE-EX paper DOI](https://img.shields.io/badge/GUIDE--EX%20DOI-10.1109%2FSISY71351.2026.11738457-informational)](https://doi.org/10.1109/SISY71351.2026.11738457)
 ![repo size](https://img.shields.io/github/repo-size/ABC-iRobotics/guide)
 ![GitHub Repo stars](https://img.shields.io/github/stars/ABC-iRobotics/guide)
 ![GitHub forks](https://img.shields.io/github/forks/ABC-iRobotics/guide)
@@ -49,6 +51,25 @@ What comes out of the box:
 - several scenes in one simulator, each generating its own dataset;
 - the end-effector pose recorded relative to the robot's base, so data from any scene lines up.
 
+## Contents
+
+- [Repository Structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Branches](#branches)
+- [Usage](#usage)
+- [Docker](#docker)
+- [Writing a task](#writing-a-task)
+  - [Zoned randomization](#zoned-randomization)
+- [Recorded data](#recorded-data)
+  - [Dataset metadata](#dataset-metadata)
+- [Troubleshooting](#troubleshooting)
+- [Known gaps](#known-gaps)
+- [Author](#author)
+- [Citation (BibTeX)](#citation-bibtex)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
+
 ## Repository Structure
 This repository contains the full GUIDE framework and serves as the main entry point. Each
 part has its own README:
@@ -76,7 +97,7 @@ guide/
 | `guide_motion` | plain-Python motion layer: targets, Pink IK planner, OSCBF control, robot descriptions; `external/oscbf` is the OSCBF submodule | [guide_motion/README.md](guide_motion/README.md) |
 | `guide_tasks` | the tasks: `block_bin`, `cube_stack` here; `peg_transfer` and `libero` on their task branches | [guide_tasks/README.md](guide_tasks/README.md) |
 | `docker` | container image, runner, mock simulator | [docker/README.md](docker/README.md) |
-| `scripts` | `slice_joint_space.py` | [scripts/README.md](scripts/README.md) |
+| `scripts` | `install.sh`, `slice_joint_space.py` | [scripts/README.md](scripts/README.md) |
 | `docs` | design notes, task-authoring pages, troubleshooting | [docs/README.md](docs/README.md) |
 
 - `modules/` holds the git submodules `pymoveit2`, `irob_lerobot_ros` and `irob_franka_ros2`
@@ -86,6 +107,22 @@ guide/
 - Two companion packages are kept outside this repository: `block_bin_eval` (policy
   evaluation for `block_bin`) and `guide_dataset_tools` (building, merging and inspecting
   LeRobot datasets).
+
+Lists of things to choose from live in catalogues next to the README that uses them:
+
+| Catalogue | Lists |
+|---|---|
+| [guide_msgs/CATALOGUE.md](guide_msgs/CATALOGUE.md) | every message and service, with fields |
+| [guide_core/CATALOGUE.md](guide_core/CATALOGUE.md) | the simulator's services, topics and scripts |
+| [guide_core/.../ros/CATALOGUE.md](guide_core/guide_core/ros/CATALOGUE.md) | each service and the callback that serves it |
+| [guide_core/.../commands/CATALOGUE.md](guide_core/guide_core/core/commands/CATALOGUE.md) | every Isaac-side command (`call`, instruction files) |
+| [guide_ex/guide_ex/CATALOGUE.md](guide_ex/guide_ex/CATALOGUE.md) | every GUIDE-EX leaf and library recipe, with inputs and outputs (generated) |
+| [guide_ex/.../core/CATALOGUE.md](guide_ex/guide_ex/core/CATALOGUE.md) | composite kinds, modes, states and events |
+| [guide_ex/.../recipe/CATALOGUE.md](guide_ex/guide_ex/recipe/CATALOGUE.md) | recipe CLI commands, recover triggers, node types, pose forms |
+| [guide_motion/CATALOGUE.md](guide_motion/CATALOGUE.md) | planner goal modes and controller modes |
+| [guide_motion/.../robots/CATALOGUE.md](guide_motion/guide_motion/robots/CATALOGUE.md) | robot profiles (`fr3`, `panda`) |
+| [guide_tasks/CATALOGUE.md](guide_tasks/CATALOGUE.md) | the tasks and the branches they live on |
+| [guide_tasks/block_bin/CATALOGUE.md](guide_tasks/block_bin/CATALOGUE.md) | block_bin's recipes and variants |
 
 ## Prerequisites
 
@@ -123,6 +160,13 @@ export PATH="$HOME/.pixi/bin:$PATH"    # the installer puts pixi on the PATH of 
 ## Installation
 
 The short version; [INSTALLATION.md](INSTALLATION.md) has the reasons behind each step.
+
+> **Guided install.** After step 1 has cloned GUIDE, [`scripts/install.sh`](scripts/install.sh)
+> runs the [Prerequisites](#prerequisites) and steps 1-4 for the user. It asks about the optional
+> parts once, at the start: the system packages (sudo), the `lr061` environment,
+> `~/.colcon/defaults.yaml`, the Cyclone DDS settings in the shell rc file, and a test run. It
+> then shows each step with an elapsed-time counter, skips work that is already done, and logs to
+> `~/ros2_ws/log/guide_install_*.log`. `-y` takes the defaults; `--dry-run` prints the plan.
 
 **1. Create the workspace and clone the packages** into `src/`:
 ```bash
@@ -594,11 +638,28 @@ which the injection does not reach.
   address={Subotica, Serbia},
   doi={10.1109/SISY67000.2025.11205394}
 }
+
+@INPROCEEDINGS{MakanyGalambos2026a,
+  author={Makány, András and Galambos, Péter},
+  booktitle={2026 IEEE 24th International Symposium on Intelligent Systems and Informatics (SISY)}, 
+  title={GUIDE-EX: A Declarative Execution Architecture for Hierarchical Robotic Task Execution}, 
+  year={2026},
+  month={sep},
+  pages={177--182},
+  address={Pula, Croatia},
+  doi={10.1109/SISY71351.2026.11738457}
+}
 ```
 
 ## Acknowledgements
 
-Program of the Ministry for Culture and Innovation from the source of the National Research, Development and Innovation Fund.Project 2024-1.2.3-HU-RIZONT-00069 has been implemented with support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development, and Innovation Fund, financed under the 2024-1.2.3-HU-RIZONT funding scheme.
+- Project no. 2024-1.2.3-HU-RIZONT-00069 has been implemented with the support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development and Innovation Fund, financed under the 2024-1.2.3-HU-RIZONT funding scheme.
+
+- Supported by the 2024-2.1.1 University Research Scholarship Program of the Ministry for Culture and Innovation from the source of the National Research, Development and Innovation Fund.
+
+- Project no. 2025-2.1.1-EKÖP-2025-00019-M-170 has been implemented with the support provided by the Ministry of Culture and Innovation of Hungary from the National Research, Development and Innovation Fund, financed under the 2025-2.1.1-EKÖP University Research Scholarship Programme (EKÖP) funding scheme.
+
+- Project no. 2026-2.1.1-EKÖP-2026-00012-D-393 has been implemented with the support provided by the Ministry of Science and Technology of Hungary from the National Research, Development and Innovation Fund, financed under the 2026-2.1.1-EKÖP-2026-00012 University Research Scholarship Programme (EKÖP) funding scheme.
 
 ## License
 

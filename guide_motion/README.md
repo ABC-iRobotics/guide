@@ -80,17 +80,13 @@ The third-party code is never edited here. See the upstream README for OSCBF its
 
 `plan(model, goal, q, speed=SPEED/MAX_SPEED, route=None, v0=0.0, stop=True)` returns `Target`s 50 ms apart (`DT`), the last one the goal.
 
-| Goal mode | Result |
-|---|---|
-| `POSE` | Straight line (slerp for orientation), each waypoint tracked by Pink IK under the URDF joint limits. Each target carries its IK configuration in `joints`. With `route`, the target follows the `noise.Route` and carries its clean point in `clean`. |
-| `JOINTS` | Joint-space interpolation. Raises `PlanningError` outside the URDF limits. |
-| `TWIST` | Returned unchanged as `[goal]`. |
+The result per goal mode (`POSE`, `JOINTS`, `TWIST`) is in [CATALOGUE.md](CATALOGUE.md#target-and-goal-modes).
 
 `speed` is GUIDE-EX's value in (0, 1]; cruise speed is `speed * MAX_SPEED` (0.5 m/s). Arrival decays as `v_max (1 - e^(-d/lam))`, the start ramps mirrored, both capped by the URDF velocity and XRDF acceleration limits. Non-finite input raises `PlanningError`; `speed <= 0` raises `ValueError`. Other constants: `V_FLOOR` 5 mm/s, `POS_TOL` 1 mm, `ROT_TOL` 0.5 deg, `EXTRA_STEPS` 20.
 
 ### Controller
 
-`Controller(model, mode="torque", gains=None, barriers=None, q_rest=None, obstacle_boxes=0)`; `mode` is `"torque"` or `"velocity"`. Gains merge as `GAINS[mode]`, then `model.gains[mode]` (from `description.json`), then the `gains` argument. Barriers merge the same way over `BARRIERS`.
+`Controller(model, mode="torque", gains=None, barriers=None, q_rest=None, obstacle_boxes=0)`; `mode` is `"torque"` or `"velocity"` ([CATALOGUE.md](CATALOGUE.md#controller-modes)). Gains merge as `GAINS[mode]`, then `model.gains[mode]` (from `description.json`), then the `gains` argument. Barriers merge the same way over `BARRIERS`.
 
 | Method | Contract |
 |---|---|

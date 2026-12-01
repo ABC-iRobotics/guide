@@ -21,7 +21,7 @@ python -m guide_core.tools.arrangement <dataset_dir> <episode_index> <out.yaml>
 ```
 
 Put `<out.yaml>` in the task's `config/arrangements/`, then call `Randomize` with `arrangement: <its stem>`
-(see the [Randomize service](../../README.md#services)). `SceneOrchestrator.arrangement_values` reads that file
+(see the [Randomize service](../../CATALOGUE.md#services)). `SceneOrchestrator.arrangement_values` reads that file
 and `replicator_guide.pinning` pins the named distributions. An arrangement fixes the layout, so it excludes
 `zone` and `zones`.
 

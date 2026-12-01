@@ -1,7 +1,7 @@
 # guide_tasks
 
-> **Scope** - *For task users and task authors.* Which tasks GUIDE ships and on which branch each
-> lives, what a task package contains and how to add one. Source of truth: the packages under
+> **Scope** - *For task users and task authors.* Where the task list is, what a task package contains and
+> how to add one. Source of truth: the packages under
 > `guide_tasks/` and, for tasks on other branches, the branches linked below.
 
 A task is an ordinary ROS 2 package: a scene (USD, a `Scene` class, four YAML files) and a
@@ -10,18 +10,10 @@ loads the scene into Isaac Sim; the solver answers `generate_demonstration`.
 
 ## Task index
 
-Branch rules: see *Branches* in the [root README](../README.md#branches). A task merges into
-`dev` after it has produced a dataset of at least 100 episodes; its version is tagged
-`<task>/vX.Y.Z` on its branch.
-
-| Task | Robot | What | Where |
-|---|---|---|---|
-| [`block_bin`](block_bin/README.md) | Franka FR3 | put a block in a bin | `dev` (this tree) |
-| [`cube_stack`](cube_stack/README.md) | Franka FR3 | stack four cubes in a drawn order, with procedure, task and subtask prompts | `dev` (this tree); developed on [`task/cube_stack`](https://github.com/ABC-iRobotics/guide/tree/task/cube_stack/guide_tasks/cube_stack) |
-| `peg_transfer` | dVRK (da Vinci) | peg transfer | branch [`task/peg_transfer`](https://github.com/ABC-iRobotics/guide/tree/task/peg_transfer/guide_tasks/peg_transfer) |
-| `libero` | Franka FR3 | LIBERO suites in Isaac | branch [`task/libero`](https://github.com/ABC-iRobotics/guide/tree/task/libero/guide_tasks/libero) |
-
-`peg_transfer` and `libero` are not in this tree; check out their branch to run them.
+The tasks, their robots and branches are listed in the [task catalogue](CATALOGUE.md). Branch
+rules: see *Branches* in the [root README](../README.md#branches). A task merges into `dev` after
+it has produced a dataset of at least 100 episodes; its version is tagged `<task>/vX.Y.Z` on its
+branch.
 
 ## What a task package contains
 
@@ -76,4 +68,5 @@ Full walk-through: [Writing and running a task](../docs/block_bin/block_bin.md).
 ## Known gaps
 
 - Only `block_bin` and `cube_stack` are present on this branch; `peg_transfer` and `libero`
-  have no README linked from here because they are not in this tree.
+  have no README linked from here because they are not in this tree
+  ([catalogue](CATALOGUE.md)).

@@ -5,6 +5,7 @@
 > reference of the shared formats is in [`docs/block_bin/init.md`](../../docs/block_bin/init.md)
 > and [`docs/block_bin/instructions.md`](../../docs/block_bin/instructions.md); how to write a
 > task of one's own is in [`docs/block_bin/block_bin.md`](../../docs/block_bin/block_bin.md).
+> The recipes and variants are in the [catalogue](CATALOGUE.md).
 
 GUIDE demonstration task: **put a block in a bin**. Each episode draws one of four blocks (red,
 yellow, green, blue) and a side (left, right); the task is `Put the <colour> block in the <side>
@@ -19,7 +20,7 @@ it into that bin, moved by the OSCBF controller.
 | `block_bin/solve_task.py` | Hooks for the shared solver `guide_ex.recipe.solve` (it runs the episodes, the CLI and `generate_demonstration`): `slots` (where a planned miss lands), `values` (the recipe values: gripper joint, home, the camera transition's hold, the misses) and `context` (block, bin, rest pose). |
 | `config/recipes/Episode.yaml` | The tree: guide_ex's `PickAndPlace` with overrides: a 28 cm lift in `Pick`, a -90 degree regrasp turn in `PickRecovery`, and `ClearanceTargetPose` as `GetTargetPose` (also inside `PickRecovery`). |
 | `config/recipes/ClearanceTargetPose.yaml` | A SEQUENCE: the library's top-down pose with the finger axis chosen for the most room to the other blocks. |
-| `config/variants/*.yaml` | The `--recipe` names, see [Variants](#variants). |
+| `config/variants/*.yaml` | The `--recipe` names, see [Variants](#variants) and the [catalogue](CATALOGUE.md). |
 | `config/init.yaml` | USD, robot, cameras, obstacles, dataset features, see [`init.yaml`](#inityaml). |
 | `config/randomize.yaml` | Replicator YAML for the Randomize service, see [`randomize.yaml`](#randomizeyaml). |
 | `config/reset.yaml` | Replicator YAML for the Reset service, see [`reset.yaml`](#resetyaml). |
@@ -78,12 +79,8 @@ localhost config when it is unset.
 
 ## Variants
 
-| Name | What it does |
-|---|---|
-| `flawless` | no planned misses; a failing step discards the episode (recoveries stripped, Contact closes kept) |
-| `light_fail` | one planned miss: the pre-grasp hover beside the block (`pick_aim`, 1-2.5 cm in x/y); the descent corrects it |
-| `retry` | one planned miss: the grasp beside the block along the fingers' free axis (`air_grasp`, 4.5-6 cm); the hand closes on air and `PickRecovery` retries |
-| `retry_mixed` | 1 or 2 misses (60 / 40 %) from `pick_aim` and `air_grasp` |
+The `--recipe` names are listed in the [catalogue](CATALOGUE.md#variants), with the recipes in
+[Recipes](CATALOGUE.md#recipes).
 
 ## Config reference
 

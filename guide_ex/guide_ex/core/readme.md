@@ -10,7 +10,7 @@
 
 | File | Symbols | Role |
 |---|---|---|
-| `states.py` | `Layer`, `DemoStatus`, `ExecutionMode`, `ExecutionResult` | `Layer` is an `IntEnum`, `UTILITY` (-1), `PHYSICAL_PROCESS` (0) up to `SERVICE` (7); `DemoStatus` is `PERFECT`, `RECOVERY`, `FAILURE`; `ExecutionMode` is `normal`, `condition`, `loop`; `ExecutionResult(status, error_message, outputs)` |
+| `states.py` | `Layer`, `DemoStatus`, `ExecutionMode`, `ExecutionResult` | enums in the [core catalogue](CATALOGUE.md#enums); `ExecutionResult(status, error_message, outputs)` |
 | `base_node.py` | `BaseNode`, `BRANCH` | `execute(context)` maps inputs (`dynamic_map`, `static_args`), claims robots inside a parallel branch, calls `run(**inputs)`, maps outputs (`output_map`); a UTILITY node returns only the outputs `output_map` names, others rename and keep the rest |
 | `composite_node.py` | `CompositeNode`, `RecoveryNode`, `Recover`, `ranked`, `is_subtask`, `HandBack`, `HandBackAfter`, `hand_back` | children in `normal`, `condition` or `loop` mode; recovery; level checks; policy takeover |
 | `events.py` | `sink`, `path`, `emit`, `where` | events a running tree reports; `sink` is set by the runner |
@@ -31,13 +31,8 @@ not be above it. `ranked` returns the node itself, or for a UTILITY node the nod
 
 ## Modes
 
-| Mode | After the children |
-|---|---|
-| `normal` | PERFECT |
-| `condition` | evaluate `condition_expr` over the context, run `true_branch` or `false_branch` if given; a branch that does not end PERFECT fails the composite; no `condition_expr` is FAILURE |
-| `loop` | stop PERFECT when `condition_expr` holds; else repeat, FAILURE at `max_loops` passes |
-
-Conditions are `eval`ed with no builtins over the context plus `_iteration`.
+A `CompositeNode` runs in `normal`, `condition` or `loop` mode; what each does after the children
+is in the [core catalogue](CATALOGUE.md#modes).
 
 ## Recover items
 
@@ -53,13 +48,7 @@ continues at `resume_target`. A `resume_target` that is no child ends the run in
 composite chain being executed; `CompositeNode.execute` pushes its name, and parallel branches
 inherit the parent's chain. `where(*names)` joins the chain and names with `:`.
 
-| Event | Emitted by |
-|---|---|
-| `fail:<path>`, `post:<path>` | `CompositeNode.run`, when a recover item triggers |
-| `recover:<path>` | `CompositeNode.run`, after the recovery node succeeded |
-| `miss:<path>[:<key>]` | `utility.pose.MissPose` |
-
-`solve.recorded_events` sends each to the recorder, which stamps it on the next frame as the
+The event kinds are listed in the [core catalogue](CATALOGUE.md#events). `solve.recorded_events` sends each to the recorder, which stamps it on the next frame as the
 `event` language style and lists it in `meta/guide_episodes.jsonl`.
 
 ## Takeover

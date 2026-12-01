@@ -1,7 +1,7 @@
 # guide_core.core
 
 > **Scope.** For GUIDE developers changing the Isaac runtime, the command registry or the recorder process.
-> Task authors do not call into this package; they use the [ROS services](../../README.md#services).
+> Task authors do not call into this package; they use the [ROS services](../../CATALOGUE.md#services).
 
 The Isaac Sim side of the node: a facade (`GUIDESimulator`), the single-threaded runtime that owns Isaac
 (`IsaacSimRuntime`), the registry that binds `_cmd_*` functions onto it, and the manager of the recorder
@@ -15,7 +15,7 @@ process.
 | `runtime.py` | `IsaacSimRuntime`, `Command`, `import_and_bind` | Singleton. Starts `SimulationApp`, enables extensions, creates the `World`, runs the frame loop and executes queued commands. |
 | `_registry.py` | `attach_cmd_functions` | Binds every function of every `commands/_cmd*.py` module onto the runtime instance. |
 | `recorder_manager.py` | `RecorderServer`, `RecorderBaseManager`, `RecorderManagerSingleton` | A `multiprocessing` manager that hosts one `SceneRecorder` thread per scene in a separate process. |
-| `commands/` | `_cmd_*` modules, below | The Isaac-touching operations; full catalogue in [commands/README.md](commands/README.md). |
+| `commands/` | `_cmd_*` modules, below | The Isaac-touching operations; full catalogue in [commands/CATALOGUE.md](commands/CATALOGUE.md). |
 
 ## Threading model
 
@@ -52,16 +52,7 @@ the table in the [package README](../../README.md#config).
 same name. `call("x")` finds `_cmd_x`. Names starting with `_` or `__` (helpers) are bound too. A failing
 module import is printed and skipped.
 
-Every command with its arguments, return value, required state and caller: [commands/README.md](commands/README.md).
-
-| Module | Commands |
-|---|---|
-| `_cmd_stage.py` | `_cmd_clear_world`, `_cmd_add_scene`, `_cmd_start`, `_cmd_pause`, `_cmd_stop`, `_cmd_shutdown`, `_cmd_add_physics_callback` |
-| `_cmd_simulator.py` | `_cmd_register_scene`, `_cmd_randomize_scene`, `_cmd_reset_scene`, `_cmd_is_success`; helper `_attach_oscbf` |
-| `_cmd_robot.py` | `_cmd_create_clock`, `_cmd_create_robot_control`, `_cmd_create_camera`, `_cmd_create_tf_graph`, `_cmd_set_joint` |
-| `_cmd_prims.py` | prim create/delete, attribute get/set, visibility, world and local poses, scales, linear and angular velocities, force, masses, rigid-body and gravity switches (`_cmd_get_world_poses`, `_cmd_set_world_poses`, ...) |
-| `_cmd_clash.py` | `_cmd_get_scope`, `_cmd_set_scope`, `_cmd_check_bounding_box_collision`, `_cmd_is_prim_clashing`, `_cmd_is_prim_contained` |
-| `_cmd_predicates.py` | `_cmd_on`, `_cmd_on_region`, `_cmd_in_region`, `_cmd_joint_above`, `_cmd_joint_below` (success instructions; maths in [`scene.predicates`](../scene/README.md)) |
+Every command with its arguments, return value, required state and caller: [commands/CATALOGUE.md](commands/CATALOGUE.md).
 
 Instruction files (`reset.yaml`, `randomize.yaml`, `success.yaml`) are lists of `{cmd, args, kwargs}`;
 `_execute_instruction_directly` runs each as `_cmd_<cmd>` inline on the loop thread, and the cmd `sync`

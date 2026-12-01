@@ -26,6 +26,7 @@ repeat it.
 | `guide_ex/tasks` | TASK recipes | [tasks](guide_ex/tasks/readme.md) |
 | `guide_ex/utility` | UTILITY leaves and recipes | [utility](guide_ex/utility/readme.md) |
 | `guide_ex/CATALOGUE.md` | generated list of every leaf and library recipe | [CATALOGUE.md](guide_ex/CATALOGUE.md) |
+| `guide_ex/core/CATALOGUE.md`, `guide_ex/recipe/CATALOGUE.md` | hand-written: composite kinds, modes, enums, events; CLI, recover triggers | [core](guide_ex/core/CATALOGUE.md), [recipe](guide_ex/recipe/CATALOGUE.md) |
 | `test` | pytest suite | below |
 
 ## Layers
@@ -54,6 +55,8 @@ Node kinds:
 - `RecoveryNode`: a composite named in a child's `recover:` item; resumes its parent at
   `resume_target`.
 - `ParallelExecuter`: runs `branches` at once, one thread each ([core](guide_ex/core/readme.md)).
+
+The composite modes, enum values and event kinds are in the [core catalogue](guide_ex/core/CATALOGUE.md).
 
 ### Hierarchy rule
 
@@ -102,7 +105,7 @@ overrides:
 ```
 
 Before adding a node or recipe, run the reuse gate (parametrise an existing node, then compose
-existing ones, then design a generic one); the catalogue lists what exists.
+existing ones, then design a generic one); the [catalogue](guide_ex/CATALOGUE.md) lists what exists.
 
 ## Node lifecycle and recovery
 
@@ -136,13 +139,7 @@ children:
       - {post: grasp_success, node: {ref: RegraspTurned, alias: PickRecovery}}
 ```
 
-| Key | Meaning |
-|---|---|
-| `fail: any` | any FAILURE result |
-| `fail: "<text>"` | FAILURE whose `error_message` contains the text |
-| `post: "<expr>"` | child ended PERFECT and the Python expression over the parent's context is false |
-| `guard` | reserved; the loader refuses it |
-| `node` | a `RecoveryNode`; measures what it needs itself, the failed child hands it nothing |
+The triggers (`fail: any`, `fail: "<text>"`, `post: "<expr>"`, the refused `guard`) and the `node` key are listed in the [recipe catalogue](guide_ex/recipe/CATALOGUE.md#recover-triggers).
 
 The first matching item runs. Retries (`max_retries` of its node, default 3) are counted per item
 over the parent's whole run, loop passes included; spent retries end the parent in FAILURE, and a
@@ -190,7 +187,10 @@ pytest test
 - A `loop` composite without `condition_expr`, or whose condition never holds, ends in FAILURE
   after `max_loops` passes.
 - `ParallelExecuter` is built by `node_type: ParallelExecuter`, not `@node`, so
-  [CATALOGUE.md](guide_ex/CATALOGUE.md) does not list it.
+  [CATALOGUE.md](guide_ex/CATALOGUE.md) does not list it; see the
+  [core catalogue](guide_ex/core/CATALOGUE.md#composite-kinds).
+- CATALOGUE.md does not show recipe static_args defaults (catalogue.py); they are in the recipe
+  YAML files under `guide_ex/guide_ex/<level folder>/`.
 - `NodeException` has no docstring and takes `**kwargs`, so the loader's input check skips it and
   the catalogue shows an empty description.
 - The package declares `console_scripts: []`; the solver and editor run as modules.

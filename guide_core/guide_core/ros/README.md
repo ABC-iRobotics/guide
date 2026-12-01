@@ -1,7 +1,7 @@
 # guide_core.ros
 
 > **Scope.** For GUIDE developers changing the ROS 2 surface of the simulator node. The service and topic
-> contract as a task author sees it is in the [package README](../../README.md#services).
+> contract as a task author sees it is in the [package catalogue](../../CATALOGUE.md#services).
 
 The only package that imports `rclpy` for serving. It turns ROS 2 requests into calls on
 [`GUIDESimulator`](../core/README.md) and turns a task path into something the simulator can register.
@@ -37,19 +37,9 @@ Callback groups: `Register` is in a `MutuallyExclusiveCallbackGroup`; every othe
 
 ## Services served
 
-Request and response fields are in the [package README](../../README.md#services). Mapping to the backend:
+Request and response fields are in the [package catalogue](../../CATALOGUE.md#services).
 
-| Service | Callback | Backend call |
-|---|---|---|
-| `Register` | `_register_callback` | `TaskBringup.prepare`, `GUIDESimulator.register_scene`, `motion_hosts`, `play`, `TaskBringup.launch` |
-| `Randomize` | `_randomize_callback` | `GUIDESimulator.randomize_scene` |
-| `Reset` | `_reset_callback` | `GUIDESimulator.reset_scene` |
-| `IsSuccess` | `_is_success_callback` | `GUIDESimulator.is_success` |
-| `PoseRequest` | `_pose_request_callback` | `call("get_world_poses")` |
-| `AttributeRequest` | `_attribute_request_callback` | `call("set_prim_attribute_value")` |
-| `CollisionRequest` | `_collision_request_callback` | `call("check_bounding_box_collision")` |
-| `start_recording`, `stop_recording`, `pause_recording`, `set_prompt`, `finalize_recording` | `_*_callback` | `SceneManager` methods of the same name, plus `wait_*` events |
-| `shutdown` | `_shutdown_callback` | `GUIDEROS2Interface.shutdown` on a thread |
+Callback and backend call per service: [CATALOGUE.md](CATALOGUE.md).
 
 `Register` runs `GUIDESimulator.stop()` before adding a scene and `play()` after, so a registration pauses
 the physics of the other scenes while the stage changes. A robot that OSCBF refuses at registration
