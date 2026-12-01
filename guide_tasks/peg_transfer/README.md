@@ -41,11 +41,7 @@ world at its setup-joint pose, and all run under OSCBF (`oscbf: {mode: torque}`)
 MoveIt in this task (`launch/bringup.launch.py` passes `--controller oscbf` and starts no
 `move_group`). Robot profiles are `guide_motion/guide_motion/robots/psm` and `.../ecm`.
 
-| `init.yaml` key | Profile | Prim path | Joints in `default_joint_states` | Role |
-|---|---|---|---|---|
-| `psm1` | `psm` | `/PSM1/psm` | 6 arm + 2 jaws | giver or receiver; its pegs are 0-5, image right |
-| `psm2` | `psm` | `/PSM2/psm` | 6 arm + 2 jaws | giver or receiver; its pegs are 6-11, image left |
-| `ecm` | `ecm` | `/ECM/ecm` | 4 | holds the camera, no gripper; its joint targets are jittered per episode |
+The three robots (`psm1`, `psm2`, `ecm`) are listed in [CATALOGUE.md](CATALOGUE.md#robots).
 
 Which PSM gives is drawn per episode (`scene.draw_plan`): the recipes address the arms by role
 (`${hand.giver}`, `${hand.receiver}`), never by name. PSM poses are in each arm's own base
@@ -91,7 +87,7 @@ guide_tasks/peg_transfer/
   config/
     init.yaml  randomize.yaml  reset.yaml  success.yaml
     recipes/                      GUIDE-EX recipes, root Episode.yaml
-    variants/                     miss plans: flawless, light_fail, mixed, retry_mixed
+    variants/                     miss plans (see CATALOGUE.md)
   assets/                         scene USDs, sources and licences (see Assets)
   tools/                          export_scene.py, openh_scene.py, check_smoke.py, path_stats.py
   test/                           pytest suite and one hand-run Isaac check
@@ -266,16 +262,8 @@ and `StopEpisode`; the episode is saved only on success. The setup children carr
 skips them. The two parallel blocks run one arm each; their prompts join with the image side of
 the arm (`Right: ... Left: ...`).
 
-Subtask prompts (`solve_task.SUBTASKS`) and recoveries:
-
-| Subtask prompt | Recipe | Recovery (name, retries, resumes at) |
-|---|---|---|
-| `Reach for the block.` / `Move to the exchange point.` | `GiverApproach` / `ReceiverToExchange` | `MoveToGraspContact`: descent stalled on contact, close there (1) |
-| `Pick up the block.` | `PickBlock`, closes and checks `IsHeld`, else `NotHolding` | `Regrasp` (2, `PickBlock`): reopen, rise, back over the block, descend; prompt `Open and grasp it again.` |
-| `Lift it off the peg.` | `LiftOff` | none |
-| `Hand it over.` | `HandOver`: level turn to the marker, receiver takes the block, giver lets go and backs off | `Rereceive` (2, `Receive`): prompt `Open and take it again.`; `ApproachReceiveByJoints`, `MoveToReceiveContact`, `TurnLevelContact`, `GiverBacksOffContact` (1 each) |
-| `Place it on the peg.` | `PlaceOnPeg`: turn down over the peg, touch, `OnPeg` (`IsSeated`) else `NotSeated`, lower, release wide, retreat | `Replace` (2, `TouchPose`): prompt `Lift it and place it again.`; `TurnDownContact`, `LowerContact`, `SeatContact` (1 each) |
-| `Return to start.` | `GiverReturns` / `ReturnToStart` | `ReceiverHomeByJoints` (1): the IK refused the pose from the flipped wrist branch, move home by joints |
+The subtask prompts and their recoveries are listed in
+[CATALOGUE.md](CATALOGUE.md#subtask-prompts-and-recoveries).
 
 The task prompt (the dataset's `task`) is drawn per episode, for example `Move the red block
 from the bottom peg on the right to the top outer peg on the left.`; the procedure prompt is
@@ -301,18 +289,7 @@ retry demonstrations; `guide_ex.recipe.solve.planned_misses` reads it. Keys:
 A planned miss hits a distinct (stage, slot) cell, once; tip frames: x is the jaws' closing
 axis, y along the wall, z up the shaft.
 
-| Variant | Misses per episode (weights) | Stages |
-|---|---|---|
-| `flawless` | none | none; runs without recoveries |
-| `light_fail` | exactly 1 | one stage drawn at random, then its recovery |
-| `mixed` | 0 / 1 / 2 (60 / 30 / 10 %) | distinct stages, each recovered |
-| `retry_mixed` | 1 / 2 (60 / 40 %) | distinct stages, each recovered |
-
-| Stage | `MissPose` target (recipe) | Offset | Result | Recovery |
-|---|---|---|---|---|
-| `grasp` | `grasp` (`GiverApproach`) | `y`, 18-22 mm | the jaws close past the wall's end, on air | `Regrasp` |
-| `handover` | `receive` (`HandOver`) | `y`, 18-22 mm | the receiver closes on air | `Rereceive` |
-| `place` | `place` (`PlaceOnPeg`) | `xy`, 4.5-5.5 mm | the hole is off the peg and the block lands on its top | `Replace` |
+The shipped variants and their stages are listed in [CATALOGUE.md](CATALOGUE.md#variants).
 
 ## Dataset
 
