@@ -16,7 +16,7 @@ INTERPOLATION = re.compile(r"\$\{([^}]+)\}")
 
 
 def _refs(spec) -> list[str]:
-    """Every name `spec` refs, at any depth (children, fallbacks, branches, overrides)."""
+    """Every name `spec` refs, at any depth (children, recover nodes, branches, overrides)."""
     if isinstance(spec, dict):
         own = [spec["ref"]] if isinstance(spec.get("ref"), str) else []
         return own + [r for v in spec.values() for r in _refs(v)]

@@ -51,6 +51,10 @@ children:
     alias: MoveToCube
     dynamic_map: {robot: robot, target_pose: cube_grasp_target}
     static_args: {speed: "${....static_args.grasp_speed}", cartesian: true}
+    recover:
+      # the descent stalls on a contact a few mm short (a finger on a bowl's wall, pilot 2026-10-22i): close
+      # there; CheckClash still fails the pick (NoGrasp) if nothing is held
+      - {fail: any, node: {ref: SettleAndResume, alias: GraspOnContact, resume_target: CloseGripper, max_retries: 1}}
   # 0.01 m per finger lies past a ~5 cm cube's faces, so the stalled fingers keep squeezing (the gripper
   # controller holds the stalled position; a target at the faces held no force).
   - {ref: SetGripperState, alias: CloseGripper, dynamic_map: {robot: robot}, static_args: {width: 0.01}}
@@ -67,6 +71,9 @@ children:
     alias: MoveToCubeRetreat
     dynamic_map: {robot: robot, target_pose: cube_retreat_pose}
     static_args: {speed: 0.5, cartesian: true, perturb: true, precise_end: false}
+    recover:
+      # straight lift refused: up through the high rest pose, then check the grip
+      - {fail: any, node: {ref: RetreatViaRest}}
   - ref: IsPrimClashing
     alias: CheckClash
     dynamic_map:
@@ -80,5 +87,3 @@ output_map: {grasp_success: grasp_success}
 mode: condition
 condition_expr: grasp_success
 false_branch: {ref: NodeException, alias: NoGrasp}
-fallbacks:
-  MoveToCubeRetreat: {ref: RetreatViaRest}

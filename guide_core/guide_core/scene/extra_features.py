@@ -60,6 +60,18 @@ def per_robot(values: dict, robots: list[str], masks: dict, poses: dict) -> dict
     return {k: values[k] for k in order if k in values} | values
 
 
+def ordered(names) -> list[str]:
+    """The state / action keys in the dataset's order: joint .pos, .vel, .eff (any other joint attr after
+    them), then the TCP pose, twist and wrench; a key's place within its group is kept."""
+    groups = [POSE, TWIST, WRENCH]
+    def rank(n):
+        for g, keys in enumerate(groups):
+            if n in keys:
+                return 4 + g
+        return {"pos": 0, "vel": 1, "eff": 2}.get(n.rsplit(".", 1)[-1], 3)
+    return sorted(names, key=rank)
+
+
 def listed(dataset_cfg: dict, names: list[str]) -> list[str]:
     """The ``names`` that dataset.observations or dataset.action list (a ``<robot>.`` prefix ignored), in ``names`` order."""
     have = {bare(k) for sec in ("observations", "action") for item in dataset_cfg.get(sec, []) for k in item}

@@ -8,9 +8,14 @@
 # them, until the next prompt of the same level or the end of the episode. The
 # procedure-level prompt ("Stack the cubes.") is drawn by the scene's randomization and
 # recorded as GUIDE's `procedure` language style.
+# event   -- optional: something that happened at this moment, e.g. "miss:grasp",
+#              "fail:Episode:Stack:Place", "recover:end". It is stamped on the next recorded
+#              frame only, as GUIDE's event-only `event` language style, and listed in
+#              meta/guide_episodes.jsonl. "" = none.
 int32 id
 string task
 string subtask
+string event
 ---
 bool success
 string message

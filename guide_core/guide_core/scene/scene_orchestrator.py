@@ -17,7 +17,7 @@ from guide_core.scene.extra_features import (
     CARTESIAN, POSE, TWIST, WRENCH, bare, cartesian_robots, check_layout, listed, per_robot, pose_names, tcp_wrench,
 )
 from guide_core.scene.predicates import PREDICATE_PATHS
-from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition
+from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition, indicators
 from guide_core.types.geometry import Point, Pose, Rotation
 from guide_core.types.randomization import replicator_guide
 from guide_core.types.randomization import (
@@ -210,6 +210,8 @@ class SceneOrchestrator(ABC):
 
     #: dataset.camera_transition, checked (scene_recorder.camera_transition); None: off.
     camera_transition: Optional[dict] = None
+    #: The top-level indicators, checked (scene_recorder.indicators); update_indicators adds its view state.
+    indicators: list = []
     #: config/scene.yaml where the task has one (set by __init__; None for scenes built without it).
     scene_recipe: Optional[Path] = None
     #: The transition under way: the cameras it moves, their mounts, the step of frame 0.
@@ -243,6 +245,11 @@ class SceneOrchestrator(ABC):
         # The GUIDE-EX task and subtask being worked on, set through
         # SceneManager.set_prompt; "" = none. The task is each frame's LeRobot task.
         self.prompts = {"task": "", "subtask": ""}
+        # Events (SceneManager.set_prompt) not yet stamped on a recorded frame.
+        self.events = []
+        # DAgger's per-frame intervention flag (SceneManager.set_prompt): None until a dagger:* event
+        # in this episode, then True from dagger:takeover to the next dagger:* event.
+        self.intervention = None
 
         # Getting init.yaml
         package_name = self.__class__.__module__.split(".")[0]
@@ -263,6 +270,8 @@ class SceneOrchestrator(ABC):
             self._config["robots"] = {name: robot_profile.resolve(entry) for name, entry in self._config["robots"].items()}
         # dataset.camera_transition, checked here: a bad section fails the registration.
         self.camera_transition = camera_transition(self._config)
+        # indicators, the same: a prim shown while a joint is past a position.
+        self.indicators = indicators(self._config)
         # dataset.segmentation, the same: an unknown table, name or label, or a bad RGB.
         self.segmentation = segmentation_colors(self._config, self._path)
 
@@ -662,16 +671,17 @@ class SceneOrchestrator(ABC):
         return None
 
     def arrangement_values(self, arrangement: str) -> dict:
-        """The values ``config/arrangements/<arrangement>.yaml`` pins: {named distribution: value}.
+        """The values ``config/arrangements.yaml`` pins under ``arrangement``: {named distribution: value}.
         A task may override this to compute an arrangement instead of reading one."""
         if not arrangement or Path(arrangement).name != arrangement:
-            raise ValueError(f"arrangement {arrangement!r} must be a file stem under config/arrangements/")
-        path = Path(str(self._path)) / "config" / "arrangements" / f"{arrangement}.yaml"
+            raise ValueError(f"arrangement {arrangement!r} must be a plain id, a key of config/arrangements.yaml")
+        path = Path(str(self._path)) / "config" / "arrangements.yaml"
         if not path.is_file():
             raise FileNotFoundError(f"no arrangement {arrangement!r}: {path} does not exist")
-        values = yaml.safe_load(path.read_text())
+        doc = yaml.load(path.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        values = doc.get(arrangement) if isinstance(doc, dict) else None
         if not isinstance(values, dict) or not values:
-            raise ValueError(f"{path} must be a non-empty mapping {{named distribution: value}}")
+            raise ValueError(f"{path} has no arrangement {arrangement!r}: a non-empty mapping {{named distribution: value}}")
         return values
 
     def randomize(self, *, seed=None, inject=None, zone=None, arrangement=None, zones=None) -> SceneContext:
@@ -1392,8 +1402,13 @@ class SceneOrchestrator(ABC):
             extras = self._record_extras()
             observation.update({k: extras[k] for k in ex["obs"]})
             action.update({k: extras[k] for k in ex["act"]})
+        # Events set since the last frame go on this one (under the scene lock, like the prompts).
+        # ponytail: a frame dropped on a full recorder queue drops its events too.
+        events, self.events = getattr(self, "events", []), []
         return {
             "timestamp": current_step,
+            "events": events,
+            "intervention": getattr(self, "intervention", False),
             "observation": observation,
             "action": action,
             # The frame's LeRobot task is the GUIDE-EX task under way; a tree that announces
@@ -1493,6 +1508,46 @@ class SceneOrchestrator(ABC):
             for op, value in zip(ops, mount):
                 op.Set(value)
         self._transition = None
+
+    def update_indicators(self) -> None:
+        """Each indicator's prim visible while its joint is >= ``above``, else invisible; USD is
+        written on a change only. Runs in the physics callback, so it never raises: an indicator that
+        fails (no prim, no articulation, unreadable joint) is logged once and switched off."""
+        import omni.usd
+        from isaacsim.core.prims import SingleArticulation
+        from isaacsim.core.simulation_manager import SimulationManager
+        from pxr import UsdGeom
+
+        from guide_core.types.randomization import fixtures
+
+        if SimulationManager.get_physics_sim_view() is None:  # just registered, physics not up: next time
+            return
+        stage = omni.usd.get_context().get_stage()
+        for i, ind in enumerate(self.indicators):
+            if ind.get("dead"):
+                continue
+            try:
+                if "view" not in ind:  # lazily, once physics is up: initialize() needs its sim view
+                    prim = stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['joint']}")
+                    root = fixtures.articulation_root(prim) if prim.IsValid() else None
+                    if root is None or not stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['prim']}").IsValid():
+                        raise ValueError(f"{ind['joint']} is not a joint of an articulation, or {ind['prim']} is no prim")
+                    view = SingleArticulation(prim_path=str(root.GetPath()), name=f"indicator_{self._scene_id}_{i}")
+                    view.initialize()
+                    ind["dof"] = list(view.dof_names).index(prim.GetName())
+                    ind["view"], ind["shown"] = view, None
+                q = ind["view"].get_joint_positions()
+                if q is None:  # view not (or no longer) valid, e.g. physics restarted: rebuild it next time
+                    del ind["view"]
+                    continue
+                shown = bool(np.ravel(q)[ind["dof"]] >= ind["above"])
+                if shown != ind["shown"]:
+                    imageable = UsdGeom.Imageable(stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['prim']}"))
+                    imageable.MakeVisible() if shown else imageable.MakeInvisible()
+                    ind["shown"] = shown
+            except Exception as e:
+                ind["dead"] = True
+                self._logger.error(f"indicator {ind['prim']} off: {e!r}")
 
     def _place_cameras(self, u: float) -> None:
         """Each moved camera at fraction ``u`` of its eased way from ``from`` to its mount,

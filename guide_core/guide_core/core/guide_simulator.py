@@ -79,7 +79,7 @@ class GUIDESimulator:
         # seed=None keeps the scene's own (scene_id, episode_index) stream, which is what
         # demonstration generation wants: every episode a fresh layout. A caller that
         # passes one is asking for a REPEATABLE layout -- see Randomize.srv. An arrangement
-        # names a fixed start (config/arrangements/<arrangement>.yaml). zones = {object: zone}.
+        # names a fixed start (a key of config/arrangements.yaml). zones = {object: zone}.
         return self.call(
             "randomize_scene", scene_id=scene_id, use_zone=use_zone, zone=zone, seed=seed,
             arrangement=arrangement, zones=zones,

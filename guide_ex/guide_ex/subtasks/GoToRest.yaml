@@ -19,6 +19,9 @@ children:
     alias: MoveToRest
     dynamic_map: {robot: robot, target_pose: rest_pose}
     static_args: {speed: 1.0, perturb: "${....static_args.perturb}"}
+    recover:
+      # no straight-line IK from a wrist at its limits: home by joints, retry once
+      - {fail: any, node: {ref: RetryViaHome, alias: RestViaHome, resume_target: MoveToRest, max_retries: 1}}
   - ref: TransformPose
     alias: TransformUnclutchPose
     when: ${...static_args.release}
@@ -39,5 +42,3 @@ children:
     alias: Settle
     dynamic_map: {timer: robot}
     static_args: {seconds: "${....static_args.settle}"}
-fallbacks:
-  MoveToRest: {ref: RetryViaHome, alias: RestViaHome, resume_target: MoveToRest, max_retries: 1}

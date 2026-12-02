@@ -1,10 +1,11 @@
 """A recorded episode's Replicator draws as an arrangement (S3 v2, contract B -> C).
 
-    python -m guide_core.tools.arrangement <dataset_dir> <episode_index> <out.yaml>
+    python -m guide_core.tools.arrangement <dataset_dir> <episode_index> <task>/config/arrangements.yaml <id>
 
 Reads <dataset_dir>/meta/guide_episodes.jsonl, GUIDE's sidecar (the last line for the episode
-wins), and writes {named distribution: value} for every ``replicator/<name>`` the episode drew. Put
-the file in the task's config/arrangements/ and Randomize {arrangement: <its stem>} pins the values.
+wins), and appends ``<id>: {named distribution: value}`` (one flow-style line) for every
+``replicator/<name>`` the episode drew; the file's header and other lines stay. Randomize
+{arrangement: <id>} then pins the values. An <id> the file already has is refused.
 
 An arrangement pins one value per distribution, so a distribution that drew several samples (one per
 prim, e.g. block_bin's blocks_position) is refused: give each prim its own named distribution. Legacy
@@ -62,15 +63,21 @@ def main(argv=None) -> int:
                                      description=__doc__.split("\n\n")[0])
     parser.add_argument("dataset_dir")
     parser.add_argument("episode_index", type=int)
-    parser.add_argument("out")
+    parser.add_argument("out", help="the task's config/arrangements.yaml (created if absent)")
+    parser.add_argument("id", help="the arrangement id the values go under, e.g. demo_3")
     args = parser.parse_args(argv)
+    out = Path(args.out)
+    text = out.read_text() if out.is_file() else ""
     try:
+        if args.id in (yaml.safe_load(text) or {}):
+            raise ValueError(f"{out} already has an arrangement {args.id!r}")
         values = arrangement(episode_line(args.dataset_dir, args.episode_index))
     except ValueError as e:
         print(f"arrangement: {e}", file=sys.stderr)
         return 2
-    Path(args.out).write_text(yaml.safe_dump(values, sort_keys=True))
-    print(args.out)
+    line = f"{args.id}: " + yaml.safe_dump(values, default_flow_style=True, sort_keys=True, width=float("inf"))
+    out.write_text(text + ("\n" if text and not text.endswith("\n") else "") + line)
+    print(f"{out}: {args.id}")
     return 0
 
 

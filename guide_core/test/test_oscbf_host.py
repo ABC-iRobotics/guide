@@ -129,7 +129,7 @@ class FakeController:
     def barrier_values(self, q):  # the joint-limit barriers
         return np.r_[q - self.model.lower, self.model.upper - q]
 
-    def step(self, target, q, qd):
+    def step(self, target, q, qd, dt=0.0):
         self.targets.append(target)
         return np.full(7, 0.5)
 
@@ -388,7 +388,7 @@ def test_an_error_in_the_physics_step_refuses_the_robot_and_restores_its_positio
     host, arm = make_host(host_module, monkeypatch)
     run(host, 2)
 
-    def broken(*args):
+    def broken(*args, **kwargs):
         raise RuntimeError("XLA runtime error")
 
     host._controller.step = broken
@@ -674,7 +674,7 @@ def test_infeasible_steps_are_logged_at_powers_of_two(host_module, monkeypatch):
     run(host, 1)
     step = host._controller.step
 
-    def infeasible(*args):
+    def infeasible(*args, **kwargs):
         host._controller.events["infeasible"] += 1
         return step(*args)
 

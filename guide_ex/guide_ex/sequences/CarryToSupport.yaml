@@ -23,6 +23,9 @@ children:
     alias: MoveOverSupport
     dynamic_map: {robot: robot, target_pose: over_support_pose}
     static_args: {speed: 0.5, cartesian: true, perturb: true}
+    recover:
+      # carry move refused: home by joints, carry again
+      - {fail: any, node: {ref: RetryViaHome, alias: CarryViaHome, resume_target: MoveOverSupport}}
   - ref: IsPrimClashing
     alias: CheckStillHolding
     dynamic_map:
@@ -35,5 +38,3 @@ children:
 mode: condition
 condition_expr: holding
 false_branch: {ref: NodeException, alias: DroppedInTransit}
-fallbacks:
-  MoveOverSupport: {ref: RetryViaHome, alias: CarryViaHome, resume_target: MoveOverSupport}

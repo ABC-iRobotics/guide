@@ -12,7 +12,8 @@ VALUES = {"robot": {"gripper_joint": "fr3_finger_joint1",
 def test_retry_via_home_caller_sets_target():
     carry = load({"ref": "CarryToSupport"}, values=VALUES)
 
-    retry = carry.fallbacks["MoveOverSupport"]
+    (item,) = carry.recover["MoveOverSupport"]
+    retry = item.node
     assert isinstance(retry, RecoveryNode)
     assert (retry.node_type, retry.resume_target, retry.max_retries) == ("RetryViaHome", "MoveOverSupport", 2)
     assert [type(c).__name__ for c in retry.children] == ["MoveToJointConfiguration"]
@@ -28,7 +29,7 @@ def test_go_to_rest_defaults_is_return():
     assert rest.name == "Return"
     assert _leaves(rest) == ["MoveToCartesianPose", "WaitForSeconds"]
     assert rest.children[1].static_args["seconds"] == 1.0
-    retry = rest.fallbacks["MoveToRest"]
+    retry = rest.recover["MoveToRest"][0].node
     assert (retry.node_type, retry.resume_target, retry.max_retries) == ("RetryViaHome", "MoveToRest", 1)
 
 
@@ -103,3 +104,63 @@ def test_placeon_name():
 
     assert place_on.name == "PlaceOn"
     assert [c.name for c in place_on.children] == ["AnnouncePlace", "MeasureSupport", "CarryToSupport", "Release"]
+
+
+def test_move_until_displaced_linear_steps_and_settles():
+    loop = load({"ref": "MoveUntilDisplaced", "alias": "PullUntilOpen", "max_loops": 3,
+                 "condition_expr": "distance >= 0.145",
+                 "dynamic_map": {"pose": "handle_pose", "reference": "part_start"},
+                 "static_args": {"step": {"position": [0.0, 0.0, -0.15]}}, "output_map": {"pose": "handle_pose"}},
+                values=VALUES)
+
+    assert (loop.name, loop.mode.value, loop.max_loops) == ("PullUntilOpen", "loop", 3)
+    assert _leaves(loop) == ["TransformPose", "MoveToCartesianPose", "GetPrimPose", "PoseDisplacement"]
+    assert loop.children[0].static_args["r_pose"].position.to_numpy()[2] == pytest.approx(-0.15)
+    assert loop.children[1].static_args == {"speed": 0.2, "cartesian": True}
+    settle = loop.recover["Step"][0].node
+    assert (settle.node_type, settle.resume_target, settle.children[0].static_args["seconds"]) \
+        == ("SettleAndResume", "GetPartNow", 0.2)
+
+
+def test_move_until_displaced_turn_without_fallback():
+    loop = load({"ref": "MoveUntilDisplaced", "max_loops": 2, "condition_expr": "angle >= 0.55",
+                 "dynamic_map": {"pose": "rim_pose", "reference": "part_start", "about": "part_start",
+                                 "direction": "direction"},
+                 "static_args": {"linear": False, "turn": True, "angle": 0.7},
+                 "fallbacks": {"Step": {"when": False}}}, values=VALUES)
+
+    assert _leaves(loop) == ["RotateAbout", "MoveToCartesianPose", "GetPrimPose", "PoseDisplacement"]
+    assert loop.children[0].static_args == {"angle": 0.7}
+    assert loop.children[0].dynamic_map == {"pose": "pose", "about": "about", "direction": "direction"}
+    assert loop.recover == {}
+
+
+def test_settle_and_resume_keeps_caller_name():
+    rec = load({"ref": "SettleAndResume", "alias": "ReleaseOnContact", "resume_target": "OpenGripper",
+                "max_retries": 1}, values=VALUES)
+
+    assert isinstance(rec, RecoveryNode)
+    assert (rec.name, rec.resume_target, rec.max_retries) == ("ReleaseOnContact", "OpenGripper", 1)
+    assert _leaves(rec) == ["WaitForSeconds"]
+
+
+def test_approach_at_orders():
+    arrive = load({"ref": "ApproachAt", "static_args": {"close_on_arrival": True}}, values=VALUES)
+    first = load({"ref": "ApproachAt", "static_args": {"close_first": True}}, values=VALUES)
+    given = load({"ref": "ApproachAt", "static_args": {"at_frame": False, "close_first": True}}, values=VALUES)
+
+    move = "MoveToCartesianPose"
+    assert _leaves(arrive) == ["TransformPose", "TransformPose", move, move, "SetGripperState", "WaitForSeconds"]
+    assert _leaves(first) == ["TransformPose", "TransformPose", "SetGripperState", move, move]
+    assert _leaves(given) == ["TransformPose", "SetGripperState", move, move]
+    assert [c.static_args["speed"] for c in first.children[3:]] == [0.5, 0.2]
+    assert first.children[2].static_args == {"width": 0.0}
+
+
+def test_back_off_orders():
+    first = load({"ref": "BackOff", "static_args": {"open_first": True}}, values=VALUES)
+    last = load({"ref": "BackOff", "static_args": {"open_last": True}}, values=VALUES)
+
+    assert _leaves(first) == ["SetGripperState", "WaitForSeconds", "TransformPose", "MoveToCartesianPose"]
+    assert _leaves(last) == ["TransformPose", "MoveToCartesianPose", "SetGripperState"]
+    assert last.children[1].static_args == {"speed": 0.3, "cartesian": True}

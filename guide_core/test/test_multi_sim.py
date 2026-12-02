@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import logging
+import os
 import threading
 from pathlib import Path
 from types import MethodType, SimpleNamespace
@@ -21,7 +22,8 @@ def load_task_launch(package):
     return module
 
 
-@pytest.mark.parametrize("package", ["block_bin", "cube_stack"])
+# GUIDE_TEST_TASKS: the installed tasks to check (a task image sets its own)
+@pytest.mark.parametrize("package", os.environ.get("GUIDE_TEST_TASKS", "block_bin cube_stack").split())
 def test_a_task_launch_follows_its_simulator_and_clock(package):
     from launch import LaunchContext
     from launch.utilities import perform_substitutions
@@ -37,7 +39,7 @@ def test_a_task_launch_follows_its_simulator_and_clock(package):
     assert perform_substitutions(context, remap.src) == "/clock"
     assert perform_substitutions(context, remap.dst) == "/Sim_3/clock"
     solvers = [e for e in entities if isinstance(e, Node)]
-    assert [s._Node__arguments for s in solvers] == [["--namespace", "/Sim_3/Scene_2"]]
+    assert [s._Node__arguments[:2] for s in solvers] == [["--namespace", "/Sim_3/Scene_2"]]
 
 
 def recorder():
@@ -168,7 +170,7 @@ def test_the_clock_is_created_in_the_simulator_namespace(isaac_import):
 
     backend = SimpleNamespace(
         stop=MagicMock(), play=MagicMock(), call=MagicMock(),
-        register_scene=MagicMock(return_value=(0, (0.0, 0.0, 0.0))),
+        register_scene=MagicMock(return_value=(0, (0.0, 0.0, 0.0))), motion_hosts=lambda id: [],
     )
     me = SimpleNamespace(
         _backend=backend, _logger=MagicMock(), _has_clock=False, _tasks=None,
@@ -190,13 +192,14 @@ def register(isaac_import, prepare, bringup=True):
         play=lambda: order.append("play"),
         call=MagicMock(),
         register_scene=lambda path: order.append(("register", path)) or (1, (0.0, 2.0, 0.0)),
+        motion_hosts=lambda id: [],
     )
     tasks = SimpleNamespace(
         prepare=lambda path: order.append("prepare") or prepare(path),
-        launch=lambda pkg, scene_id: order.append(("launch", pkg, scene_id)),
+        launch=lambda pkg, scene_id, **kw: order.append(("launch", pkg, scene_id)),
     )
     me = SimpleNamespace(
-        _backend=backend, _logger=MagicMock(), _has_clock=True, _tasks=tasks,
+        _backend=backend, _logger=MagicMock(), _has_clock=True, _tasks=tasks, _bringup_ended=None,
         get_namespace=lambda: "/Sim_3",
     )
     request = RegisterScene.Request(path="s3://t/my_task.tar.gz", bringup=bringup)
@@ -264,6 +267,33 @@ def test_a_recorder_that_never_finishes_fails_finalize(isaac_import):
 
     assert not reply.success and "did not finish" in reply.message
     assert announced == []
+
+
+def test_a_scene_whose_launch_died_is_finalized_and_announced(isaac_import):
+    scenes = SimpleNamespace(finalize_recording=MagicMock(), wait_finalized=lambda id, timeout=None: "")
+    announced = []
+    me = SimpleNamespace(
+        _backend=SimpleNamespace(_scene_manager=scenes), _logger=MagicMock(),
+        _announce_finalized=lambda i, p: announced.append((i, p)),
+    )
+
+    ros_class(isaac_import)._bringup_ended(me, 2, 1)
+
+    scenes.finalize_recording.assert_called_once_with(2)
+    assert announced == [(2, "")]  # "nothing recorded" still ends the runner's wait for scene 2
+
+
+def test_a_failed_finalize_after_a_dead_launch_still_ends_the_wait(isaac_import):
+    scenes = SimpleNamespace(finalize_recording=MagicMock(side_effect=KeyError(2)), wait_finalized=None)
+    announced = []
+    me = SimpleNamespace(
+        _backend=SimpleNamespace(_scene_manager=scenes), _logger=MagicMock(),
+        _announce_finalized=lambda i, p: announced.append((i, p)),
+    )
+
+    ros_class(isaac_import)._bringup_ended(me, 2, 1)
+
+    assert announced == [(2, "")]
 
 
 def test_announcements_are_json_with_scene_and_path(isaac_import):

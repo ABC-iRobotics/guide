@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+# Before rclpy: its cyclonedds loads the system libcrypto (OpenSSL 3.0), after which the pixi
+# python's _ssl (needs OPENSSL_3.3.0) can't load, and with it huggingface_hub, LeRobotDataset in
+# the forked recorder and Kit's registry client. Loaded first, the pixi OpenSSL serves them all.
+import ssl  # noqa: F401  isort: skip
 import argparse
 import json
 import re
@@ -246,6 +250,21 @@ class GUIDEROS2Interface(Node):
         response.message = "Shutting down."
         return response
 
+    def _bringup_ended(self, scene_id: int, code: int) -> None:
+        """A scene's task launch ended while GUIDE runs: its solver is gone, so nothing will finish
+        the scene's dataset. Finish it here, so whoever waits for it (the container runner) moves on."""
+        self._logger.error(f"Scene {scene_id}: its task launch exited (code {code}); finalizing the scene.")
+        try:
+            self._backend._scene_manager.finalize_recording(scene_id)
+            path = self._backend._scene_manager.wait_finalized(scene_id, FINALIZE_TIMEOUT_S)
+        except RuntimeError:
+            return  # shutting down: finalize_all_recordings announces the scene
+        except Exception as e:  # noqa: BLE001  a watcher thread: a raise here is lost and the runner waits forever
+            self._logger.error(f"Scene {scene_id}: finalizing after the launch exit failed: {e!r}")
+            path = None
+        # None = finalize failed or timed out: announce "nothing recorded" so the waiter still moves on.
+        self._announce_finalized(scene_id, path or "")
+
     def _announce_finalized(self, scene_id: int, path: str) -> None:
         if path in self._announced:
             return
@@ -326,7 +345,7 @@ class GUIDEROS2Interface(Node):
 
             self._backend.play()
             if request.bringup:
-                self._tasks.launch(package, id)  # the task's MoveIt + solver for this scene
+                self._tasks.launch(package, id, on_exit=self._bringup_ended)  # the task's MoveIt + solver for this scene
             response.id = id
             response.offset = list(offset)
             response.package = package or ""
@@ -536,8 +555,10 @@ class GUIDEROS2Interface(Node):
     ) -> SetPrompt.Response:
         response = SetPrompt.Response()
         try:
-            self._logger.info(f"Prompts of scene {request.id}: task {request.task!r}, subtask {request.subtask!r}")
-            self._backend._scene_manager.set_prompt(request.id, request.task, request.subtask)
+            event = getattr(request, "event", "")  # guide_msgs built before the field: none
+            self._logger.info(f"Prompts of scene {request.id}: task {request.task!r}, subtask {request.subtask!r}, "
+                              f"event {event!r}")
+            self._backend._scene_manager.set_prompt(request.id, request.task, request.subtask, event)
             response.success = True
         except Exception as e:
             response.message = str(e)

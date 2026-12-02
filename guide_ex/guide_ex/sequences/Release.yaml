@@ -36,10 +36,16 @@ children:
     alias: MoveToPrePlace
     dynamic_map: {robot: robot, target_pose: pre_place_target}
     static_args: {speed: 0.2, cartesian: true, perturb: true, precise_end: false, aim: true}
+    recover:
+      # move over the support refused: home by joints, back over it, retry
+      - {fail: any, node: {ref: RetryViaHome, alias: PrePlaceViaHome, resume_target: MoveToPrePlace, static_args: {back: true}, dynamic_map: {robot: robot, back_over: over_support_pose}}}
   - ref: MoveToCartesianPose
     alias: LowerOntoSupport
     dynamic_map: {robot: robot, target_pose: place_target}
     static_args: {speed: 0.05, cartesian: true}
+    recover:
+      # descent refused: home by joints, back over the support, lower again
+      - {fail: any, node: {ref: RetryViaHome, alias: LowerViaHome, resume_target: LowerOntoSupport, static_args: {back: true}, dynamic_map: {robot: robot, back_over: over_support_pose}}}
   - {ref: SetGripperState, alias: OpenGripper, dynamic_map: {robot: robot}, static_args: {width: 0.04}}
   - ref: WaitForSeconds
     alias: OpenGripperSettle
@@ -48,7 +54,6 @@ children:
     alias: RetreatFromTower
     dynamic_map: {robot: robot, target_pose: over_support_pose}
     static_args: {speed: 0.2, cartesian: true}
-fallbacks:
-  MoveToPrePlace: {ref: RetryViaHome, alias: PrePlaceViaHome, resume_target: MoveToPrePlace, static_args: {back: true}, dynamic_map: {robot: robot, back_over: over_support_pose}}
-  LowerOntoSupport: {ref: RetryViaHome, alias: LowerViaHome, resume_target: LowerOntoSupport, static_args: {back: true}, dynamic_map: {robot: robot, back_over: over_support_pose}}
-  RetreatFromTower: {ref: RetryViaHome, alias: RetreatViaHome, resume_target: RetreatFromTower}
+    recover:
+      # rise from the tower refused: home by joints, rise again
+      - {fail: any, node: {ref: RetryViaHome, alias: RetreatViaHome, resume_target: RetreatFromTower}}

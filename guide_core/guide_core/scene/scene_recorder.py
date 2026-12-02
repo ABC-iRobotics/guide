@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 import json
 import logging
+import os
 import queue
 import shutil
 import tempfile
@@ -12,7 +13,7 @@ from threading import Event, Thread
 
 import numpy as np
 
-from guide_core.scene.extra_features import POSE, cartesian_robots, pose_keys, pose_names, with_info
+from guide_core.scene.extra_features import POSE, cartesian_robots, ordered, pose_keys, pose_names, with_info
 
 # Schema version for the GUIDE metadata sidecar (guide_info.json / guide_episodes.jsonl).
 GUIDE_META_SCHEMA = 1
@@ -66,15 +67,41 @@ def camera_transition(config: dict) -> dict | None:
     return {"duration": float(duration), "from": source, "label": label}
 
 
+INDICATOR_KEYS = ("prim", "joint", "above")
+
+
+def indicators(config: dict) -> list[dict]:
+    """The top-level ``indicators:`` of a task config, checked: [{prim, joint, above}], [] when absent.
+    Each ``prim`` (scene-relative path) is visible while ``joint``'s position is >= ``above``, else
+    invisible. Raises ValueError on anything else, so a bad list fails the scene's registration."""
+    section = config.get("indicators")
+    if section is None:
+        return []
+    if not isinstance(section, list):
+        raise ValueError(f"indicators must be a list; got {section!r}")
+    out = []
+    for entry in section:
+        if not isinstance(entry, dict) or set(entry) != set(INDICATOR_KEYS):
+            raise ValueError(f"indicators entries take exactly {', '.join(INDICATOR_KEYS)}; got {entry!r}")
+        for key in ("prim", "joint"):
+            if not isinstance(entry[key], str) or not entry[key].startswith("/"):
+                raise ValueError(f"indicators.{key} must be a prim path starting with /; got {entry[key]!r}")
+        above = entry["above"]
+        if isinstance(above, bool) or not isinstance(above, (int, float)):
+            raise ValueError(f"indicators.above must be a number; got {above!r}")
+        out.append({"prim": entry["prim"], "joint": entry["joint"], "above": float(above)})
+    return out
+
+
 def register_guide_styles() -> None:
-    """Make LeRobot accept GUIDE's ``procedure`` style as a persistent one and ``dart`` (the
-    DART label rows of the 2026-10-31 recordings, before it moved into the action) as an event-only
-    one (idempotent)."""
+    """Make LeRobot accept GUIDE's ``procedure`` style as a persistent one, and ``dart`` (the
+    DART label rows of the 2026-10-31 recordings, before it moved into the action) and ``event``
+    (SetPrompt's event: misses, failures, recoveries) as event-only ones (idempotent)."""
     from lerobot.datasets import language
 
-    language.EXTENDED_STYLES.update({"procedure", "dart"})
+    language.EXTENDED_STYLES.update({"procedure", "dart", "event"})
     language.PERSISTENT_STYLES.add("procedure")
-    language.EVENT_ONLY_STYLES.add("dart")
+    language.EVENT_ONLY_STYLES.update({"dart", "event"})
 
 
 def dart_action(c, s) -> list:
@@ -275,7 +302,6 @@ class SceneRecorder(Thread):
             self._logger.setLevel(logging.INFO)
             if any(isinstance(h, logging.FileHandler) for h in self._logger.handlers):
                 return
-            import os
 
             log_dir = Path.home() / ".ros" / "log"
             log_dir = log_dir if log_dir.is_dir() else Path.home()
@@ -301,11 +327,11 @@ class SceneRecorder(Thread):
 
             self.LeRobotDataset = LeRobotDataset
             self._logger.info("Successfully imported LeRobotDataset.")
-        except ImportError:
+        except ImportError as e:
             self.LeRobotDataset = None
-            self._logger.warning(
-                "Failed to import LeRobotDataset. Recording will be simulated but not written."
-            )
+            msg = f"Failed to import LeRobotDataset ({e}). Recording will be simulated but not written."
+            self._logger.error(msg)
+            os.write(2, f"[SceneRecorder] ERROR: {msg}\n".encode())  # the file log alone goes unseen
 
         try:
             while not self.stop_flag.is_set():
@@ -391,8 +417,12 @@ class SceneRecorder(Thread):
                 else:
                     obs_features[k] = float
 
-            pose = [k for ks in pose_names(cartesian_robots(self.config.get("dataset", {}))).values() for k in ks] or POSE
+            robots = cartesian_robots(self.config.get("dataset", {}))
+            pose = [k for ks in pose_names(robots).values() for k in ks] or POSE
+            # one robot: joints, then TCP pose, twist, wrench; several keep per_robot's robot-by-robot layout
+            order = ordered if len(robots) <= 1 else list
             obs_features = {**obs_features, **dict.fromkeys(pose, float)}
+            obs_features = {k: obs_features[k] for k in order(obs_features)}
 
         # ~~~~~~~~~~~~~~~~ Actions ~~~~~~~~~~~~~~~~ #
         action_features = {}
@@ -401,6 +431,7 @@ class SceneRecorder(Thread):
                 action_features[k] = float
 
             action_features = {**action_features, **dict.fromkeys(pose, float)}
+            action_features = {k: action_features[k] for k in order(action_features)}
 
         from lerobot.utils.feature_utils import hw_to_dataset_features
 
@@ -412,6 +443,10 @@ class SceneRecorder(Thread):
         if "observation.state" in obs_features:
             obs_features["observation.state"] = with_info(obs_features["observation.state"], prismatic=self._prismatic)
         features = {**action_features, **obs_features}
+        # DAgger: a dataset whose first frame carries the flag (a dagger:* event came before it) keeps
+        # LeRobot DAgger's per-frame `intervention` (the expert drives); other datasets keep their schema.
+        if first_item.get("intervention") is not None:
+            features["intervention"] = {"dtype": "bool", "shape": (1,), "names": None}
 
         self._logger.info(f"Creating LeRobotDataset with features: {list(features)}")
 
@@ -458,10 +493,14 @@ class SceneRecorder(Thread):
 
         task_str = item.pop("task", self.task_name)
         prompts = item.pop("prompts", {})
+        events = item.pop("events", [])
         dart = item.pop("dart", None)
         if dart and "clean" in dart:  # one cartesian robot (bare x .. rz); several come as robot -> dart
             dart = {None: dart}
         frame = {**observation_frame, **action_frame, "task": task_str}
+        intervention = item.pop("intervention", None)
+        if "intervention" in features:
+            frame["intervention"] = np.array([bool(intervention)])
 
         # With a clean target (OSCBF host), the pose action is the DART label c[t+1] (-) s[t]: the frame
         # waits for the next one; without, it keeps the orchestrator's executed delta.
@@ -481,6 +520,8 @@ class SceneRecorder(Thread):
             last = changes[-1][1] if changes else ""
             if prompt != last and (prompt or last == self._transition_label):
                 changes.append((self._episode_frames, prompt))
+        # Events are not change-detected: every one is recorded at its frame.
+        self._language.setdefault("event", []).extend((self._episode_frames, e) for e in events)
         self._episode_frames += 1
         self._logger.info(
             f"Frame added successfully at time={current_time:.2f} (relative={relative_time:.2f}). Total frames: {len(self.dataset)}"
@@ -587,6 +628,7 @@ class SceneRecorder(Thread):
             line = {"episode_index": int(episode_index), "schema_version": GUIDE_META_SCHEMA}
             if self._pending_episode_meta:
                 line.update(self._pending_episode_meta)
+            line["events"] = [list(e) for e in self._language.get("event", [])]
             # Authoritative LeRobot index (never the orchestrator draw counter).
             line["episode_index"] = int(episode_index)
             meta_dir = Path(self.dataset.root) / "meta"
@@ -632,7 +674,6 @@ class SceneRecorder(Thread):
             return None
 
     def _collect_provenance(self) -> dict:
-        import os
         import subprocess
         import sys
 

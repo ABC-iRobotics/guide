@@ -417,7 +417,7 @@ class OscbfHost:
         else:  # joints (or a twist, whose joint target is q): where they put the tool
             position, rotation = self.model.ee_pose(self.joint_target)
             self.clean_target, self.clean_rotation = np.asarray(position, float), np.asarray(rotation, float)
-        u = self._controller.step(tracked, q, qd)
+        u = self._controller.step(tracked, q, qd, dt=dt * self.every)
         if self.mode == "velocity":  # the drive pushes D (v_target - v): gravity needs v_target += tau_g / D (FIX B4-2)
             limit = self._controller.limit  # step's NaN guard and URDF clip, kept for the sum
             u = np.clip(np.nan_to_num(u + np.asarray(self._controller.gravity(q)) / self._damping), -limit, limit)

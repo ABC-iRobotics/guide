@@ -12,6 +12,10 @@ port, kept as history.
 >   source of truth; `pixi install --locked` reproduces it.
 > - The shell here is **zsh**: always source the `.zsh` ROS setup files.
 
+[`scripts/install.sh`](scripts/install.sh) runs §0, §1, §2 (`lr061` optional), §3 (when
+`~/.colcon/defaults.yaml` is missing), the §4 exports (optional, into the shell rc file) and §7
+(optional) interactively; see [scripts/README.md](scripts/README.md#installsh).
+
 ---
 
 ## ⭐ Current setup: Isaac Sim 6.0.1, Python 3.12, ROS 2 Jazzy
@@ -24,7 +28,8 @@ Requirements: Ubuntu 24.04, ROS 2 Jazzy with MoveIt 2, an NVIDIA GPU with a rece
 ### 0. Prerequisites
 
 The `apt` block of the README's [Prerequisites](README.md#prerequisites), on top of ROS 2
-Jazzy ros-base, then `rosdep` and `pixi`. The Docker image runs that block verbatim.
+Jazzy ros-base, then `rosdep` and `pixi`. The Docker images keep their own, shorter apt lists
+([docker/README.md](docker/README.md#build)).
 
 - The `ros-jazzy-*` packages: what `colcon build` needs for the FR3 MoveIt config,
   `topic_based_ros2_control` and GUIDE (the workspace is built without `rosdep install`),
