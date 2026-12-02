@@ -116,8 +116,8 @@ Read by GUIDE at registration (scene, robots, cameras, recorder) and by `solve_t
 | `robots.<name>.path` | scene-relative prim path | `/PSM1/psm`, `/PSM2/psm`, `/ECM/ecm` | articulation root |
 | `robots.<name>.oscbf` | map | `{mode: torque}` | `_attach_oscbf` merges it over the profile: `robot` (= profile), `mode`, `gains`, `rate`, `barriers`. Gains and barriers come from `robots/psm` and `robots/ecm` `description.json` |
 | `robots.<name>.default_joint_states` | list of float | PSM: 6 arm joints then 2 jaws; ECM: 4 | each arm's home: where Reset puts it, where an episode starts, the OSCBF nullspace posture. PSM1 and PSM2 are mirrored, so one profile home cannot serve both |
-| `cameras.d435i` | map | `path /ECM/ecm/ecm_tool_link/d435i_mount/d435i`, 640 x 480, `topic /d435i/color`, `rgb: true`, `depth: true` | the RealSense colour stream with depth from the same render product |
-| `cameras.left` | map | `path /ECM/ecm/ecm_tool_link/stereo_left`, 720 x 480, `topic /cam_left`, `rgb: true` | the endoscope's left image; the right one is not rendered |
+| `cameras.d435i` | map | `path /ECM/ecm/ecm_tool_link/d435i_mount/d435i`, 512 x 512, `topic /d435i/color`, `rgb: true`, `depth: true` | the RealSense colour stream with depth from the same render product |
+| `cameras.left` | map | `path /ECM/ecm/ecm_tool_link/stereo_left`, 512 x 512, `topic /cam_left`, `rgb: true` | the endoscope's left image; the right one is not rendered |
 | `cameras.<name>.instance` | bool | not set (default `false`) | no instance-segmentation stream is recorded |
 | `dataset.fps` | float, Hz | `30` | recorder sampling rate, the D435i's colour rate |
 | `dataset.images` | list of `{feature: camera}` | `d435i: d435i`, `left: left` | recorded cameras and their feature names |
@@ -140,8 +140,8 @@ the numbers are scene-frame. Board top is at z 0.7958.
 
 | Draw (`name`) | Prim | Distribution | Effect |
 |---|---|---|---|
-| `board_position` | `/PegTransfer/Board` | uniform, lower `[-0.01, 0.803, 0.789]`, upper `[0.01, 0.823, 0.789]` | authored `(0, 0.813)` +-1 cm in xy |
-| `board_rotation` | `/PegTransfer/Board` | uniform Euler XYZ deg, `[0,0,98.4]` .. `[0,0,108.4]` | authored 103.4 deg +-5 about z |
+| `board_position` | `/PegTransfer/Board` | uniform, lower `[-0.005, 0.808, 0.789]`, upper `[0.005, 0.818, 0.789]` | authored `(0, 0.813)` +-5 mm in xy (whole board in view) |
+| `board_rotation` | `/PegTransfer/Board` | uniform Euler XYZ deg, `[0,0,100.9]` .. `[0,0,105.9]` | authored 103.4 deg +-2.5 about z |
 | `handover_position` | `/PegTransfer/handover` | uniform, `[-0.015, 0.803, 0.84]` .. `[0.015, 0.823, 0.86]` | the handover marker, 4.4-6.4 cm over the board top |
 | `handover_rotation` | `/PegTransfer/handover` | uniform deg, `[-30,0,0]` .. `[30,0,0]` | wrist roll at the handover, about x |
 | (constant) | `/PegTransfer/Blocks/*` | `physics:velocity` and `physics:angularVelocity` set to 0 | nothing a previous episode set in motion carries over |
@@ -300,7 +300,7 @@ the arm goals) to `<path>.provenance.jsonl`.
 
 | Content | Source |
 |---|---|
-| images `d435i` (640 x 480 rgb) and `d435i_depth` (uint16 mm), `left` (720 x 480 rgb) | `cameras`, `dataset.images`; depth is the camera's `depth: true` |
+| images `d435i` (512 x 512 rgb) and `d435i_depth` (uint16 mm), `left` (512 x 512 rgb) | `cameras`, `dataset.images`; depth is the camera's `depth: true` |
 | observation state, in order: per PSM joints `.pos` (jaw last), `.vel`, pose `x y z rx ry rz`; then ECM `.pos` | `dataset.observations` |
 | action: per PSM joint `.pos` targets, jaw, pose delta; then ECM `.pos` | `dataset.action` |
 | `task`: the drawn block move | `scene.draw_plan` `tasks[0]` |
