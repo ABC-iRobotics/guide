@@ -69,7 +69,7 @@ COPY --from=builder /root/exec-deps.txt /tmp/
 # libgomp1 libquadmath0 libhwloc15: Isaac's USD/RTX plugins link them; the builder only had them through gcc.
 RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
       libgomp1 libquadmath0 libhwloc15 \
-    && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
+    && { python3 -m compileall -qq /opt/ros/jazzy/lib/python3.12/site-packages || true; } && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
 # ROS debs pull cmake/gcc in through their -dev dependencies; nothing compiles at runtime.
 COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
 COPY docker/runner/guide_container.py /opt/guide/guide_container.py
