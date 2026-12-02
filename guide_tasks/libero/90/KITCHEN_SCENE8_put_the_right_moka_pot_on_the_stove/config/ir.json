@@ -1,0 +1,6268 @@
+{
+ "benchmark": "libero",
+ "suite": "90",
+ "name": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+ "language": [
+  "put the right moka pot on the stove",
+  "put the right moka pot on the stove"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "kitchen_table",
+    "size": [
+     1.0,
+     1.2,
+     0.05
+    ],
+    "height": 0.9,
+    "friction": 0.6
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "flat_stove_1",
+    "asset": "flat_stove",
+    "joints": [
+     {
+      "name": "button",
+      "kind": "revolute",
+      "body": "button"
+     }
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "name": "moka_pot_1",
+    "asset": "moka_pot",
+    "joints": []
+   },
+   {
+    "name": "moka_pot_2",
+    "asset": "moka_pot",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "flat_stove_1",
+   "low": [
+    -0.21,
+    -0.21,
+    0.02
+   ],
+   "high": [
+    -0.19,
+    -0.19,
+    0.02
+   ],
+   "yaw": [
+    0.0,
+    0.0
+   ],
+   "fixed": null,
+   "relation": "on flat_stove_1 kitchen_table_flat_stove_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "moka_pot_1",
+   "low": [
+    -0.075,
+    0.225,
+    0.07
+   ],
+   "high": [
+    -0.025,
+    0.275,
+    0.07
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on moka_pot_1 kitchen_table_moka_pot_right_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "moka_pot_2",
+   "low": [
+    0.025,
+    0.025,
+    0.07
+   ],
+   "high": [
+    0.075,
+    0.075,
+    0.07
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on moka_pot_2 kitchen_table_moka_pot_left_init_region",
+   "on": "kitchen_table"
+  }
+ ],
+ "joint_states": [
+  {
+   "instance": "flat_stove_1",
+   "joint": "button",
+   "low": 0.5,
+   "high": 2.1
+  }
+ ],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.195062,
+      -0.203934,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0474051,
+      0.2558982,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0600083,
+      0.0314956,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2741239
+   },
+   "robot_joints": [
+    -0.0005344,
+    -0.1626608,
+    -0.0035077,
+    -2.4534273,
+    0.0057352,
+    2.2216743,
+    0.7799153,
+    0.0340685,
+    -0.0340439
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203037,
+      -0.199351,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0332824,
+      0.2395146,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0253705,
+      0.0442087,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2576925
+   },
+   "robot_joints": [
+    -0.0225334,
+    -0.1390648,
+    -0.0023334,
+    -2.4499585,
+    -0.0044611,
+    2.2388442,
+    0.7757516,
+    0.0340408,
+    -0.0340707
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203107,
+      -0.196749,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0388329,
+      0.2574763,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0338436,
+      0.0464841,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6982573
+   },
+   "robot_joints": [
+    0.0101613,
+    -0.1370406,
+    0.0166498,
+    -2.4417015,
+    0.00548,
+    2.2136869,
+    0.8218341,
+    0.0340914,
+    -0.0339972
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201826,
+      -0.198123,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.071819,
+      0.2360867,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0395767,
+      0.0428782,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5291688
+   },
+   "robot_joints": [
+    0.0255673,
+    -0.1598672,
+    0.036336,
+    -2.4567981,
+    0.034952,
+    2.2425128,
+    0.8153877,
+    0.0341278,
+    -0.0339638
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197703,
+      -0.200312,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0657462,
+      0.2701764,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0308822,
+      0.0425795,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6558158
+   },
+   "robot_joints": [
+    -0.0297267,
+    -0.0675506,
+    0.0144337,
+    -2.3922871,
+    -0.001426,
+    2.2262317,
+    0.8347395,
+    0.034064,
+    -0.0340369
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.208802,
+      -0.197078,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0732866,
+      0.2360863,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0527472,
+      0.0262384,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.3932943
+   },
+   "robot_joints": [
+    0.003691,
+    -0.1362998,
+    -0.0147211,
+    -2.4171104,
+    0.0170358,
+    2.2527506,
+    0.8164952,
+    0.0340808,
+    -0.0340251
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205682,
+      -0.20184,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0253901,
+      0.2342938,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0339259,
+      0.0623592,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2415663
+   },
+   "robot_joints": [
+    -0.0080746,
+    -0.1654347,
+    -0.0024799,
+    -2.4631649,
+    0.0059409,
+    2.234776,
+    0.8009814,
+    0.0340568,
+    -0.0340554
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203187,
+      -0.205064,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0533807,
+      0.2415589,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0622579,
+      0.0581588,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9432025
+   },
+   "robot_joints": [
+    0.008653,
+    -0.1574117,
+    -0.0312331,
+    -2.4633799,
+    -0.0083436,
+    2.1970874,
+    0.7499574,
+    0.0340584,
+    -0.0340532
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.204895,
+      -0.204376,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0644424,
+      0.2734093,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0308675,
+      0.0447534,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9459334
+   },
+   "robot_joints": [
+    -0.0099098,
+    -0.1907923,
+    0.0252088,
+    -2.465953,
+    -0.0001702,
+    2.2191027,
+    0.7805728,
+    0.0340528,
+    -0.0340596
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.199853,
+      -0.19943,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0738318,
+      0.2257521,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0490438,
+      0.0380581,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.7167744
+   },
+   "robot_joints": [
+    -0.0110613,
+    -0.1335259,
+    -0.0039949,
+    -2.4334311,
+    0.0273537,
+    2.2335571,
+    0.8574613,
+    0.0340871,
+    -0.0340126
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197286,
+      -0.209735,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0441749,
+      0.2344107,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.032465,
+      0.0547651,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5146028
+   },
+   "robot_joints": [
+    -0.0173192,
+    -0.1620065,
+    0.0130243,
+    -2.4346146,
+    0.012689,
+    2.2119373,
+    0.7809733,
+    0.0340748,
+    -0.0340377
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.195974,
+      -0.208825,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0689006,
+      0.2590012,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0733901,
+      0.0320436,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4888834
+   },
+   "robot_joints": [
+    -0.0021156,
+    -0.1083662,
+    0.0009129,
+    -2.4164225,
+    -0.0042002,
+    2.2585558,
+    0.7917412,
+    0.0340605,
+    -0.0340442
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.194497,
+      -0.20345,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0675008,
+      0.2339346,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0650254,
+      0.0571774,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2311121
+   },
+   "robot_joints": [
+    -0.0029552,
+    -0.1702788,
+    -0.0019349,
+    -2.4646459,
+    0.0036757,
+    2.2308937,
+    0.7787865,
+    0.0340706,
+    -0.0340417
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19441,
+      -0.208264,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0393308,
+      0.2493142,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0322906,
+      0.0418576,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.1139292
+   },
+   "robot_joints": [
+    0.0346957,
+    -0.1472955,
+    0.0038483,
+    -2.4427433,
+    0.0182772,
+    2.2446795,
+    0.7896268,
+    0.0340961,
+    -0.0340129
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196248,
+      -0.200243,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0386034,
+      0.2571734,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.070984,
+      0.0544795,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.7950284
+   },
+   "robot_joints": [
+    0.0021994,
+    -0.1645011,
+    0.0100109,
+    -2.465765,
+    -0.0030562,
+    2.2336497,
+    0.7859681,
+    0.0340518,
+    -0.0340605
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.207241,
+      -0.19967,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0493506,
+      0.2620957,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0635115,
+      0.0693206,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4011031
+   },
+   "robot_joints": [
+    0.0084577,
+    -0.1580175,
+    -0.0141737,
+    -2.4088991,
+    -0.0009525,
+    2.2155403,
+    0.791264,
+    0.0340544,
+    -0.0340579
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201908,
+      -0.190882,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0729003,
+      0.2362092,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0266167,
+      0.0268938,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4554929
+   },
+   "robot_joints": [
+    0.0227655,
+    -0.1200646,
+    0.0134703,
+    -2.4078019,
+    -0.0118622,
+    2.2323224,
+    0.8218498,
+    0.034072,
+    -0.0340299
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205529,
+      -0.192346,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0712423,
+      0.2300117,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0495491,
+      0.0672359,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5473953
+   },
+   "robot_joints": [
+    0.0282915,
+    -0.1555114,
+    0.0089937,
+    -2.4421793,
+    -9.62e-05,
+    2.2290787,
+    0.8062552,
+    0.0340608,
+    -0.0340506
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.192236,
+      -0.191609,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0739959,
+      0.2384659,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.061217,
+      0.0507432,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9346526
+   },
+   "robot_joints": [
+    0.0162801,
+    -0.1530227,
+    0.0138792,
+    -2.4271215,
+    0.0093513,
+    2.2282304,
+    0.793348,
+    0.0340805,
+    -0.0340304
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197169,
+      -0.20537,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0591058,
+      0.2320543,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0434563,
+      0.0645137,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.8147291
+   },
+   "robot_joints": [
+    -0.028111,
+    -0.1006726,
+    0.0084314,
+    -2.4149259,
+    0.0241858,
+    2.2463894,
+    0.8523868,
+    0.0340959,
+    -0.0339623
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191854,
+      -0.209378,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0679791,
+      0.2562534,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0326034,
+      0.0730821,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9762918
+   },
+   "robot_joints": [
+    0.0196207,
+    -0.1233047,
+    0.000554,
+    -2.3935997,
+    0.0332435,
+    2.2472132,
+    0.8374329,
+    0.0341216,
+    -0.033955
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196801,
+      -0.196943,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0337311,
+      0.2662174,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0655867,
+      0.0471129,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.7912489
+   },
+   "robot_joints": [
+    -0.0042105,
+    -0.17858,
+    0.0029651,
+    -2.402199,
+    0.0016955,
+    2.1909861,
+    0.7863641,
+    0.0340577,
+    -0.0340547
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.195798,
+      -0.196817,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0261848,
+      0.2589809,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0559552,
+      0.0374217,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5413582
+   },
+   "robot_joints": [
+    0.0131739,
+    -0.1762311,
+    0.0138162,
+    -2.4399649,
+    -0.0030019,
+    2.2529243,
+    0.7965048,
+    0.0340584,
+    -0.0340534
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197486,
+      -0.196124,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.041442,
+      0.2455299,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0525957,
+      0.0322945,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5157732
+   },
+   "robot_joints": [
+    -0.005074,
+    -0.1744671,
+    0.007347,
+    -2.4579058,
+    0.0025341,
+    2.2323378,
+    0.8225484,
+    0.0340523,
+    -0.0340601
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209185,
+      -0.203242,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0323124,
+      0.2579894,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0525355,
+      0.0648337,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8203223
+   },
+   "robot_joints": [
+    -0.0144127,
+    -0.1463227,
+    0.0180857,
+    -2.4596479,
+    0.0094745,
+    2.2584527,
+    0.7858928,
+    0.0340721,
+    -0.0340399
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209008,
+      -0.207255,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0382814,
+      0.2739346,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0377046,
+      0.0421759,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2071073
+   },
+   "robot_joints": [
+    -0.0139097,
+    -0.1391798,
+    0.0229212,
+    -2.449258,
+    0.0173088,
+    2.2328778,
+    0.8155091,
+    0.0340909,
+    -0.0339993
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19385,
+      -0.203911,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0338826,
+      0.2706354,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0387352,
+      0.0416567,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.8934198
+   },
+   "robot_joints": [
+    -0.0223272,
+    -0.1710389,
+    -0.0060845,
+    -2.4376822,
+    0.004818,
+    2.2192353,
+    0.7670756,
+    0.0340622,
+    -0.0340498
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201664,
+      -0.208594,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0524184,
+      0.255957,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0584691,
+      0.0285565,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.3118803
+   },
+   "robot_joints": [
+    0.0107968,
+    -0.1617192,
+    -0.008855,
+    -2.445184,
+    0.0224086,
+    2.2427198,
+    0.7665427,
+    0.0340829,
+    -0.0340292
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.190911,
+      -0.191649,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0702948,
+      0.2467211,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.053307,
+      0.0736851,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0643812
+   },
+   "robot_joints": [
+    -0.0141231,
+    -0.1742708,
+    -0.0090923,
+    -2.4348479,
+    0.0324763,
+    2.2478586,
+    0.7452652,
+    0.0340527,
+    -0.0340585
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191459,
+      -0.197591,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0427667,
+      0.2388648,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0438018,
+      0.0739543,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.9665949
+   },
+   "robot_joints": [
+    0.0109138,
+    -0.1838673,
+    -8.62e-05,
+    -2.4566277,
+    -0.0100456,
+    2.222438,
+    0.7699217,
+    0.0340677,
+    -0.0340393
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203487,
+      -0.200362,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0285935,
+      0.2304012,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.042322,
+      0.0473772,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.097239
+   },
+   "robot_joints": [
+    -0.0296353,
+    -0.1344397,
+    -0.0113922,
+    -2.4245826,
+    0.0131255,
+    2.234214,
+    0.7716869,
+    0.0340514,
+    -0.0340596
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196764,
+      -0.195575,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0666873,
+      0.2301342,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0302216,
+      0.0520678,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0138433
+   },
+   "robot_joints": [
+    0.0186336,
+    -0.1739615,
+    0.0168417,
+    -2.4436442,
+    0.0056611,
+    2.2477071,
+    0.8221748,
+    0.0340833,
+    -0.034026
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.192945,
+      -0.199997,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0397044,
+      0.2503308,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0746084,
+      0.0713091,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.6322636
+   },
+   "robot_joints": [
+    0.0044616,
+    -0.1365052,
+    -0.0251528,
+    -2.4239112,
+    0.0252565,
+    2.2437007,
+    0.7986545,
+    0.0340965,
+    -0.0340144
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201044,
+      -0.202544,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0341171,
+      0.25027,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0418377,
+      0.0679903,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9805731
+   },
+   "robot_joints": [
+    0.0047727,
+    -0.1478586,
+    -0.0106935,
+    -2.4610943,
+    0.0038658,
+    2.253836,
+    0.7810292,
+    0.0340663,
+    -0.0340462
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.20997,
+      -0.191504,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0290472,
+      0.2700187,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0305284,
+      0.0696751,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0258429
+   },
+   "robot_joints": [
+    -0.0045247,
+    -0.1904189,
+    -0.0161829,
+    -2.4364579,
+    -0.0048967,
+    2.19964,
+    0.7724789,
+    0.0340517,
+    -0.0340593
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.208426,
+      -0.199478,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0647738,
+      0.2282212,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0661578,
+      0.048885,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.7969443
+   },
+   "robot_joints": [
+    0.0350343,
+    -0.1135245,
+    0.0233386,
+    -2.4414521,
+    -5.63e-05,
+    2.2452847,
+    0.7898004,
+    0.0340712,
+    -0.0340396
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209318,
+      -0.200304,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0294367,
+      0.2643502,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0691931,
+      0.0503778,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0034542
+   },
+   "robot_joints": [
+    -0.0071578,
+    -0.1674464,
+    0.0084036,
+    -2.4408303,
+    0.0033667,
+    2.2205072,
+    0.7895785,
+    0.0340583,
+    -0.0340542
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203556,
+      -0.209275,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0430127,
+      0.2600853,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0520494,
+      0.0440815,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9574218
+   },
+   "robot_joints": [
+    0.0244,
+    -0.1710952,
+    -0.0118481,
+    -2.4176895,
+    -0.0041837,
+    2.2082863,
+    0.8034109,
+    0.0340523,
+    -0.03406
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209727,
+      -0.190764,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0718056,
+      0.2454033,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0393549,
+      0.0497209,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6749665
+   },
+   "robot_joints": [
+    0.0191952,
+    -0.0819615,
+    0.0046451,
+    -2.4006088,
+    0.0322094,
+    2.2396629,
+    0.8039756,
+    0.0341244,
+    -0.0339277
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196869,
+      -0.208308,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0449679,
+      0.26568,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0417295,
+      0.057924,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6980697
+   },
+   "robot_joints": [
+    0.0246391,
+    -0.1168903,
+    0.0094869,
+    -2.4236025,
+    0.0150863,
+    2.2701343,
+    0.7854576,
+    0.0340964,
+    -0.0339989
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.199217,
+      -0.193808,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0355233,
+      0.2384484,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0389765,
+      0.0616201,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 2.0178371
+   },
+   "robot_joints": [
+    0.0121113,
+    -0.1322475,
+    -0.0079238,
+    -2.4410139,
+    0.0445071,
+    2.245698,
+    0.7836803,
+    0.0340839,
+    -0.0340272
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196455,
+      -0.19817,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0701054,
+      0.2321586,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0620067,
+      0.0528666,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0564225
+   },
+   "robot_joints": [
+    0.0079548,
+    -0.1757152,
+    0.0184752,
+    -2.4088517,
+    -0.0354749,
+    2.2411991,
+    0.7613427,
+    0.0340284,
+    -0.0340838
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.208945,
+      -0.198289,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0366325,
+      0.2628918,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0325988,
+      0.0733475,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0093536
+   },
+   "robot_joints": [
+    -0.0156635,
+    -0.1649438,
+    0.0079584,
+    -2.4493808,
+    0.0228657,
+    2.2304651,
+    0.7853744,
+    0.0340744,
+    -0.034038
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.200477,
+      -0.1962,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0429109,
+      0.2392397,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0361716,
+      0.0315995,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8959982
+   },
+   "robot_joints": [
+    0.0079448,
+    -0.1391622,
+    0.01246,
+    -2.4385647,
+    -0.019342,
+    2.2184883,
+    0.805392,
+    0.034041,
+    -0.0340711
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209905,
+      -0.209323,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.045629,
+      0.2566187,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0532661,
+      0.0380245,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5313328
+   },
+   "robot_joints": [
+    -0.0485446,
+    -0.1932888,
+    -0.0230603,
+    -2.443416,
+    0.0003761,
+    2.2129741,
+    0.7429464,
+    0.0340518,
+    -0.034059
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.200797,
+      -0.204219,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0475032,
+      0.239217,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0729148,
+      0.0538438,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.187353
+   },
+   "robot_joints": [
+    0.0026347,
+    -0.1452239,
+    0.0315074,
+    -2.4318877,
+    -0.0114945,
+    2.2509423,
+    0.8030921,
+    0.0340566,
+    -0.0340545
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.194553,
+      -0.20157,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0588155,
+      0.2528309,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0677274,
+      0.0261974,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.396778
+   },
+   "robot_joints": [
+    -0.0176347,
+    -0.1676145,
+    0.0077521,
+    -2.4548527,
+    -0.0091357,
+    2.2375229,
+    0.7795703,
+    0.0340651,
+    -0.0340436
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19093,
+      -0.208821,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0350357,
+      0.2570523,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0446793,
+      0.0455251,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9253924
+   },
+   "robot_joints": [
+    0.0045014,
+    -0.1579288,
+    -0.0210322,
+    -2.4610099,
+    -0.0048643,
+    2.2340673,
+    0.7752102,
+    0.0340521,
+    -0.0340599
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209621,
+      -0.192059,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0475574,
+      0.2305946,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0460737,
+      0.0531047,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5961912
+   },
+   "robot_joints": [
+    -0.0052535,
+    -0.1328874,
+    0.0241826,
+    -2.4300907,
+    0.0175589,
+    2.2649436,
+    0.8501029,
+    0.0340975,
+    -0.0339925
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197847,
+      -0.191404,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0538446,
+      0.2681358,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0663548,
+      0.06951,
+      0.0661047
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4044893
+   },
+   "robot_joints": [
+    0.0078892,
+    -0.1397115,
+    0.0007558,
+    -2.4368948,
+    0.0034296,
+    2.2302401,
+    0.7985596,
+    0.0340611,
+    -0.0340512
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2046043,
+      -0.2091805,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0641379,
+      0.2632906,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0435185,
+      0.0348448,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0677483
+   },
+   "robot_joints": [
+    0.0054192,
+    -0.1786257,
+    -0.0076808,
+    -2.433119,
+    0.002458,
+    2.1820972,
+    0.7596942,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1909907,
+      -0.2071168,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0278195,
+      0.2718302,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0298598,
+      0.0469403,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5852065
+   },
+   "robot_joints": [
+    0.017931,
+    -0.1559734,
+    0.0289096,
+    -2.4429382,
+    0.0350341,
+    2.2117509,
+    0.8140715,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2040302,
+      -0.1937155,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0612137,
+      0.2312246,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0282698,
+      0.0456895,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0906796
+   },
+   "robot_joints": [
+    0.0150658,
+    -0.1094956,
+    -0.0229009,
+    -2.4639908,
+    0.0299743,
+    2.2179543,
+    0.7871307,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2052638,
+      -0.1939745,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.055408,
+      0.2427825,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0633873,
+      0.0274772,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.7828916
+   },
+   "robot_joints": [
+    -0.023064,
+    -0.1756203,
+    0.0112591,
+    -2.4318304,
+    0.0118434,
+    2.2763582,
+    0.7905416,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1997734,
+      -0.1904751,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0577619,
+      0.2637725,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0512124,
+      0.0505019,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5021346
+   },
+   "robot_joints": [
+    0.0009699,
+    -0.1832534,
+    0.0248365,
+    -2.4516436,
+    -0.0151026,
+    2.1953903,
+    0.8087182,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1938412,
+      -0.1996935,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0693178,
+      0.2602367,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0464977,
+      0.0267612,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2134425
+   },
+   "robot_joints": [
+    0.0121972,
+    -0.1429219,
+    0.0099862,
+    -2.4484392,
+    -0.0225123,
+    2.2234294,
+    0.7637343,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2031346,
+      -0.2026187,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0280835,
+      0.2538415,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0680521,
+      0.0430372,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4072759
+   },
+   "robot_joints": [
+    0.0047157,
+    -0.1436476,
+    -0.0216968,
+    -2.4648363,
+    0.0393642,
+    2.2251274,
+    0.772935,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1920557,
+      -0.1944863,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0529301,
+      0.2498969,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.030845,
+      0.0748859,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.7592182
+   },
+   "robot_joints": [
+    0.0087913,
+    -0.1822278,
+    -0.0045583,
+    -2.4547678,
+    0.0006088,
+    2.2031687,
+    0.7691414,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1902545,
+      -0.2036258,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0639515,
+      0.2321619,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0364896,
+      0.0682434,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8561171
+   },
+   "robot_joints": [
+    -0.0009497,
+    -0.1838063,
+    -0.0425597,
+    -2.3825446,
+    -0.0243611,
+    2.2435603,
+    0.759647,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2042637,
+      -0.197937,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0401388,
+      0.2351636,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0421174,
+      0.0670858,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9126218
+   },
+   "robot_joints": [
+    0.0207625,
+    -0.1630277,
+    -0.0086393,
+    -2.429675,
+    0.0066838,
+    2.1969678,
+    0.7544182,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2058464,
+      -0.1934311,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0257993,
+      0.2339804,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0306356,
+      0.069577,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.6854506
+   },
+   "robot_joints": [
+    -0.0010156,
+    -0.1596388,
+    -0.0346293,
+    -2.4687985,
+    -0.0012971,
+    2.237806,
+    0.7680804,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2000144,
+      -0.19797,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0718107,
+      0.2408549,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0603297,
+      0.0547199,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.6002746
+   },
+   "robot_joints": [
+    0.0248753,
+    -0.1749467,
+    -0.0143556,
+    -2.3885665,
+    0.0116484,
+    2.2265141,
+    0.7986925,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1910649,
+      -0.2062136,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.051947,
+      0.234835,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0593189,
+      0.0335106,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.3640485
+   },
+   "robot_joints": [
+    -0.0141248,
+    -0.1743362,
+    0.0285372,
+    -2.4798108,
+    0.0111852,
+    2.2777926,
+    0.7707616,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1928939,
+      -0.1937795,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0637477,
+      0.2574467,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0549872,
+      0.0727301,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0884483
+   },
+   "robot_joints": [
+    -0.0092551,
+    -0.1591231,
+    -0.0144953,
+    -2.4299482,
+    -0.0438466,
+    2.2215646,
+    0.8056337,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2027811,
+      -0.1959452,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0417512,
+      0.2670697,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0254719,
+      0.0251023,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6147679
+   },
+   "robot_joints": [
+    -0.0110899,
+    -0.1554307,
+    0.0144666,
+    -2.4305557,
+    -0.0175655,
+    2.2279648,
+    0.7887233,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1936837,
+      -0.2031119,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0583882,
+      0.2300017,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0400069,
+      0.0589277,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.8542847
+   },
+   "robot_joints": [
+    0.0215693,
+    -0.1737963,
+    -0.0020108,
+    -2.4471063,
+    -0.0215006,
+    2.2400953,
+    0.750407,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2013851,
+      -0.2081185,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0488942,
+      0.2669412,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0417217,
+      0.0433501,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.704039
+   },
+   "robot_joints": [
+    -0.0244255,
+    -0.1708655,
+    -0.0382933,
+    -2.4385761,
+    0.000921,
+    2.2209611,
+    0.7835556,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2067805,
+      -0.1988451,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0486241,
+      0.2297472,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0313458,
+      0.037815,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.6872167
+   },
+   "robot_joints": [
+    -0.009588,
+    -0.159263,
+    0.0059594,
+    -2.4601662,
+    -0.0300576,
+    2.1989093,
+    0.8257457,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1956517,
+      -0.2043835,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0436898,
+      0.2713544,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0254681,
+      0.0598856,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0989248
+   },
+   "robot_joints": [
+    0.0125006,
+    -0.1577737,
+    0.0194732,
+    -2.4326918,
+    -0.0092731,
+    2.2221762,
+    0.828812,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1914826,
+      -0.2045226,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0551516,
+      0.2374745,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0269492,
+      0.0267732,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.7753132
+   },
+   "robot_joints": [
+    0.0223207,
+    -0.1678295,
+    -0.0124894,
+    -2.4515139,
+    -0.0185127,
+    2.1967537,
+    0.7726638,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2007771,
+      -0.2075656,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0284145,
+      0.2266526,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0656987,
+      0.0379544,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5682338
+   },
+   "robot_joints": [
+    -0.0329719,
+    -0.158434,
+    -0.0225701,
+    -2.4516978,
+    -0.0011466,
+    2.2475962,
+    0.7771251,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1978831,
+      -0.195804,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0445426,
+      0.2436951,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0627083,
+      0.028433,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5195805
+   },
+   "robot_joints": [
+    0.0159078,
+    -0.1419655,
+    -0.010066,
+    -2.4420466,
+    -0.0580833,
+    2.2389079,
+    0.7560783,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2060141,
+      -0.2082288,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0639876,
+      0.2672143,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0476049,
+      0.0525019,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.3292815
+   },
+   "robot_joints": [
+    -0.015414,
+    -0.1641898,
+    0.0301829,
+    -2.4314597,
+    0.0161993,
+    2.2074699,
+    0.7879687,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1971708,
+      -0.2074271,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0409078,
+      0.26982,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0677718,
+      0.0549013,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9990223
+   },
+   "robot_joints": [
+    -0.0244172,
+    -0.1575631,
+    -0.0063247,
+    -2.40278,
+    0.0045883,
+    2.2747107,
+    0.7881702,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2018965,
+      -0.1985052,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0608509,
+      0.2458084,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0712257,
+      0.0491095,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8009112
+   },
+   "robot_joints": [
+    0.0018078,
+    -0.1977044,
+    -0.0252597,
+    -2.4752941,
+    0.0237194,
+    2.2324131,
+    0.7952333,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2099938,
+      -0.205668,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0551003,
+      0.2623668,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0269986,
+      0.033104,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.1094717
+   },
+   "robot_joints": [
+    -0.0058033,
+    -0.1328268,
+    0.0137617,
+    -2.4296171,
+    -0.0258653,
+    2.2393323,
+    0.7760995,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205312,
+      -0.2086478,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0430331,
+      0.2566373,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0531193,
+      0.0401785,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.254966
+   },
+   "robot_joints": [
+    0.026615,
+    -0.189743,
+    0.0182916,
+    -2.450495,
+    -0.021774,
+    2.2433009,
+    0.7740599,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2037237,
+      -0.2075761,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0327885,
+      0.2665329,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0624837,
+      0.0611972,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.9276537
+   },
+   "robot_joints": [
+    0.007189,
+    -0.1795247,
+    0.0162201,
+    -2.4588705,
+    -0.0075603,
+    2.2155109,
+    0.779799,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1923021,
+      -0.1946858,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0376543,
+      0.2707035,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0325576,
+      0.0287803,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8329476
+   },
+   "robot_joints": [
+    0.031352,
+    -0.1337502,
+    0.002475,
+    -2.4483964,
+    -0.008605,
+    2.244654,
+    0.8164384,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1998736,
+      -0.1996153,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0363514,
+      0.2253605,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0737327,
+      0.0506443,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 2.0942042
+   },
+   "robot_joints": [
+    0.0082518,
+    -0.185799,
+    -0.0129383,
+    -2.4636465,
+    0.0114756,
+    2.2339089,
+    0.7728582,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2014179,
+      -0.2081545,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0515716,
+      0.2423129,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0470529,
+      0.03557,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4110934
+   },
+   "robot_joints": [
+    -0.0380777,
+    -0.1260705,
+    -0.0166044,
+    -2.4277555,
+    -0.0327211,
+    2.2388733,
+    0.804809,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2086464,
+      -0.1965454,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0495697,
+      0.2404082,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0333787,
+      0.0491951,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.0878027
+   },
+   "robot_joints": [
+    -0.0163661,
+    -0.1673054,
+    -0.0274501,
+    -2.4510446,
+    -0.0227602,
+    2.2075313,
+    0.7727784,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1985554,
+      -0.2024573,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.041634,
+      0.227606,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0609771,
+      0.0597247,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.9107696
+   },
+   "robot_joints": [
+    0.0242521,
+    -0.1798875,
+    -0.0100657,
+    -2.3897477,
+    0.0341161,
+    2.2375247,
+    0.7809714,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1986302,
+      -0.1918379,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0731448,
+      0.2614772,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0630458,
+      0.0334711,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.867678
+   },
+   "robot_joints": [
+    -0.0076301,
+    -0.158094,
+    0.0511149,
+    -2.4666332,
+    -0.0040294,
+    2.2130415,
+    0.7935518,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1925565,
+      -0.2051452,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0493825,
+      0.2299876,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0296424,
+      0.0466125,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.6394642
+   },
+   "robot_joints": [
+    -0.0046234,
+    -0.146308,
+    0.014383,
+    -2.4499011,
+    0.0248711,
+    2.2032042,
+    0.8048372,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2008301,
+      -0.1912999,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.062383,
+      0.2735024,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0513755,
+      0.0433602,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.8845561
+   },
+   "robot_joints": [
+    -0.0264676,
+    -0.1332425,
+    -0.0154302,
+    -2.4486973,
+    -0.0165993,
+    2.224919,
+    0.7693602,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2020353,
+      -0.1921234,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.068125,
+      0.2520658,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.071924,
+      0.0736789,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.7894433
+   },
+   "robot_joints": [
+    0.0155527,
+    -0.1592131,
+    -0.0039799,
+    -2.4349554,
+    -0.0036784,
+    2.2250156,
+    0.8264778,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1967666,
+      -0.2086201,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0553797,
+      0.2651705,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0516153,
+      0.051134,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2831427
+   },
+   "robot_joints": [
+    -0.0165711,
+    -0.1649118,
+    -0.0199232,
+    -2.4420393,
+    -0.0574712,
+    2.2106685,
+    0.7896177,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2050053,
+      -0.1955924,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0578613,
+      0.2663288,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0573972,
+      0.0293319,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.4369705
+   },
+   "robot_joints": [
+    0.003695,
+    -0.126165,
+    0.0154274,
+    -2.4537629,
+    -0.0322962,
+    2.2158943,
+    0.8025332,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1992133,
+      -0.2072825,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0367548,
+      0.2314736,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0725265,
+      0.0429451,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2584875
+   },
+   "robot_joints": [
+    0.0139122,
+    -0.1662114,
+    0.0083879,
+    -2.4261308,
+    0.0194424,
+    2.2253345,
+    0.7858467,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1961317,
+      -0.1911616,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0649617,
+      0.2433539,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0748554,
+      0.0583075,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5724526
+   },
+   "robot_joints": [
+    -0.0076488,
+    -0.1806074,
+    0.0077079,
+    -2.4724948,
+    0.0024388,
+    2.2451528,
+    0.7715389,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1946414,
+      -0.2074806,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0464918,
+      0.2662774,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0448256,
+      0.0521865,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 2.0349267
+   },
+   "robot_joints": [
+    0.0368226,
+    -0.1752504,
+    -0.0069324,
+    -2.4535628,
+    -0.0037088,
+    2.2041258,
+    0.7481054,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2012224,
+      -0.192828,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.052173,
+      0.2664169,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0430143,
+      0.049257,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.5153258
+   },
+   "robot_joints": [
+    0.0007593,
+    -0.1727736,
+    -0.0144391,
+    -2.458771,
+    0.0048417,
+    2.2007534,
+    0.783095,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2091245,
+      -0.2095994,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0392981,
+      0.24539,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0274796,
+      0.0727934,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 2.0011222
+   },
+   "robot_joints": [
+    0.0054389,
+    -0.1718305,
+    -0.0428349,
+    -2.4502611,
+    -0.0067096,
+    2.1982112,
+    0.7904591,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2048377,
+      -0.2018846,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0596202,
+      0.2488936,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0609072,
+      0.0680473,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 2.0468156
+   },
+   "robot_joints": [
+    0.012989,
+    -0.164261,
+    0.0089879,
+    -2.4543757,
+    -0.0302756,
+    2.2350046,
+    0.7875161,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1994302,
+      -0.194727,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0621552,
+      0.2335316,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.051683,
+      0.0598994,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.2101058
+   },
+   "robot_joints": [
+    -0.018007,
+    -0.1780559,
+    -0.0336327,
+    -2.4412656,
+    -0.0062633,
+    2.2138358,
+    0.7856496,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2084555,
+      -0.2045486,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.068644,
+      0.2584203,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0690869,
+      0.0477494,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.8483739
+   },
+   "robot_joints": [
+    0.0312347,
+    -0.1706442,
+    0.0047889,
+    -2.4700202,
+    -0.0010152,
+    2.2196907,
+    0.8008723,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1949266,
+      -0.2006964,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0250268,
+      0.2260426,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0432404,
+      0.0601179,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.5169202
+   },
+   "robot_joints": [
+    -0.0157953,
+    -0.1585678,
+    -0.026989,
+    -2.3987505,
+    0.0130609,
+    2.2090527,
+    0.8145838,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1980845,
+      -0.199724,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0654851,
+      0.2634675,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0683825,
+      0.0403713,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 1.171455
+   },
+   "robot_joints": [
+    0.0137675,
+    -0.1830251,
+    -0.0232867,
+    -2.4453561,
+    -0.0014478,
+    2.2706084,
+    0.8136619,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1981357,
+      -0.202161,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      -0.0514901,
+      0.2344069,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "moka_pot_2": {
+     "position": [
+      0.0729256,
+      0.0655803,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.9351398
+   },
+   "robot_joints": [
+    0.0122572,
+    -0.1879157,
+    -0.0100783,
+    -2.4272315,
+    -0.010578,
+    2.2193892,
+    0.7851877,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "on",
+   "args": [
+    "moka_pot_1",
+    "flat_stove_1_cook_region"
+   ],
+   "params": {
+    "grasp": {
+     "position": [
+      0.0,
+      -0.07,
+      0.025
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "carry": {
+     "position": [
+      0.0,
+      -0.07,
+      0.0806
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "close": 0.0
+   },
+   "region": {
+    "kind": "site",
+    "instance": "flat_stove_1",
+    "name": "cook_region",
+    "pos": [
+     0.15,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.075,
+     0.075,
+     0.0025
+    ],
+    "body": "burner",
+    "joint": ""
+   }
+  },
+  {
+   "predicate": "turn_on",
+   "args": [
+    "flat_stove_1"
+   ],
+   "params": {
+    "joint": {
+     "instance": "flat_stove_1",
+     "joint": "button",
+     "op": "above",
+     "value": 0.5,
+     "inclusive": true
+    },
+    "holds": true
+   },
+   "region": null
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.66,
+   0.0,
+   0.012
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.71035
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "moka_pot_1": 0.025,
+  "moka_pot_2": 0.025
+ }
+}

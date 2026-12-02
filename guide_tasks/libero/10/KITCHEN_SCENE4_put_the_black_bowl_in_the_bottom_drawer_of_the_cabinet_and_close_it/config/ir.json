@@ -1,0 +1,7844 @@
+{
+ "benchmark": "libero",
+ "suite": "10",
+ "name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+ "language": [
+  "put the black bowl in the bottom drawer of the cabinet and close it",
+  "put the black bowl in the bottom drawer of the cabinet and close it"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "kitchen_table",
+    "size": [
+     1.0,
+     1.2,
+     0.05
+    ],
+    "height": 0.9,
+    "friction": 0.6
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "white_cabinet_1",
+    "asset": "white_cabinet",
+    "joints": [
+     {
+      "name": "top_level",
+      "kind": "prismatic",
+      "body": "cabinet_top"
+     },
+     {
+      "name": "middle_level",
+      "kind": "prismatic",
+      "body": "cabinet_middle"
+     },
+     {
+      "name": "bottom_level",
+      "kind": "prismatic",
+      "body": "cabinet_bottom"
+     }
+    ]
+   },
+   {
+    "name": "wine_rack_1",
+    "asset": "wine_rack",
+    "joints": []
+   }
+  ],
+  "objects": [
+   {
+    "name": "akita_black_bowl_1",
+    "asset": "akita_black_bowl",
+    "joints": []
+   },
+   {
+    "name": "wine_bottle_1",
+    "asset": "wine_bottle",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "white_cabinet_1",
+   "low": [
+    -0.01,
+    0.29,
+    -0.0045868
+   ],
+   "high": [
+    0.01,
+    0.31,
+    -0.0045868
+   ],
+   "yaw": [
+    0.0,
+    0.0
+   ],
+   "fixed": null,
+   "relation": "on white_cabinet_1 kitchen_table_white_cabinet_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "wine_rack_1",
+   "low": [
+    -0.11,
+    -0.31,
+    0.002189
+   ],
+   "high": [
+    -0.09,
+    -0.29,
+    0.002189
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on wine_rack_1 kitchen_table_wine_rack_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "akita_black_bowl_1",
+   "low": [
+    0.005,
+    -0.075,
+    0.07
+   ],
+   "high": [
+    0.055,
+    -0.025,
+    0.07
+   ],
+   "yaw": [
+    1.5707963,
+    1.5707963
+   ],
+   "fixed": null,
+   "relation": "on akita_black_bowl_1 kitchen_table_akita_black_bowl_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "wine_bottle_1",
+   "low": [
+    -0.175,
+    0.025,
+    0.07
+   ],
+   "high": [
+    -0.125,
+    0.075,
+    0.07
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on wine_bottle_1 kitchen_table_wine_bottle_init_region",
+   "on": "kitchen_table"
+  }
+ ],
+ "joint_states": [
+  {
+   "instance": "white_cabinet_1",
+   "joint": "top_level",
+   "low": 0.0,
+   "high": 0.0
+  },
+  {
+   "instance": "white_cabinet_1",
+   "joint": "middle_level",
+   "low": 0.0,
+   "high": 0.0
+  },
+  {
+   "instance": "white_cabinet_1",
+   "joint": "bottom_level",
+   "low": -0.16,
+   "high": -0.14
+  }
+ ],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0097683,
+      0.297001,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.101791,
+      -0.291456,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0484899,
+      -0.0284342,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1296007,
+      0.0333701,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1444698
+   },
+   "robot_joints": [
+    0.0248422,
+    -0.1686182,
+    -0.0220474,
+    -2.4805039,
+    -0.0103971,
+    2.2465249,
+    0.7905715,
+    0.0340464,
+    -0.0340661
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0024335,
+      0.304062,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.107366,
+      -0.292216,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.043254,
+      -0.0334255,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1726422,
+      0.0255525,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1548966
+   },
+   "robot_joints": [
+    -0.0117879,
+    -0.1710775,
+    -0.0104712,
+    -2.4104118,
+    0.0023581,
+    2.2115238,
+    0.7754529,
+    0.0340581,
+    -0.0340541
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.003234,
+      0.305165,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.105635,
+      -0.305279,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0109283,
+      -0.0272434,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1420974,
+      0.0286419,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1407626
+   },
+   "robot_joints": [
+    -0.0175485,
+    -0.1802054,
+    -0.0043808,
+    -2.4394078,
+    -0.006235,
+    2.2068855,
+    0.788372,
+    0.0340472,
+    -0.0340648
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0053599,
+      0.2961,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0906997,
+      -0.302646,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0296744,
+      -0.0504263,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1550614,
+      0.0303009,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.150429
+   },
+   "robot_joints": [
+    -0.0032588,
+    -0.1777844,
+    0.003554,
+    -2.4707822,
+    -0.013702,
+    2.2551899,
+    0.7966753,
+    0.0340572,
+    -0.0340538
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0038609,
+      0.297297,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0935439,
+      -0.293955,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0525924,
+      -0.0295432,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1558891,
+      0.0608213,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1402447
+   },
+   "robot_joints": [
+    0.0209963,
+    -0.1850173,
+    0.0006272,
+    -2.4312155,
+    0.0130581,
+    2.2232552,
+    0.7942679,
+    0.0340808,
+    -0.0340303
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.001978,
+      0.306078,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.109945,
+      -0.293318,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0548989,
+      -0.0371884,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1517027,
+      0.0339097,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1507011
+   },
+   "robot_joints": [
+    -0.0349625,
+    -0.1421738,
+    -0.0010249,
+    -2.4129143,
+    -0.0047402,
+    2.2256722,
+    0.8045066,
+    0.0340311,
+    -0.0340802
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0073554,
+      0.306837,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0908227,
+      -0.307128,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0402413,
+      -0.0450836,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.167467,
+      0.0325722,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.140228
+   },
+   "robot_joints": [
+    0.020335,
+    -0.1449134,
+    -0.0014329,
+    -2.4212707,
+    0.005647,
+    2.2572945,
+    0.795721,
+    0.0340664,
+    -0.0340454
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0083555,
+      0.304984,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0994527,
+      -0.306524,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0215811,
+      -0.03794,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1530767,
+      0.0459143,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1457476
+   },
+   "robot_joints": [
+    -0.0090511,
+    -0.1470529,
+    -0.0034842,
+    -2.4460623,
+    -0.0010546,
+    2.2392181,
+    0.7746009,
+    0.0340537,
+    -0.0340585
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0086717,
+      0.306611,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.101726,
+      -0.308779,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0097591,
+      -0.0631954,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1275582,
+      0.0501723,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1578937
+   },
+   "robot_joints": [
+    0.0035523,
+    -0.184919,
+    0.0249224,
+    -2.4292611,
+    -0.0156956,
+    2.2227053,
+    0.7978817,
+    0.0340421,
+    -0.0340695
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0088763,
+      0.299493,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0987105,
+      -0.297775,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0478115,
+      -0.035322,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1380248,
+      0.0520144,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1492604
+   },
+   "robot_joints": [
+    -0.0238182,
+    -0.1426888,
+    -0.0040682,
+    -2.4430826,
+    -0.0081114,
+    2.2460996,
+    0.763079,
+    0.0340375,
+    -0.0340737
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0034832,
+      0.298631,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0906552,
+      -0.309199,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0151488,
+      -0.030395,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1593434,
+      0.0678433,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1423013
+   },
+   "robot_joints": [
+    0.0230457,
+    -0.1893068,
+    -0.0134738,
+    -2.454263,
+    -0.0059391,
+    2.2478912,
+    0.7873895,
+    0.0340564,
+    -0.0340558
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.000932,
+      0.302326,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.10474,
+      -0.29807,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0341046,
+      -0.0708484,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1390459,
+      0.0450252,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.151496
+   },
+   "robot_joints": [
+    0.0149536,
+    -0.1552748,
+    0.0120415,
+    -2.4578549,
+    0.0027119,
+    2.2357803,
+    0.7923644,
+    0.0340631,
+    -0.0340486
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0086697,
+      0.303939,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0979261,
+      -0.299083,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.006007,
+      -0.0300291,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1504223,
+      0.0352224,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1531533
+   },
+   "robot_joints": [
+    -0.0167126,
+    -0.159327,
+    -0.0151528,
+    -2.464024,
+    -0.0125519,
+    2.2452498,
+    0.8220258,
+    0.0340369,
+    -0.0340749
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0085023,
+      0.300549,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.10329,
+      -0.2927,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0206384,
+      -0.071679,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1305811,
+      0.0618206,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1516298
+   },
+   "robot_joints": [
+    -0.0135303,
+    -0.1617549,
+    0.0135424,
+    -2.4312251,
+    -0.0009178,
+    2.2207136,
+    0.7853884,
+    0.034049,
+    -0.0340633
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0070941,
+      0.296454,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0948652,
+      -0.306608,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0473958,
+      -0.0701146,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1502092,
+      0.0608023,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1500569
+   },
+   "robot_joints": [
+    -0.0096396,
+    -0.1698029,
+    0.0066143,
+    -2.4832617,
+    0.0005173,
+    2.241713,
+    0.7888224,
+    0.0340515,
+    -0.0340608
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0083748,
+      0.309038,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0901733,
+      -0.303902,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0330774,
+      -0.0480783,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1703881,
+      0.0263904,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1434568
+   },
+   "robot_joints": [
+    -0.0126393,
+    -0.1789546,
+    -0.0076591,
+    -2.4620626,
+    0.0055559,
+    2.2164475,
+    0.777666,
+    0.0340592,
+    -0.0340528
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0053466,
+      0.296202,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0909559,
+      -0.295166,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0258967,
+      -0.0371374,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1283279,
+      0.0631558,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1506574
+   },
+   "robot_joints": [
+    -0.0236789,
+    -0.1617043,
+    0.0032507,
+    -2.4552607,
+    -0.0065773,
+    2.2222413,
+    0.7774237,
+    0.034033,
+    -0.0340784
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0029851,
+      0.301592,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0939046,
+      -0.307587,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0450134,
+      -0.0625676,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1306837,
+      0.0422411,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1501618
+   },
+   "robot_joints": [
+    -0.0226667,
+    -0.1046611,
+    -0.0142374,
+    -2.4110186,
+    0.0082014,
+    2.210966,
+    0.8067846,
+    0.0340568,
+    -0.0340548
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0024174,
+      0.298793,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0932442,
+      -0.297036,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0445005,
+      -0.0442585,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1615442,
+      0.0257391,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1408752
+   },
+   "robot_joints": [
+    0.0006555,
+    -0.1732767,
+    -0.0053382,
+    -2.4334515,
+    0.004364,
+    2.2160645,
+    0.7881367,
+    0.034064,
+    -0.0340485
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0003758,
+      0.303118,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.100473,
+      -0.30306,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0526416,
+      -0.0404622,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1737662,
+      0.0506685,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1403842
+   },
+   "robot_joints": [
+    0.0298194,
+    -0.1436614,
+    -0.0298906,
+    -2.4340373,
+    -0.0014788,
+    2.2378313,
+    0.7948244,
+    0.0340599,
+    -0.0340526
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0098321,
+      0.294198,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0933443,
+      -0.300785,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0539515,
+      -0.0497557,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1688387,
+      0.0596675,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.143018
+   },
+   "robot_joints": [
+    0.0129876,
+    -0.1642764,
+    0.0244927,
+    -2.4381063,
+    -0.0159741,
+    2.2711166,
+    0.797959,
+    0.0340422,
+    -0.0340689
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0025217,
+      0.299961,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.107839,
+      -0.300293,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.042072,
+      -0.0683408,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1274228,
+      0.0274943,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1559618
+   },
+   "robot_joints": [
+    0.0035702,
+    -0.1135854,
+    -0.0585667,
+    -2.4163346,
+    0.030332,
+    2.2562807,
+    0.8035278,
+    0.0340755,
+    -0.0340352
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0064109,
+      0.305184,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0939088,
+      -0.302071,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0368314,
+      -0.0504706,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1667493,
+      0.0324994,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1561908
+   },
+   "robot_joints": [
+    -0.001425,
+    -0.1481454,
+    -0.0213037,
+    -2.4634452,
+    -0.0083527,
+    2.2610139,
+    0.780092,
+    0.0340453,
+    -0.0340665
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0094279,
+      0.298221,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.097147,
+      -0.306293,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0185545,
+      -0.0283979,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1456085,
+      0.0260284,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1589298
+   },
+   "robot_joints": [
+    0.0027505,
+    -0.1333838,
+    0.0044902,
+    -2.4348894,
+    -0.0120006,
+    2.2415126,
+    0.7997114,
+    0.0340264,
+    -0.0340799
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0074863,
+      0.304306,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0961183,
+      -0.290695,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0256351,
+      -0.0527787,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1466957,
+      0.0273999,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.154558
+   },
+   "robot_joints": [
+    0.0077437,
+    -0.1524945,
+    0.0112198,
+    -2.431783,
+    -0.0037361,
+    2.2398243,
+    0.7733697,
+    0.0340548,
+    -0.034057
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0077438,
+      0.30217,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.100882,
+      -0.306157,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0179756,
+      -0.0368021,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.168706,
+      0.0624471,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1433214
+   },
+   "robot_joints": [
+    0.0253362,
+    -0.1539858,
+    -0.0236382,
+    -2.4627883,
+    -0.0128067,
+    2.2285857,
+    0.8071641,
+    0.0340532,
+    -0.0340591
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0093936,
+      0.29828,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0992831,
+      -0.305498,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0361887,
+      -0.0292861,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.13092,
+      0.0278301,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1569634
+   },
+   "robot_joints": [
+    -0.0043147,
+    -0.1535088,
+    -0.0471893,
+    -2.4232419,
+    0.0057284,
+    2.2248945,
+    0.7983039,
+    0.0340415,
+    -0.0340694
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0010233,
+      0.290452,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0948799,
+      -0.308126,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0221465,
+      -0.0535975,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1656815,
+      0.037248,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1430241
+   },
+   "robot_joints": [
+    0.0022939,
+    -0.1801861,
+    0.0051439,
+    -2.4325544,
+    0.0021863,
+    2.2135087,
+    0.7894044,
+    0.0340595,
+    -0.0340528
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0036214,
+      0.30761,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.109646,
+      -0.298725,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0299891,
+      -0.0344041,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1586987,
+      0.0387951,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.144993
+   },
+   "robot_joints": [
+    0.009826,
+    -0.1425073,
+    0.0246407,
+    -2.4213391,
+    0.0354761,
+    2.2500843,
+    0.8014329,
+    0.0340913,
+    -0.0340197
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0084494,
+      0.29588,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.102718,
+      -0.306006,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.016198,
+      -0.0335812,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1605871,
+      0.0668066,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.14902
+   },
+   "robot_joints": [
+    0.018071,
+    -0.1535236,
+    0.0079082,
+    -2.4604299,
+    0.0216541,
+    2.1920316,
+    0.8034806,
+    0.0340774,
+    -0.034034
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0025859,
+      0.290439,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0900063,
+      -0.300043,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0529517,
+      -0.0604759,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1316462,
+      0.0481269,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1431246
+   },
+   "robot_joints": [
+    0.0138194,
+    -0.1736973,
+    -0.0128417,
+    -2.4202431,
+    0.0032577,
+    2.2325524,
+    0.7841058,
+    0.0340785,
+    -0.0340324
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0073238,
+      0.291895,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0978053,
+      -0.29105,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0108062,
+      -0.0648787,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1703675,
+      0.0484208,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1520974
+   },
+   "robot_joints": [
+    0.0041157,
+    -0.1543849,
+    0.0006553,
+    -2.4501759,
+    -0.005971,
+    2.2464138,
+    0.7778077,
+    0.0340515,
+    -0.0340609
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0062304,
+      0.302037,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.10399,
+      -0.302815,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0158526,
+      -0.0462304,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1740162,
+      0.0599227,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1474128
+   },
+   "robot_joints": [
+    0.0399433,
+    -0.1875679,
+    0.0081115,
+    -2.4474593,
+    -0.0021802,
+    2.2258678,
+    0.7708626,
+    0.0340659,
+    -0.0340452
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0029604,
+      0.306355,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0911981,
+      -0.30305,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0106448,
+      -0.0487908,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1473828,
+      0.0290617,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1430966
+   },
+   "robot_joints": [
+    -0.0514635,
+    -0.1783556,
+    0.0046156,
+    -2.4331387,
+    0.0163519,
+    2.2133096,
+    0.8210601,
+    0.0340673,
+    -0.0340406
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      8.09e-05,
+      0.299719,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0953562,
+      -0.295925,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0237893,
+      -0.0255728,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.171991,
+      0.0290949,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1456615
+   },
+   "robot_joints": [
+    -0.0252735,
+    -0.1409874,
+    -0.017927,
+    -2.454443,
+    0.0013325,
+    2.2531043,
+    0.7901951,
+    0.0340269,
+    -0.034083
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0096462,
+      0.304757,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0976249,
+      -0.292765,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0370531,
+      -0.0408515,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.157193,
+      0.034915,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1573814
+   },
+   "robot_joints": [
+    -0.0049577,
+    -0.154221,
+    0.0128287,
+    -2.4744144,
+    0.0072464,
+    2.2465656,
+    0.7786503,
+    0.0340746,
+    -0.0340373
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0064924,
+      0.297342,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.104215,
+      -0.301263,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0474911,
+      -0.0501761,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1546033,
+      0.0407139,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1552303
+   },
+   "robot_joints": [
+    0.0049149,
+    -0.1431568,
+    -0.011115,
+    -2.3961066,
+    0.0075566,
+    2.2443323,
+    0.8450769,
+    0.0340679,
+    -0.0340445
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0072168,
+      0.304692,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.101856,
+      -0.299222,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0392452,
+      -0.0324404,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1424001,
+      0.0326727,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1548864
+   },
+   "robot_joints": [
+    0.0185733,
+    -0.1697428,
+    0.0124799,
+    -2.4464513,
+    -0.0008196,
+    2.2339697,
+    0.7991757,
+    0.0340599,
+    -0.0340518
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0016272,
+      0.296414,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.104568,
+      -0.292467,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0392134,
+      -0.0629273,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.168134,
+      0.0680291,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1425315
+   },
+   "robot_joints": [
+    -0.0072461,
+    -0.1776694,
+    -0.0062855,
+    -2.4689736,
+    -0.0044773,
+    2.231083,
+    0.7807062,
+    0.0340486,
+    -0.0340634
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0034875,
+      0.304301,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.10459,
+      -0.294752,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0204345,
+      -0.0398428,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1305501,
+      0.0293217,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1569174
+   },
+   "robot_joints": [
+    -0.0149692,
+    -0.1687611,
+    0.006252,
+    -2.4830182,
+    -0.0073731,
+    2.2094889,
+    0.7747606,
+    0.0340453,
+    -0.0340669
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0017267,
+      0.305582,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.094009,
+      -0.293465,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0116949,
+      -0.0599967,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1537101,
+      0.0349084,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1564052
+   },
+   "robot_joints": [
+    0.0134325,
+    -0.1436192,
+    0.0078279,
+    -2.4339604,
+    -0.0176884,
+    2.2258576,
+    0.8254845,
+    0.0340423,
+    -0.0340695
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.007293,
+      0.29358,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.101092,
+      -0.30949,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.047077,
+      -0.0533383,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1541502,
+      0.0673357,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1569377
+   },
+   "robot_joints": [
+    -0.0034427,
+    -0.1234779,
+    -0.0156682,
+    -2.3859568,
+    0.00562,
+    2.2323989,
+    0.8238614,
+    0.0340579,
+    -0.0340542
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0027037,
+      0.293839,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0958246,
+      -0.305819,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.054178,
+      -0.0617904,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1678642,
+      0.0365981,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1580635
+   },
+   "robot_joints": [
+    0.0013607,
+    -0.14981,
+    0.0238148,
+    -2.4470459,
+    -0.0100028,
+    2.2404359,
+    0.8207699,
+    0.0340614,
+    -0.0340496
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0008793,
+      0.297589,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0971486,
+      -0.297272,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0314513,
+      -0.0635429,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1717375,
+      0.0643548,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1401296
+   },
+   "robot_joints": [
+    0.0311179,
+    -0.1417468,
+    -0.0058528,
+    -2.4408314,
+    -0.0020372,
+    2.2314658,
+    0.8029381,
+    0.0340574,
+    -0.0340531
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0008336,
+      0.308695,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0944429,
+      -0.300995,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0359393,
+      -0.074114,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1539916,
+      0.04638,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1550443
+   },
+   "robot_joints": [
+    -0.0057399,
+    -0.1566976,
+    0.0281212,
+    -2.4166573,
+    0.0006552,
+    2.2445701,
+    0.8142387,
+    0.0340917,
+    -0.0340159
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0002693,
+      0.308137,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.108154,
+      -0.29218,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0063692,
+      -0.0388228,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1505052,
+      0.0576758,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1563273
+   },
+   "robot_joints": [
+    0.0201929,
+    -0.1334369,
+    -0.0026417,
+    -2.4379182,
+    -0.0231554,
+    2.2215211,
+    0.8044169,
+    0.0340522,
+    -0.0340568
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0020091,
+      0.30664,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.104177,
+      -0.30839,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0405077,
+      -0.027016,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1592375,
+      0.0525396,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.14749
+   },
+   "robot_joints": [
+    -0.0328161,
+    -0.1755323,
+    0.0077291,
+    -2.450756,
+    0.0056714,
+    2.2255915,
+    0.7952408,
+    0.0340508,
+    -0.0340608
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0049097,
+      0.296953,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.107021,
+      -0.293112,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0233911,
+      -0.0329302,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.170901,
+      0.0564996,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1467452
+   },
+   "robot_joints": [
+    -0.0005493,
+    -0.1515695,
+    -0.0013098,
+    -2.4245407,
+    -0.003275,
+    2.2238386,
+    0.7815692,
+    0.0340608,
+    -0.0340504
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0087822,
+      0.297961,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0902813,
+      -0.297764,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0201741,
+      -0.0382679,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1390017,
+      0.0527245,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.159183
+   },
+   "robot_joints": [
+    0.011519,
+    -0.1822693,
+    -0.0073859,
+    -2.4306866,
+    0.0083925,
+    2.2677571,
+    0.7947618,
+    0.0340658,
+    -0.0340464
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0096173,
+      0.308555,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.09309,
+      -0.290129,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0061556,
+      -0.0671802,
+      -0.0016141
+     ],
+     "quat": [
+      0.7071068,
+      -1.24e-05,
+      -2.2e-06,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.128841,
+      0.0727269,
+      -0.0011516
+     ],
+     "quat": [
+      -0.0,
+      -6.9e-06,
+      4.17e-05,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1439927
+   },
+   "robot_joints": [
+    0.0104256,
+    -0.1630426,
+    0.0111282,
+    -2.4617526,
+    -0.0044863,
+    2.240243,
+    0.7908595,
+    0.0340545,
+    -0.0340575
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0046043,
+      0.2908195,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0937346,
+      -0.2917449,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0465327,
+      -0.0598293,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1508367,
+      0.0595595,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1460354
+   },
+   "robot_joints": [
+    -0.0267086,
+    -0.1751122,
+    -0.0214867,
+    -2.4707205,
+    0.003367,
+    2.210649,
+    0.8050911,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0090093,
+      0.2928832,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1037634,
+      -0.3015335,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0140946,
+      -0.0657437,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1709999,
+      0.0567338,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1525492
+   },
+   "robot_joints": [
+    -0.0374361,
+    -0.1826508,
+    -0.0099179,
+    -2.4727762,
+    -0.0389012,
+    2.257834,
+    0.8149208,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0040302,
+      0.3062845,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.097998,
+      -0.2954288,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0296856,
+      -0.0656421,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.155758,
+      0.0488387,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1408955
+   },
+   "robot_joints": [
+    -0.0082206,
+    -0.1628291,
+    -0.0191917,
+    -2.4278718,
+    -0.0307913,
+    2.1995142,
+    0.7438297,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0052638,
+      0.3060255,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1081174,
+      -0.3013375,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.031533,
+      -0.0370666,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1486613,
+      0.0353213,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1431778
+   },
+   "robot_joints": [
+    -0.001861,
+    -0.1568186,
+    0.0227378,
+    -2.4258731,
+    0.0057568,
+    2.2332824,
+    0.7702596,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0002266,
+      0.3095249,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0978529,
+      -0.3024703,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0418431,
+      -0.0623217,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1326343,
+      0.0536748,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1537645
+   },
+   "robot_joints": [
+    -0.0179416,
+    -0.2057094,
+    -0.0096782,
+    -2.4413566,
+    0.0081718,
+    2.2083949,
+    0.7501352,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0061588,
+      0.3003065,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1089214,
+      -0.3023326,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0055677,
+      -0.025699,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1451545,
+      0.0486767,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1549513
+   },
+   "robot_joints": [
+    0.0197331,
+    -0.1607348,
+    0.0073115,
+    -2.4327649,
+    -0.0180515,
+    2.270123,
+    0.7760258,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0031346,
+      0.2973813,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0902511,
+      -0.2973449,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0158334,
+      -0.0470882,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1386178,
+      0.049568,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1558509
+   },
+   "robot_joints": [
+    0.0501865,
+    -0.1713757,
+    -0.0067711,
+    -2.4000634,
+    -0.0062399,
+    2.2401685,
+    0.7521914,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0079443,
+      0.3055137,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1039967,
+      -0.2925289,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0293548,
+      -0.0366534,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.134578,
+      0.0388821,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1529736
+   },
+   "robot_joints": [
+    -0.0167339,
+    -0.1409461,
+    0.0083813,
+    -2.4719908,
+    0.0140926,
+    2.2374247,
+    0.78955,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0097455,
+      0.2963742,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0926021,
+      -0.3021783,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0530583,
+      -0.0504325,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1661964,
+      0.0557247,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1540266
+   },
+   "robot_joints": [
+    0.0141341,
+    -0.1929236,
+    0.005207,
+    -2.4819654,
+    -0.0039715,
+    2.220404,
+    0.7906651,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0042637,
+      0.302063,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0956785,
+      -0.2916924,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0123977,
+      -0.0510023,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1518277,
+      0.0390693,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1534538
+   },
+   "robot_joints": [
+    0.0328346,
+    -0.1563219,
+    -0.0258773,
+    -2.454963,
+    0.0438405,
+    2.1974411,
+    0.7614876,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0058464,
+      0.3065689,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0997439,
+      -0.3072816,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0488387,
+      -0.0629474,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1295615,
+      0.0423118,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1554062
+   },
+   "robot_joints": [
+    0.006159,
+    -0.1850445,
+    -0.0367971,
+    -2.4589115,
+    -0.0103043,
+    2.2358967,
+    0.7693322,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -1.44e-05,
+      0.30203,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1070415,
+      -0.2914358,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0363446,
+      -0.0626163,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1362632,
+      0.0315358,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1494682
+   },
+   "robot_joints": [
+    0.0128061,
+    -0.1282486,
+    0.003334,
+    -2.4627623,
+    -0.0209302,
+    2.2483321,
+    0.7963411,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0089351,
+      0.2937864,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1030022,
+      -0.3053892,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0396627,
+      -0.0734163,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1270408,
+      0.0571178,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1488957
+   },
+   "robot_joints": [
+    0.0037987,
+    -0.1487312,
+    -0.0323547,
+    -2.4308161,
+    0.0083056,
+    2.2671279,
+    0.7665803,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0071061,
+      0.3062205,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.108456,
+      -0.2910707,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.052249,
+      -0.0692867,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1380629,
+      0.0719553,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1413688
+   },
+   "robot_joints": [
+    0.0224273,
+    -0.1592555,
+    -0.0302038,
+    -2.4209679,
+    -0.0071287,
+    2.2483118,
+    0.7915816,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0027811,
+      0.3040548,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0971737,
+      -0.2990327,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0232005,
+      -0.0611441,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.165745,
+      0.0401522,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.150916
+   },
+   "robot_joints": [
+    -0.0008503,
+    -0.1666204,
+    0.00479,
+    -2.4093588,
+    -0.023272,
+    2.2106099,
+    0.7942704,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0063163,
+      0.2968881,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0985681,
+      -0.3070751,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0388172,
+      -0.0456544,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1332605,
+      0.0455043,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1550346
+   },
+   "robot_joints": [
+    -0.0040403,
+    -0.1304608,
+    -0.0060104,
+    -2.4389268,
+    0.0057046,
+    2.2429959,
+    0.7727071,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0013851,
+      0.2918815,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0975698,
+      -0.3095669,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0132459,
+      -0.0361892,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1418572,
+      0.0726092,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1423604
+   },
+   "robot_joints": [
+    -0.0235116,
+    -0.1771972,
+    -0.0062333,
+    -2.403539,
+    0.0424783,
+    2.2138183,
+    0.7739659,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0067805,
+      0.3011549,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1057012,
+      -0.3022835,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0065356,
+      -0.0556887,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1600864,
+      0.0274438,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1545432
+   },
+   "robot_joints": [
+    -0.0228266,
+    -0.1514283,
+    0.0193494,
+    -2.4477251,
+    -0.0104592,
+    2.2287181,
+    0.8210662,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0043483,
+      0.2956165,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0906046,
+      -0.2987215,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0226101,
+      -0.0684334,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1491437,
+      0.0489377,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1545
+   },
+   "robot_joints": [
+    0.0322286,
+    -0.13661,
+    -0.0112709,
+    -2.4571897,
+    0.0343977,
+    2.2181141,
+    0.7846815,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0085174,
+      0.2954774,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1037891,
+      -0.2956363,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0097489,
+      -0.0425129,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1305676,
+      0.0712325,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1498788
+   },
+   "robot_joints": [
+    0.0166744,
+    -0.1603359,
+    0.01017,
+    -2.4668283,
+    -0.0173624,
+    2.2041229,
+    0.7920794,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0007771,
+      0.2924344,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1018166,
+      -0.3085672,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0270662,
+      -0.0262887,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1505968,
+      0.0512913,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1517565
+   },
+   "robot_joints": [
+    0.0323752,
+    -0.1486527,
+    -0.0005876,
+    -2.4523183,
+    -0.0313813,
+    2.2273894,
+    0.7924346,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0021169,
+      0.304196,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0973857,
+      -0.2903838,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0122757,
+      -0.0548113,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1641725,
+      0.0386766,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1456061
+   },
+   "robot_joints": [
+    -0.0030489,
+    -0.1946986,
+    -0.0216189,
+    -2.4465351,
+    -0.0091055,
+    2.2368991,
+    0.7958482,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0060141,
+      0.2917712,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1008133,
+      -0.2902465,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0096044,
+      -0.0268555,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1680716,
+      0.0538059,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.15668
+   },
+   "robot_joints": [
+    0.0004787,
+    -0.1985424,
+    -0.0298524,
+    -2.4364026,
+    0.0395375,
+    2.2410607,
+    0.7718682,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0028292,
+      0.2925729,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0969331,
+      -0.2929309,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0100334,
+      -0.0341567,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1558082,
+      0.0386576,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1434793
+   },
+   "robot_joints": [
+    -0.0061285,
+    -0.1632535,
+    0.0069016,
+    -2.4807512,
+    0.0269018,
+    2.1779619,
+    0.7993841,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0018965,
+      0.3014948,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0987157,
+      -0.2986063,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.022926,
+      -0.0635885,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1257069,
+      0.0290025,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1427332
+   },
+   "robot_joints": [
+    0.0003686,
+    -0.1613698,
+    -0.0028349,
+    -2.4617145,
+    -0.0091796,
+    2.2184417,
+    0.7969505,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0099938,
+      0.294332,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1099595,
+      -0.3061383,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.006882,
+      -0.0422309,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1301646,
+      0.0483416,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1488112
+   },
+   "robot_joints": [
+    -0.0355154,
+    -0.1641902,
+    -0.0122623,
+    -2.4515354,
+    0.0134915,
+    2.2220203,
+    0.8110942,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.005312,
+      0.2913522,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0937377,
+      -0.2990333,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0523803,
+      -0.0629301,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1268143,
+      0.0503177,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1470086
+   },
+   "robot_joints": [
+    0.0020786,
+    -0.1571294,
+    -0.0071176,
+    -2.4544939,
+    -0.0176547,
+    2.2076612,
+    0.8105175,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0037237,
+      0.2924239,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0913758,
+      -0.2942067,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0471883,
+      -0.0602811,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1551338,
+      0.035789,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1582516
+   },
+   "robot_joints": [
+    0.0036325,
+    -0.1707551,
+    -0.008369,
+    -2.445663,
+    0.0173139,
+    2.2420519,
+    0.7993065,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0076979,
+      0.3053142,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.108996,
+      -0.3034117,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0531979,
+      -0.0254505,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1553849,
+      0.0412876,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1502854
+   },
+   "robot_joints": [
+    0.0014019,
+    -0.1657743,
+    -0.0088979,
+    -2.4491055,
+    0.0004226,
+    2.2424732,
+    0.8357877,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0001264,
+      0.3003847,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1074156,
+      -0.3095854,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0274537,
+      -0.0691633,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1576775,
+      0.0701349,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1466437
+   },
+   "robot_joints": [
+    0.0006021,
+    -0.1557834,
+    -0.0198068,
+    -2.3968833,
+    0.0133435,
+    2.2079342,
+    0.7655602,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0014179,
+      0.2918455,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.094346,
+      -0.2926484,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0535027,
+      -0.0263655,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1510505,
+      0.0499305,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1549092
+   },
+   "robot_joints": [
+    0.0112302,
+    -0.1391082,
+    -0.0186772,
+    -2.4654114,
+    -0.008991,
+    2.2670766,
+    0.7974529,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0086464,
+      0.3034546,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0964514,
+      -0.3092068,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0262497,
+      -0.0321573,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1448388,
+      0.0480427,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1431152
+   },
+   "robot_joints": [
+    0.0193221,
+    -0.1782122,
+    -0.0003116,
+    -2.4753023,
+    0.0246771,
+    2.184757,
+    0.7777379,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0014446,
+      0.2975427,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0962677,
+      -0.2905554,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0328524,
+      -0.0667032,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1337112,
+      0.040011,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1444913
+   },
+   "robot_joints": [
+    -0.0215924,
+    -0.1361092,
+    -0.0025212,
+    -2.4120712,
+    0.0354823,
+    2.2237779,
+    0.7794047,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0013698,
+      0.3081621,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0982244,
+      -0.3028175,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0313059,
+      -0.04188,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1651271,
+      0.0690885,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.158228
+   },
+   "robot_joints": [
+    0.0019562,
+    -0.1726946,
+    -0.0251082,
+    -2.4624567,
+    0.0216557,
+    2.2447282,
+    0.7901156,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0074435,
+      0.2948548,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1003182,
+      -0.2942293,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0139377,
+      -0.0636703,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1584994,
+      0.0385893,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1482058
+   },
+   "robot_joints": [
+    -0.029491,
+    -0.1826469,
+    0.0094331,
+    -2.4313271,
+    0.0288678,
+    2.2050782,
+    0.8033027,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0008301,
+      0.3087001,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1080643,
+      -0.3099822,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0237753,
+      -0.0657645,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.155221,
+      0.0579215,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1569427
+   },
+   "robot_joints": [
+    -0.0020434,
+    -0.1592286,
+    0.0124795,
+    -2.4688996,
+    -0.0127945,
+    2.2591837,
+    0.7750002,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0020353,
+      0.3078766,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0963399,
+      -0.2997784,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0538732,
+      -0.0524575,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1545887,
+      0.0597403,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.152637
+   },
+   "robot_joints": [
+    0.0405097,
+    -0.1785582,
+    -0.0283189,
+    -2.4742603,
+    -0.0052427,
+    2.1744643,
+    0.7869639,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0032334,
+      0.2913799,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1036208,
+      -0.3009981,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0244805,
+      -0.0553412,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1680356,
+      0.03725,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1503584
+   },
+   "robot_joints": [
+    0.0115568,
+    -0.1524636,
+    0.028277,
+    -2.4380088,
+    0.0169494,
+    2.2295979,
+    0.7998818,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0050053,
+      0.3044076,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0913486,
+      -0.3092095,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0103218,
+      -0.0623701,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1658265,
+      0.0260395,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1460975
+   },
+   "robot_joints": [
+    -0.0040605,
+    -0.1406206,
+    -0.0267693,
+    -2.4180668,
+    -0.0030703,
+    2.2117358,
+    0.817836,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0007867,
+      0.2927175,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0984163,
+      -0.2941743,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0095586,
+      -0.0642582,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1453416,
+      0.0498268,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1580324
+   },
+   "robot_joints": [
+    -0.0192886,
+    -0.1521396,
+    0.0105454,
+    -2.4753394,
+    0.0079939,
+    2.2621629,
+    0.7739098,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0038683,
+      0.3088384,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0961896,
+      -0.291552,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0300577,
+      -0.0488457,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1548015,
+      0.072912,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1504377
+   },
+   "robot_joints": [
+    -0.0028948,
+    -0.1686602,
+    -0.0161341,
+    -2.4573751,
+    0.0214456,
+    2.2545418,
+    0.7893615,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0053586,
+      0.2925194,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0930186,
+      -0.3030043,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0201512,
+      -0.0334339,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.169383,
+      0.0414949,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1455734
+   },
+   "robot_joints": [
+    -0.0078064,
+    -0.1310022,
+    0.0202467,
+    -2.462346,
+    -0.0260514,
+    2.2618705,
+    0.8119625,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0012224,
+      0.307172,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1081165,
+      -0.2904876,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0548466,
+      -0.0550383,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1346461,
+      0.060613,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1579016
+   },
+   "robot_joints": [
+    -0.005077,
+    -0.2084394,
+    -0.0084573,
+    -2.4137651,
+    0.0002521,
+    2.1893218,
+    0.7837074,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0091245,
+      0.2904006,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0982571,
+      -0.3055059,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0287979,
+      -0.0742064,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1612547,
+      0.0499169,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1419704
+   },
+   "robot_joints": [
+    0.0062424,
+    -0.1755965,
+    -0.0121531,
+    -2.4507511,
+    0.012687,
+    2.2295259,
+    0.7872561,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0048377,
+      0.2981154,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.1067537,
+      -0.2928541,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0210883,
+      -0.0502218,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1361839,
+      0.0348173,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1576413
+   },
+   "robot_joints": [
+    -0.0406353,
+    -0.1481079,
+    -0.0149429,
+    -2.4111415,
+    0.0165206,
+    2.2011751,
+    0.7647574,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0005698,
+      0.305273,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0997954,
+      -0.2944132,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0295184,
+      -0.0362478,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1568524,
+      0.0285602,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1512989
+   },
+   "robot_joints": [
+    0.035645,
+    -0.1677952,
+    0.0210809,
+    -2.4396048,
+    -0.024183,
+    2.2473772,
+    0.8101174,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      -0.0084555,
+      0.2954514,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0913194,
+      -0.3083011,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.025307,
+      -0.0620025,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1393857,
+      0.0727139,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1456563
+   },
+   "robot_joints": [
+    0.0206392,
+    -0.1595803,
+    0.0210783,
+    -2.4358606,
+    -0.0222168,
+    2.2292174,
+    0.7817956,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0050734,
+      0.2993036,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.090663,
+      -0.303585,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0393197,
+      -0.0265971,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1477457,
+      0.0730548,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1446581
+   },
+   "robot_joints": [
+    -0.0280071,
+    -0.1552653,
+    0.0017835,
+    -2.4540761,
+    0.0471287,
+    2.1972319,
+    0.7812461,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0019155,
+      0.300276,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0969501,
+      -0.2927377,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0177251,
+      -0.0573296,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1740396,
+      0.041977,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1444214
+   },
+   "robot_joints": [
+    -0.0289637,
+    -0.1505609,
+    0.0199321,
+    -2.4466018,
+    0.001655,
+    2.2359808,
+    0.794287,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "white_cabinet_1": {
+     "position": [
+      0.0018643,
+      0.297839,
+      -0.0045868
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "wine_rack_1": {
+     "position": [
+      -0.0968837,
+      -0.3097283,
+      0.002189
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "akita_black_bowl_1": {
+     "position": [
+      0.0447423,
+      -0.0273733,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "wine_bottle_1": {
+     "position": [
+      -0.1340146,
+      0.0305923,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "white_cabinet_1/top_level": 0.0,
+    "white_cabinet_1/middle_level": 0.0,
+    "white_cabinet_1/bottom_level": -0.1532445
+   },
+   "robot_joints": [
+    -0.0215608,
+    -0.1379987,
+    0.001962,
+    -2.4284859,
+    -0.0318931,
+    2.2333338,
+    0.7867395,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "close",
+   "args": [
+    "white_cabinet_1_bottom_region"
+   ],
+   "params": {
+    "joint": {
+     "instance": "white_cabinet_1",
+     "joint": "bottom_level",
+     "op": "above",
+     "value": 0.0,
+     "inclusive": false
+    }
+   },
+   "region": {
+    "kind": "site",
+    "instance": "white_cabinet_1",
+    "name": "bottom_region",
+    "pos": [
+     0.00328,
+     0.01128,
+     0.04701
+    ],
+    "quat": [
+     0.7071068,
+     0.0,
+     0.7071068,
+     0.0
+    ],
+    "size": [
+     0.02993,
+     0.07561,
+     0.10224
+    ],
+    "body": "cabinet_bottom",
+    "joint": "bottom_level"
+   }
+  },
+  {
+   "predicate": "in",
+   "args": [
+    "akita_black_bowl_1",
+    "white_cabinet_1_bottom_region"
+   ],
+   "params": {
+    "grasp": {
+     "position": [
+      -0.05,
+      0.0,
+      0.03
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "carry": {
+     "position": [
+      -0.05,
+      0.0,
+      0.0
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "close": 0.0,
+    "joint": {
+     "instance": "white_cabinet_1",
+     "joint": "bottom_level",
+     "op": "below",
+     "value": -0.14,
+     "inclusive": false
+    },
+    "start_open": true
+   },
+   "region": {
+    "kind": "site",
+    "instance": "white_cabinet_1",
+    "name": "bottom_region",
+    "pos": [
+     0.00328,
+     0.01128,
+     0.04701
+    ],
+    "quat": [
+     0.7071068,
+     0.0,
+     0.7071068,
+     0.0
+    ],
+    "size": [
+     0.02993,
+     0.07561,
+     0.10224
+    ],
+    "body": "cabinet_bottom",
+    "joint": "bottom_level"
+   }
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.66,
+   0.0,
+   0.012
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.71035
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "akita_black_bowl_1": 0.025,
+  "wine_bottle_1": 0.025
+ }
+}

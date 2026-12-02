@@ -1,0 +1,6267 @@
+{
+ "benchmark": "libero",
+ "suite": "90",
+ "name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+ "language": [
+  "turn on the stove and put the frying pan on it",
+  "turn on the stove and put the frying pan on it"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "kitchen_table",
+    "size": [
+     1.0,
+     1.2,
+     0.05
+    ],
+    "height": 0.9,
+    "friction": 0.6
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "flat_stove_1",
+    "asset": "flat_stove",
+    "joints": [
+     {
+      "name": "button",
+      "kind": "revolute",
+      "body": "button"
+     }
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "name": "chefmate_8_frypan_1",
+    "asset": "chefmate_8_frypan",
+    "joints": []
+   },
+   {
+    "name": "moka_pot_1",
+    "asset": "moka_pot",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "flat_stove_1",
+   "low": [
+    -0.21,
+    0.19,
+    0.02
+   ],
+   "high": [
+    -0.19,
+    0.21,
+    0.02
+   ],
+   "yaw": [
+    0.0,
+    0.0
+   ],
+   "fixed": null,
+   "relation": "on flat_stove_1 kitchen_table_flat_stove_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "chefmate_8_frypan_1",
+   "low": [
+    -0.075,
+    -0.275,
+    0.07
+   ],
+   "high": [
+    -0.025,
+    -0.225,
+    0.07
+   ],
+   "yaw": [
+    1.5707963,
+    1.5707963
+   ],
+   "fixed": null,
+   "relation": "on chefmate_8_frypan_1 kitchen_table_frypan_init_region",
+   "on": "kitchen_table"
+  },
+  {
+   "instance": "moka_pot_1",
+   "low": [
+    0.025,
+    -0.025,
+    0.07
+   ],
+   "high": [
+    0.075,
+    0.025,
+    0.07
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on moka_pot_1 kitchen_table_moka_pot_init_region",
+   "on": "kitchen_table"
+  }
+ ],
+ "joint_states": [
+  {
+   "instance": "flat_stove_1",
+   "joint": "button",
+   "low": 0.0,
+   "high": 0.0
+  }
+ ],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205193,
+      0.206585,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0552832,
+      -0.2517302,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0420561,
+      -0.0128913,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0387394,
+    -0.1678795,
+    0.0057329,
+    -2.4259639,
+    -0.0352546,
+    2.2366098,
+    0.8001616,
+    0.0340448,
+    -0.0340496
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.204906,
+      0.201733,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0443201,
+      -0.2324134,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0257443,
+      -0.0099535,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0125496,
+    -0.1613487,
+    0.0135458,
+    -2.4463183,
+    -0.004341,
+    2.2266478,
+    0.7865606,
+    0.034049,
+    -0.0340626
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191927,
+      0.207207,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0624131,
+      -0.2540368,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0436971,
+      -0.0129981,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.002514,
+    -0.1425213,
+    0.0215261,
+    -2.4488757,
+    0.0098787,
+    2.2346588,
+    0.8177086,
+    0.034096,
+    -0.0339974
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205823,
+      0.191465,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0676869,
+      -0.2388979,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0672783,
+      -0.0048556,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0324242,
+    -0.1525863,
+    0.0185502,
+    -2.417419,
+    0.0198414,
+    2.2521916,
+    0.8180169,
+    0.0341273,
+    -0.0339139
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2062,
+      0.190562,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0306426,
+      -0.2543525,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0533123,
+      0.0014937,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0173472,
+    -0.149465,
+    0.0172671,
+    -2.4593727,
+    0.0023424,
+    2.2404458,
+    0.8075961,
+    0.0340622,
+    -0.0340494
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19157,
+      0.209203,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0574055,
+      -0.2432941,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.02964,
+      -0.0184493,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0081997,
+    -0.1617456,
+    -0.0145849,
+    -2.4383299,
+    0.006338,
+    2.2268338,
+    0.7739069,
+    0.0340775,
+    -0.0340348
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201343,
+      0.194153,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0370788,
+      -0.2375602,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0338952,
+      -0.022776,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0269866,
+    -0.1534407,
+    0.0130835,
+    -2.3931802,
+    0.0285084,
+    2.2560378,
+    0.8184877,
+    0.0341307,
+    -0.0339264
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.206311,
+      0.203856,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0737017,
+      -0.2424613,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0575156,
+      -0.0179207,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0071219,
+    -0.165336,
+    -0.0009118,
+    -2.444257,
+    -0.0116343,
+    2.2321889,
+    0.7832636,
+    0.034061,
+    -0.0340477
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.190546,
+      0.199663,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0291425,
+      -0.2746679,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0351279,
+      -0.0024622,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0136491,
+    -0.1635881,
+    -0.0036689,
+    -2.4243857,
+    0.0029128,
+    2.2176175,
+    0.7829908,
+    0.0340717,
+    -0.0340403
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191157,
+      0.205802,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.048766,
+      -0.2447923,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0553095,
+      0.0168211,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0260145,
+    -0.1503072,
+    -0.0298574,
+    -2.4354847,
+    -0.0152403,
+    2.2213007,
+    0.7500189,
+    0.0340273,
+    -0.0340826
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196502,
+      0.198704,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.03663,
+      -0.2580125,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0745092,
+      -0.0127386,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0075074,
+    -0.1531505,
+    -0.0072593,
+    -2.4326166,
+    -0.0105037,
+    2.2334601,
+    0.7892294,
+    0.0340372,
+    -0.034075
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.192977,
+      0.195078,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0393336,
+      -0.2456477,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0328285,
+      6.55e-05,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0324355,
+    -0.1401937,
+    0.0009116,
+    -2.4623244,
+    -0.0006191,
+    2.2406708,
+    0.7988018,
+    0.034069,
+    -0.0340424
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201116,
+      0.209312,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0504829,
+      -0.2299916,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0342765,
+      0.0043022,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0093383,
+    -0.1754374,
+    -0.0134047,
+    -2.4464308,
+    -0.004871,
+    2.2351737,
+    0.79338,
+    0.0340507,
+    -0.0340609
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.207409,
+      0.199242,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0275589,
+      -0.2588971,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0286094,
+      -0.0214838,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0008123,
+    -0.1444155,
+    -0.0051489,
+    -2.4331768,
+    0.0294772,
+    2.2128078,
+    0.8229417,
+    0.034078,
+    -0.0340344
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191125,
+      0.196655,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0530668,
+      -0.2743544,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0666399,
+      -0.0044414,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0013142,
+    -0.1455068,
+    0.0265007,
+    -2.413625,
+    -0.0199962,
+    2.2641183,
+    0.8058371,
+    0.0340721,
+    -0.0339901
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209663,
+      0.194409,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0411342,
+      -0.2326569,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.070213,
+      0.0053927,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0057758,
+    -0.1627131,
+    -0.0037454,
+    -2.4141192,
+    -0.0003358,
+    2.1997844,
+    0.7798731,
+    0.0340551,
+    -0.0340571
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.202485,
+      0.203362,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0339582,
+      -0.2388552,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0667236,
+      -0.0095204,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0198153,
+    -0.1590396,
+    0.0215617,
+    -2.4480402,
+    0.0056581,
+    2.2344867,
+    0.7849109,
+    0.034059,
+    -0.0340534
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.20558,
+      0.197138,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.050119,
+      -0.2636687,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0603372,
+      0.0162953,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0022422,
+    -0.1400961,
+    0.0171872,
+    -2.4364272,
+    0.0157311,
+    2.272042,
+    0.8431938,
+    0.0341056,
+    -0.0339493
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.199051,
+      0.195902,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0418456,
+      -0.2706793,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0730718,
+      0.0020071,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0096745,
+    -0.1958009,
+    0.0079692,
+    -2.4483342,
+    -0.003768,
+    2.2145812,
+    0.790813,
+    0.0340515,
+    -0.0340608
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.193216,
+      0.195625,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.033047,
+      -0.2274043,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0257063,
+      -0.0099498,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0291108,
+    -0.1444258,
+    -0.0211023,
+    -2.4545624,
+    -0.0042214,
+    2.2383255,
+    0.7969308,
+    0.0340572,
+    -0.0340551
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.196889,
+      0.207196,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0369245,
+      -0.260091,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0438588,
+      -0.003957,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0041235,
+    -0.1502349,
+    -0.0125707,
+    -2.4352493,
+    -0.0071436,
+    2.2335263,
+    0.7789737,
+    0.0340547,
+    -0.0340571
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201101,
+      0.19993,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0552579,
+      -0.2282806,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0482355,
+      0.0079061,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0346283,
+    -0.13841,
+    -0.0116637,
+    -2.4442796,
+    -0.0040931,
+    2.2291926,
+    0.7982926,
+    0.0340649,
+    -0.0340471
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.193637,
+      0.190047,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0659573,
+      -0.2658709,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0577961,
+      0.0159285,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.005264,
+    -0.1565545,
+    0.0010907,
+    -2.4173758,
+    -0.0241802,
+    2.2282334,
+    0.7776806,
+    0.0340601,
+    -0.0340509
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.190785,
+      0.205625,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0633019,
+      -0.2471746,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0600244,
+      -0.0003119,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0150137,
+    -0.1551083,
+    0.0019341,
+    -2.4265001,
+    0.0186793,
+    2.2220121,
+    0.7895114,
+    0.0340994,
+    -0.0340036
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.197903,
+      0.207171,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0352876,
+      -0.270945,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0580791,
+      -0.0159089,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0116245,
+    -0.18355,
+    0.0214937,
+    -2.4309423,
+    0.0051042,
+    2.2094572,
+    0.8099799,
+    0.0340623,
+    -0.0340492
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.198477,
+      0.203879,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0548428,
+      -0.2418541,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0449838,
+      -0.0242882,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0071067,
+    -0.1662844,
+    -0.0082137,
+    -2.4536196,
+    -0.0095047,
+    2.194045,
+    0.7768539,
+    0.0340504,
+    -0.034062
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.198237,
+      0.199393,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0722237,
+      -0.2324322,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0593805,
+      0.0026101,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0031208,
+    -0.148087,
+    0.019371,
+    -2.4535194,
+    0.0074,
+    2.2228107,
+    0.786766,
+    0.0340797,
+    -0.0340315
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.207744,
+      0.203504,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0264074,
+      -0.2359643,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0683626,
+      0.0155093,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0049596,
+    -0.1629852,
+    -0.0174776,
+    -2.4414591,
+    -0.0012567,
+    2.198051,
+    0.8145641,
+    0.0340635,
+    -0.0340463
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.202701,
+      0.191549,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0681152,
+      -0.2730482,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0458862,
+      0.020715,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0017598,
+    -0.1691421,
+    -0.003898,
+    -2.4420031,
+    0.0170261,
+    2.2203344,
+    0.7872063,
+    0.0340697,
+    -0.0340427
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.206042,
+      0.19701,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0385474,
+      -0.27018,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0565879,
+      0.0190819,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0378583,
+    -0.1588827,
+    0.0111901,
+    -2.4676419,
+    0.0118838,
+    2.2289979,
+    0.8021893,
+    0.0340909,
+    -0.0340193
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.207857,
+      0.192756,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0467828,
+      -0.2626524,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0473411,
+      0.0092254,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0180678,
+    -0.1564295,
+    -0.0019851,
+    -2.4140812,
+    -0.0064615,
+    2.2308058,
+    0.8029381,
+    0.0340549,
+    -0.0340572
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.204497,
+      0.196325,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0286382,
+      -0.2448827,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.055181,
+      -0.0109934,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0078101,
+    -0.1265164,
+    0.0192487,
+    -2.435729,
+    -0.0028989,
+    2.2264743,
+    0.7926688,
+    0.0340586,
+    -0.0340531
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19152,
+      0.204776,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.034874,
+      -0.2702267,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0531339,
+      0.0177443,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0065174,
+    -0.1768298,
+    0.0001787,
+    -2.4585435,
+    0.0209317,
+    2.2061061,
+    0.7875021,
+    0.0340851,
+    -0.0340254
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.195695,
+      0.205984,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0712727,
+      -0.2372292,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0615084,
+      -0.0145852,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0005603,
+    -0.1678178,
+    -0.016714,
+    -2.4318475,
+    0.0089961,
+    2.2489881,
+    0.7787107,
+    0.0340618,
+    -0.0340503
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.198666,
+      0.208717,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0470258,
+      -0.2319175,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0599855,
+      -0.0171825,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0103953,
+    -0.1440492,
+    0.0142403,
+    -2.4481917,
+    0.0029301,
+    2.2424765,
+    0.8049499,
+    0.0340598,
+    -0.034052
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.199408,
+      0.208799,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0504303,
+      -0.2376367,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0444294,
+      -0.0085629,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0030301,
+    -0.1805445,
+    -0.0173211,
+    -2.4290454,
+    -0.002859,
+    2.205031,
+    0.7887635,
+    0.0340588,
+    -0.0340513
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.206261,
+      0.198797,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0707981,
+      -0.2618668,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.058603,
+      -0.0104914,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0140606,
+    -0.182625,
+    -0.0033084,
+    -2.460004,
+    -0.0075932,
+    2.2441921,
+    0.8006434,
+    0.0340764,
+    -0.0340189
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.195109,
+      0.203654,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0429564,
+      -0.2398243,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0505413,
+      -0.017336,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.040765,
+    -0.1435781,
+    -0.0042358,
+    -2.4792717,
+    0.0143531,
+    2.2317646,
+    0.792883,
+    0.0340781,
+    -0.0340331
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.203554,
+      0.206555,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0506586,
+      -0.248136,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.068691,
+      0.0141301,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0050345,
+    -0.1570595,
+    -0.0017762,
+    -2.4356341,
+    0.0026896,
+    2.233574,
+    0.8328742,
+    0.0340828,
+    -0.0340084
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.209631,
+      0.204215,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0425129,
+      -0.2505206,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0280914,
+      0.0081553,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0011292,
+    -0.150557,
+    0.003343,
+    -2.4147602,
+    -0.009133,
+    2.2181331,
+    0.8376701,
+    0.0340628,
+    -0.0340402
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191288,
+      0.206694,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0458179,
+      -0.2683553,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0597515,
+      -0.0249952,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0097496,
+    -0.1520703,
+    0.0549887,
+    -2.4487107,
+    -0.0059284,
+    2.2493723,
+    0.8199389,
+    0.0340962,
+    -0.0339896
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.201832,
+      0.1924,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.033256,
+      -0.2563744,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0568233,
+      -0.0125125,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0128536,
+    -0.146965,
+    0.0158742,
+    -2.4867594,
+    0.0033019,
+    2.2686652,
+    0.7869494,
+    0.0340573,
+    -0.0340551
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191554,
+      0.204934,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0327482,
+      -0.2435839,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0363365,
+      -0.0025561,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0018104,
+    -0.161635,
+    -0.0138454,
+    -2.4200567,
+    0.0062721,
+    2.2172805,
+    0.7897717,
+    0.0340733,
+    -0.0340393
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.20915,
+      0.193403,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.071244,
+      -0.2302559,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0411017,
+      -0.0025303,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0006135,
+    -0.1334278,
+    0.0165506,
+    -2.43006,
+    0.0182347,
+    2.2217926,
+    0.7854778,
+    0.0340793,
+    -0.0340321
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.19081,
+      0.208286,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0618315,
+      -0.2311069,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.05406,
+      0.009348,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0142368,
+    -0.1741894,
+    -0.0077803,
+    -2.4500746,
+    -0.005398,
+    2.2214297,
+    0.7931354,
+    0.0340498,
+    -0.0340626
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.200243,
+      0.209693,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0386967,
+      -0.2674676,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0717253,
+      0.0024383,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0199205,
+    -0.169924,
+    0.0263663,
+    -2.4287041,
+    0.0002805,
+    2.2132244,
+    0.7835309,
+    0.034073,
+    -0.0340377
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.20193,
+      0.190287,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0652737,
+      -0.2603934,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0370209,
+      0.0153855,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0123369,
+    -0.1451461,
+    -0.0051852,
+    -2.4346686,
+    -0.006153,
+    2.2480018,
+    0.7838665,
+    0.0340458,
+    -0.034066
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.199796,
+      0.20812,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0517369,
+      -0.2523272,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0591924,
+      0.0210008,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.017128,
+    -0.1554305,
+    -0.0109132,
+    -2.4703755,
+    0.0053978,
+    2.2431874,
+    0.7871553,
+    0.034073,
+    -0.0340391
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.191927,
+      0.204031,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.070827,
+      -0.2602956,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0436698,
+      0.014663,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0046964,
+    -0.1383747,
+    -0.0096969,
+    -2.4121673,
+    -0.0055949,
+    2.2287124,
+    0.7839818,
+    0.0340645,
+    -0.0340332
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205219,
+      0.193311,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0451196,
+      -0.2462538,
+      -0.000842
+     ],
+     "quat": [
+      0.7071068,
+      -6.73e-05,
+      6.8e-05,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.07293,
+      0.0229464,
+      0.0661055
+     ],
+     "quat": [
+      -0.0,
+      2e-07,
+      -8.5e-06,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.016692,
+    -0.1676072,
+    0.0089977,
+    -2.445415,
+    -0.0062356,
+    2.2291177,
+    0.7947021,
+    0.0340544,
+    -0.0340564
+   ],
+   "seed": null,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2046043,
+      0.1908195,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0630796,
+      -0.242441,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.074512,
+      0.0212337,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0096353,
+    -0.1590434,
+    0.0008184,
+    -2.436393,
+    0.051997,
+    2.2201766,
+    0.8187749,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1909907,
+      0.1928832,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0562183,
+      -0.2530564,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0427354,
+      -0.0171412,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0268992,
+    -0.1621963,
+    -0.0150199,
+    -2.4544861,
+    7.59e-05,
+    2.2411907,
+    0.7889728,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2040302,
+      0.2062845,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0690501,
+      -0.2438117,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0709005,
+      0.0178669,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0093851,
+    -0.1487157,
+    -0.0169502,
+    -2.4568551,
+    0.0326531,
+    2.1737603,
+    0.7409187,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2052638,
+      0.2060255,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0602935,
+      -0.229108,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0340665,
+      -0.0114941,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0158258,
+    -0.1847748,
+    0.0169964,
+    -2.4458736,
+    0.0248304,
+    2.212486,
+    0.77199,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1997734,
+      0.2095249,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0332524,
+      -0.2656907,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0628631,
+      0.0220865,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.028515,
+    -0.1851557,
+    -0.0091651,
+    -2.4530119,
+    0.0012342,
+    2.2245178,
+    0.7862217,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1938412,
+      0.2003065,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0709178,
+      -0.247764,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0528175,
+      -0.0200036,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.006789,
+    -0.1454509,
+    0.011064,
+    -2.4442784,
+    -0.002718,
+    2.2050327,
+    0.7990847,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2031346,
+      0.1973813,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.025329,
+      -0.2317106,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.056218,
+      -0.0224807,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0138561,
+    -0.1627351,
+    -0.0037651,
+    -2.4481999,
+    -0.0181119,
+    2.2027575,
+    0.7811488,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1920557,
+      0.2055137,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0721428,
+      -0.2309023,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0500043,
+      -0.0016717,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.017941,
+    -0.1513282,
+    -0.0201934,
+    -2.4661801,
+    -0.0152631,
+    2.2474233,
+    0.7851793,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1902545,
+      0.1963742,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0600204,
+      -0.2692859,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0270541,
+      -0.0108318,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0056945,
+    -0.1380915,
+    0.006792,
+    -2.4371606,
+    -0.0090994,
+    2.2167259,
+    0.7758077,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2042637,
+      0.202063,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0393444,
+      -0.2713091,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0395969,
+      -0.0033056,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0412874,
+    -0.1202369,
+    -0.0147594,
+    -2.4125151,
+    0.000749,
+    2.2319892,
+    0.7871678,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2058464,
+      0.2065689,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0592088,
+      -0.2479182,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0385508,
+      -0.0105675,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0138911,
+    -0.1824989,
+    -0.0176228,
+    -2.453656,
+    0.0193706,
+    2.2200189,
+    0.8059671,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2000144,
+      0.20203,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.066469,
+      -0.2600587,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0586886,
+      0.0190463,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0077424,
+    -0.1620442,
+    0.0184969,
+    -2.4487442,
+    -0.0084693,
+    2.2166985,
+    0.7528585,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1910649,
+      0.1937864,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0293657,
+      -0.2583899,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.025102,
+      -0.0128785,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0111797,
+    -0.1897402,
+    -0.0019683,
+    -2.4377728,
+    -0.0317717,
+    2.2426527,
+    0.7908801,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1928939,
+      0.2062205,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0674319,
+      -0.2452433,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0343541,
+      0.0004024,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0281322,
+    -0.1739766,
+    -0.0222725,
+    -2.4808437,
+    -0.0159807,
+    2.2040841,
+    0.776295,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2027811,
+      0.2040548,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0333371,
+      -0.2373631,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0432007,
+      -0.0031203,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0245165,
+    -0.1504964,
+    -0.0045769,
+    -2.4508606,
+    -0.0072184,
+    2.2433652,
+    0.7681282,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1936837,
+      0.1968881,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0685557,
+      -0.2472453,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.057517,
+      -0.0105479,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0080263,
+    -0.1471063,
+    -0.0269185,
+    -2.4393215,
+    -0.0230564,
+    2.2390046,
+    0.7726756,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2013851,
+      0.1918815,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0659381,
+      -0.2506127,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0532112,
+      0.0038251,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.005091,
+    -0.1626255,
+    0.007822,
+    -2.4602899,
+    0.013156,
+    2.2280338,
+    0.8017981,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2067805,
+      0.2011549,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0472402,
+      -0.2305972,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.062867,
+      0.0080831,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.015914,
+    -0.1524774,
+    0.0217092,
+    -2.4266301,
+    -0.0142136,
+    2.2347439,
+    0.7851326,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1956517,
+      0.1956165,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0512945,
+      -0.2628222,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0602116,
+      -0.016086,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0093197,
+    -0.1524657,
+    0.0089419,
+    -2.4859174,
+    0.0188116,
+    2.182195,
+    0.796439,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1914826,
+      0.1954774,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0663825,
+      -0.2329696,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0465153,
+      0.0126153,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0188555,
+    -0.1626133,
+    -0.0142371,
+    -2.4250601,
+    -0.0293037,
+    2.2447146,
+    0.7789095,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2007771,
+      0.1924344,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0251406,
+      -0.2517249,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0540515,
+      0.0022393,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0337015,
+    -0.1587608,
+    0.0230059,
+    -2.4546518,
+    -0.016069,
+    2.218735,
+    0.800436,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1978831,
+      0.204196,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.058059,
+      -0.2259853,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0498502,
+      -0.0059932,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0172029,
+    -0.1436077,
+    0.0011913,
+    -2.4556449,
+    0.0283391,
+    2.2179172,
+    0.8145236,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2060141,
+      0.1917712,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0443287,
+      -0.2727508,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.057729,
+      0.0185063,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0030081,
+    -0.1537081,
+    0.0226971,
+    -2.414507,
+    0.0137119,
+    2.2270476,
+    0.8152678,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1971708,
+      0.1925729,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.059526,
+      -0.2289964,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0689175,
+      -0.0161039,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0034018,
+    -0.1310961,
+    -0.0063592,
+    -2.4153462,
+    -0.0039578,
+    2.2238597,
+    0.7822898,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2018965,
+      0.2014948,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0555513,
+      -0.2660598,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0458806,
+      0.01061,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0143949,
+    -0.1327162,
+    -0.0122736,
+    -2.4300319,
+    -0.0069434,
+    2.1877276,
+    0.7850413,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2099938,
+      0.194332,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.069706,
+      -0.2515706,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0331111,
+      -0.0128258,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0333471,
+    -0.1481187,
+    -0.0024566,
+    -2.4619409,
+    -0.0021805,
+    2.2278166,
+    0.8122105,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.205312,
+      0.1913522,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0405568,
+      -0.2712939,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0288542,
+      -0.0201658,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0008917,
+    -0.1583226,
+    -0.0087717,
+    -2.4531121,
+    0.0195928,
+    2.2607915,
+    0.7792516,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2037237,
+      0.1924239,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0547502,
+      -0.2670734,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0275577,
+      -0.0104211,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0386489,
+    -0.1883527,
+    -0.0558643,
+    -2.4468552,
+    0.0218746,
+    2.2223148,
+    0.8315807,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1923021,
+      0.2053142,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0579743,
+      -0.2710658,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0459678,
+      -0.0154836,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0069465,
+    -0.1435793,
+    0.0536752,
+    -2.4443704,
+    0.0205643,
+    2.2340018,
+    0.8008187,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1998736,
+      0.2003847,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.034096,
+      -0.2561039,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0314147,
+      -0.0144072,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0010389,
+    -0.1617908,
+    0.0034853,
+    -2.4666421,
+    0.00158,
+    2.1978779,
+    0.7944774,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2014179,
+      0.1918455,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0553154,
+      -0.2458282,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0625683,
+      0.0238323,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.017251,
+    -0.1234545,
+    0.0012021,
+    -2.454203,
+    0.0227259,
+    2.2401454,
+    0.7861297,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2086464,
+      0.2034546,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0596142,
+      -0.2506007,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0263398,
+      -0.0235992,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0296199,
+    -0.2088436,
+    0.0027313,
+    -2.4797429,
+    -0.0077171,
+    2.1965142,
+    0.799465,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1985554,
+      0.1975427,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0719167,
+      -0.2671283,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0508236,
+      0.0048523,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0161121,
+    -0.1406087,
+    0.0122047,
+    -2.4173758,
+    -0.0072798,
+    2.2433078,
+    0.8081294,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1986302,
+      0.2081621,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0411655,
+      -0.2678139,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.034187,
+      0.0127271,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0157776,
+    -0.1754322,
+    0.0187297,
+    -2.4315846,
+    -0.0009357,
+    2.2310541,
+    0.7970078,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1925565,
+      0.1948548,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.037192,
+      -0.2351889,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0391493,
+      0.0117498,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0281675,
+    -0.1150795,
+    -0.018023,
+    -2.4812601,
+    0.0117755,
+    2.2030306,
+    0.7885793,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2008301,
+      0.2087001,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0347901,
+      -0.2689021,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0693464,
+      0.0207632,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0308366,
+    -0.1613467,
+    -0.0252601,
+    -2.4336374,
+    0.0085338,
+    2.1950289,
+    0.8206441,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2020353,
+      0.2078766,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0462752,
+      -0.2648061,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0563362,
+      0.0036202,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0512355,
+    -0.2132273,
+    -0.0011653,
+    -2.4505462,
+    0.0097605,
+    2.2543864,
+    0.7703553,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1967666,
+      0.1913799,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0492026,
+      -0.2284706,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0738111,
+      0.018367,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0440978,
+    -0.1387122,
+    0.0279525,
+    -2.4435249,
+    0.0040673,
+    2.1968001,
+    0.77608,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2050053,
+      0.2044076,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0261875,
+      -0.23861,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0727541,
+      0.0185619,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0019042,
+    -0.1231417,
+    0.0046631,
+    -2.4634448,
+    -0.007692,
+    2.2343763,
+    0.7376826,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1992133,
+      0.1927175,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0376317,
+      -0.2550744,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0448294,
+      -0.0014377,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0126284,
+    -0.1830327,
+    -0.0172845,
+    -2.444337,
+    5.27e-05,
+    2.2761815,
+    0.7809177,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1961317,
+      0.2088384,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0301179,
+      -0.2406801,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0434902,
+      0.0245412,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0219782,
+    -0.1584701,
+    -0.0183474,
+    -2.4351575,
+    0.0526874,
+    2.2054445,
+    0.7715558,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1946414,
+      0.1925194,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0437673,
+      -0.2402579,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0659823,
+      0.024502,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0388875,
+    -0.1786558,
+    0.0179992,
+    -2.41722,
+    -0.0300379,
+    2.2267882,
+    0.7744618,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2012224,
+      0.207172,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.070968,
+      -0.2734181,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0611462,
+      -0.0106611,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0230154,
+    -0.1607427,
+    0.0119108,
+    -2.4737931,
+    -0.0223656,
+    2.234141,
+    0.790564,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2091245,
+      0.1904006,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0316146,
+      -0.2378476,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0399693,
+      0.0014068,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0312032,
+    -0.1550362,
+    -0.0574732,
+    -2.4447789,
+    0.0018371,
+    2.2179987,
+    0.768574,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2048377,
+      0.1981154,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0571647,
+      -0.2673442,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0594176,
+      -0.0018096,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0067915,
+    -0.1447143,
+    -0.0055038,
+    -2.4033867,
+    0.0010286,
+    2.2218069,
+    0.8138002,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1994302,
+      0.205273,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0739132,
+      -0.2471714,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0420365,
+      -0.0006977,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0285498,
+    -0.1595435,
+    -0.0290752,
+    -2.4528574,
+    -0.0049602,
+    2.202008,
+    0.7979432,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.2084555,
+      0.1954514,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0730606,
+      -0.2630375,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0423309,
+      0.0097425,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0169879,
+    -0.1396051,
+    0.0171411,
+    -2.4643133,
+    -0.0421099,
+    2.2254813,
+    0.7646896,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1949266,
+      0.1993036,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0539874,
+      -0.2300145,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0319093,
+      -0.0229506,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0028625,
+    -0.1593993,
+    -0.0147675,
+    -2.5006329,
+    0.00223,
+    2.1828669,
+    0.7964985,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1980845,
+      0.200276,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0285173,
+      -0.233182,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.033609,
+      0.0086062,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    0.0070884,
+    -0.1578746,
+    -0.0004855,
+    -2.4792064,
+    -0.002072,
+    2.2156864,
+    0.7657786,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "flat_stove_1": {
+     "position": [
+      -0.1981357,
+      0.197839,
+      0.02
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chefmate_8_frypan_1": {
+     "position": [
+      -0.0256591,
+      -0.264921,
+      0.07
+     ],
+     "quat": [
+      0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "moka_pot_1": {
+     "position": [
+      0.0674122,
+      0.0139146,
+      0.07
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "joints": {
+    "flat_stove_1/button": 0.0
+   },
+   "robot_joints": [
+    -0.0413721,
+    -0.165964,
+    -0.0500004,
+    -2.4311297,
+    -0.0079739,
+    2.208684,
+    0.8069775,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "turn_on",
+   "args": [
+    "flat_stove_1"
+   ],
+   "params": {
+    "joint": {
+     "instance": "flat_stove_1",
+     "joint": "button",
+     "op": "above",
+     "value": 0.5,
+     "inclusive": true
+    }
+   },
+   "region": null
+  },
+  {
+   "predicate": "on",
+   "args": [
+    "chefmate_8_frypan_1",
+    "flat_stove_1_cook_region"
+   ],
+   "params": {
+    "grasp": {
+     "position": [
+      0.0,
+      0.175,
+      0.032
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "carry": {
+     "position": [
+      0.0,
+      0.175,
+      0.0207
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       1.5707963267948966
+      ]
+     }
+    },
+    "close": 0.0
+   },
+   "region": {
+    "kind": "site",
+    "instance": "flat_stove_1",
+    "name": "cook_region",
+    "pos": [
+     0.15,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.075,
+     0.075,
+     0.0025
+    ],
+    "body": "burner",
+    "joint": ""
+   }
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.66,
+   0.0,
+   0.012
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.71035
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "chefmate_8_frypan_1": 0.025,
+  "moka_pot_1": 0.025
+ }
+}
