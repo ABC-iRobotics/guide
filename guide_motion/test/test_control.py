@@ -233,3 +233,24 @@ def _rollout(model, target, seconds):
         qd = qd + pin.aba(plant.pin_model, plant.pin_data, q, qd, u) / 120
         q = q + qd / 120
     return q, peak, c.events["infeasible"]
+
+
+def test_the_integral_shift_closes_a_steady_offset_near_the_goal_and_decays_away(controller):
+    from guide_motion.control import INTEGRAL_CAP
+
+    p, R = controller.model.ee_pose(HOME)
+    try:
+        for _ in range(100):  # the tool held 5 mm under the goal (a load the model lacks): the goal shifts up
+            controller.step(Target(position=p + [0, 0, 0.005], rotation=R), HOME, np.zeros(7), dt=0.05)
+        assert controller.shift[2] > 0.004 and np.linalg.norm(controller.shift[:3]) <= INTEGRAL_CAP[0] + 1e-12
+        before = controller.shift.copy()
+        controller.step(Target(position=p + [0.03, 0, 0], rotation=R), HOME, np.zeros(7), dt=0.05)  # a moving goal's lag
+        np.testing.assert_allclose(controller.shift, before * 0.9)  # decays, never winds up
+        for _ in range(100):  # a later goal far away: the stale shift unwinds
+            controller.step(Target(position=p + [0.03, 0, 0], rotation=R), HOME, np.zeros(7), dt=0.05)
+        assert np.linalg.norm(controller.shift) < 1e-4
+        for _ in range(100):
+            controller.step(Target(mode=JOINTS, joints=HOME + 0.01), HOME, np.zeros(7), dt=0.05)
+        assert np.all(controller.joint_shift > 0) and controller.joint_shift.max() <= INTEGRAL_CAP[2]
+    finally:
+        controller.shift[:], controller.joint_shift[:] = 0.0, 0.0
