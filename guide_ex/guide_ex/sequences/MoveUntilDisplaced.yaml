@@ -1,0 +1,55 @@
+# Move the hand in strokes until a part has moved far enough. Each pass steps the hand's goal (`pose`) by
+# `step` in its own frame (linear), or turns it `angle` rad about `about`'s z axis in `direction` (set linear
+# false, turn true), moves there at `speed`, and measures the part (`part`) against `reference`: `distance` and
+# `angle` in the loop's context. The caller sets condition_expr over them and max_loops (the strokes allowed),
+# and maps the goal back out (output_map {pose: ...}). A stroke that stalls (the part at its stop) settles and
+# is measured (fallback Step; `fallbacks: {Step: {when: false}}` for none).
+node_type: CompositeNode
+name: MoveUntilDisplaced
+level: SEQUENCE
+mode: loop
+max_loops: 1
+dynamic_map:
+  robot: robot
+  sim_namespace: sim_namespace
+  scene_namespace: scene_namespace
+  part: part
+  pose: pose
+  reference: reference
+static_args:
+  linear: true
+  turn: false
+  step: {position: [0.0, 0.0, 0.0]}
+  angle: 0.0
+  direction: 1.0
+  speed: 0.2
+children:
+  - ref: TransformPose
+    alias: StepPose
+    when: ${...static_args.linear}
+    dynamic_map: {l_pose: pose}
+    static_args: {r_pose: "${....static_args.step}"}
+    output_map: {pose: pose}
+
+  - ref: RotateAbout
+    alias: TurnPose
+    when: ${...static_args.turn}
+    dynamic_map: {pose: pose, about: about, direction: direction}
+    static_args: {angle: "${....static_args.angle}"}
+    output_map: {pose: pose}
+
+  - ref: MoveToCartesianPose
+    alias: Step
+    dynamic_map: {robot: robot, target_pose: pose}
+    static_args: {speed: "${....static_args.speed}", cartesian: true}
+
+  - ref: GetPrimPose
+    alias: GetPartNow
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: part}
+    output_map: {pose: part_now}
+
+  - ref: PoseDisplacement
+    alias: Measure
+    dynamic_map: {pose: part_now, reference: reference}
+fallbacks:
+  Step: {ref: SettleAndResume, resume_target: GetPartNow}

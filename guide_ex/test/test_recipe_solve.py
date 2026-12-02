@@ -247,3 +247,23 @@ def test_scenarios_replace_a_failing_layout_and_redraw_a_failing_trajectory(monk
     assert all(k["zones"] == {"red_block": 3} for _, k in runs) and [a[5] for a, _ in runs] == [1, 2, 3, 4, 5]
     lines = [json.loads(s) for s in (tmp_path / "set.provenance.jsonl").read_text().splitlines()]
     assert [p["saved"] for p in lines] == [False, True, True, False, True] and lines[0]["zones"] == {"red_block": 3}
+
+
+def test_a_chain_gets_one_set_of_keys_per_skill_in_the_goal_lists_order():
+    labels = ["Open the top drawer.", "Pick up the bowl.", "Put it in the drawer.", "Close the top drawer.", "Pick up the soup.", "Place it in the basket."]
+    ctx = context("/Sim_0/Scene_0", "R", ENTRY, "", _reply(
+        [{"in": ["/objects/b", "/objects/c/r"]}, {"open": JOINT}, {"close": {**JOINT, "direction": 1, "value": 0.0}},
+         {"on_region": {"obj": "/objects/s", "region": "/objects/k/r"}}], labels))
+    # Pull, PutIn, Close, PutOn: the `in`'s open goal is Pull's step 1, its own is step 2
+    assert (ctx["subtask_1"], ctx["joint_body_1"], ctx["top_1"]) == ("Open the top drawer.", JOINT["body"], None)
+    assert (ctx["top_2"], ctx["target_2"], ctx["support_2"], ctx["pick_2"], ctx["place_2"]) == (
+        "/objects/b", "/objects/b", "/objects/c/r", "Pick up the bowl.", "Put it in the drawer.")
+    assert (ctx["subtask_3"], ctx["joint_body_3"], ctx["pick_3"]) == ("Close the top drawer.", JOINT["body"], "")
+    assert (ctx["top_4"], ctx["support_4"], ctx["pick_4"], ctx["place_4"]) == ("/objects/s", "/objects/k/r", "Pick up the soup.", "Place it in the basket.")
+    assert "top_5" not in ctx
+    # the unindexed keys are what they were: the last on / in goal's
+    assert (ctx["top"], ctx["support"], ctx["joint_body"]) == ("/objects/s", "/objects/k/r", JOINT["body"])
+
+
+def test_a_reply_without_goals_has_no_step_keys():
+    assert not [k for k in context("/Sim_0/Scene_0", "R", ENTRY, "", "") if k.endswith("_1")]

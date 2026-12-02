@@ -423,6 +423,10 @@ class SceneManager:
                     else:
                         scene.end_camera_transition()
 
+                # Indicators (e.g. the stove's burner disk) follow their joint in every state.
+                if getattr(scene, "indicators", None) and current_step % interval == 0:
+                    scene.update_indicators()
+
                 if state == SceneState.PREPARATION:
                     import omni.replicator.core as rep
 

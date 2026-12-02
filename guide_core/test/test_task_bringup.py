@@ -4,9 +4,11 @@ import os
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 import pytest
 
@@ -189,3 +191,23 @@ def test_a_new_s3_bundle_replaces_the_old_one(nothing_installed, tmp_path):
     tasks.prepare("s3://tasks/my_task.tar.gz")
     assert tasks.prepare("s3://tasks/my_task.tar.gz") == ("my_task", None)
     assert not (tmp_path / "work" / "src" / "my_task" / "stale.txt").exists()
+
+
+def test_a_launch_that_ends_on_its_own_is_reported_with_its_scene(tmp_path):
+    reported, done = [], threading.Event()
+    launch = SimpleNamespace(pid=1, poll=lambda: 1, wait=lambda *a: 1)
+    tasks = tb.TaskBringup(0, tmp_path, popen=lambda cmd, **kw: launch)
+    tasks.launch("my_task", 2, on_exit=lambda scene, code: (reported.append((scene, code)), done.set()))
+    assert done.wait(5)
+    assert reported == [(2, 1)]
+
+
+def test_a_launch_stopped_by_shutdown_is_not_reported(tmp_path):
+    reported, release = [], threading.Event()
+    launch = SimpleNamespace(pid=1, poll=lambda: None, wait=lambda *a: release.wait() or 0)
+    tasks = tb.TaskBringup(0, tmp_path, popen=lambda cmd, **kw: launch)
+    tasks.launch("my_task", 0, on_exit=lambda *a: reported.append(a))
+    with mock.patch.object(tb.os, "killpg", lambda pid, sig: release.set()):
+        tasks.shutdown(timeout=1)
+    time.sleep(0.2)
+    assert reported == []

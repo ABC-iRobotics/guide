@@ -1,0 +1,60 @@
+# Bring the hand onto a goal pose along its own z: first to `approach` from the goal (at approach_speed),
+# then onto it (at `speed`). The goal is `at` in `frame` (at_frame), or `pose` as the caller maps it (at_frame
+# false). The fingers close to `width` before the moves (close_first: a closed hand that pushes or hooks) or
+# on arrival (close_on_arrival: a grasp, then `settle` s). Leaves the goal as `pose`, the approach as
+# `approach_pose` (map them out with output_map).
+node_type: CompositeNode
+name: ApproachAt
+level: SEQUENCE
+dynamic_map: {robot: robot}
+static_args:
+  at_frame: true
+  at: {position: [0.0, 0.0, 0.0]}
+  approach: {position: [0.0, 0.0, -0.10]}
+  approach_speed: 0.5
+  speed: 0.2
+  width: 0.0
+  settle: 0.5
+  close_first: false
+  close_on_arrival: false
+children:
+  - ref: TransformPose
+    alias: GoalPose
+    when: ${...static_args.at_frame}
+    dynamic_map: {l_pose: frame}
+    static_args: {r_pose: "${....static_args.at}"}
+    output_map: {pose: pose}
+
+  - ref: TransformPose
+    alias: ApproachPose
+    dynamic_map: {l_pose: pose}
+    static_args: {r_pose: "${....static_args.approach}"}
+    output_map: {pose: approach_pose}
+
+  - ref: SetGripperState
+    alias: CloseFirst
+    when: ${...static_args.close_first}
+    dynamic_map: {robot: robot}
+    static_args: {width: "${....static_args.width}"}
+
+  - ref: MoveToCartesianPose
+    alias: MoveToApproach
+    dynamic_map: {robot: robot, target_pose: approach_pose}
+    static_args: {speed: "${....static_args.approach_speed}", cartesian: true}
+
+  - ref: MoveToCartesianPose
+    alias: MoveToGoal
+    dynamic_map: {robot: robot, target_pose: pose}
+    static_args: {speed: "${....static_args.speed}", cartesian: true}
+
+  - ref: SetGripperState
+    alias: CloseOnArrival
+    when: ${...static_args.close_on_arrival}
+    dynamic_map: {robot: robot}
+    static_args: {width: "${....static_args.width}"}
+
+  - ref: WaitForSeconds
+    alias: WaitAfterClose
+    when: ${...static_args.close_on_arrival}
+    dynamic_map: {timer: robot}
+    static_args: {seconds: "${....static_args.settle}"}

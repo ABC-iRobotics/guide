@@ -13,6 +13,7 @@ recorded from a free draw instead (--attempts more, log "fallback <id> -> free d
 
 A task with its own solver (peg_transfer, cube_stack, block_bin) is a module of hooks served by serve():
 its package names the task (config/ beside it), NOISE (the NoiseParams --motion-noise is merged over),
+import os
 optional SETTLE_S, and
     slots(plan) -> [{target: key, "*": default}, ...]   where a planned miss may land (planned_misses)
     values(init, plan, miss, v, rng) -> dict           what its config/recipes/ interpolate (rng None: no draws)
@@ -51,11 +52,46 @@ SERVICES = {  # attribute -> (service under /Sim_<n>, guide_msgs.srv type): bloc
 }
 
 
+JOINT_GOALS = ("open", "close", "turn_on", "turn_off")
+STEP_DEFAULTS = {"target": None, "top": None, "support": None, "pick": "", "place": "", "subtask": "", "joint_body": None}
+
+
+def step_keys(goals: list, subtasks: list) -> dict:
+    """The context of a chain, one set of keys per skill the Episode runs: <key>_<i> (i from 1, guide_bench's STEP_KEYS), from the
+    Randomize reply's goal list and its labels, which task.yaml writes in the order the skills run. An on / in / on_region goal
+    has two labels (pick, place), a joint goal or a zone push one (the subtask); an `in` followed by its `open` runs a Pull first
+    (the open goal's joint, the first label)."""
+    labels, steps, skip = list(subtasks), [], set()
+
+    def take():
+        return labels.pop(0) if labels else ""
+
+    for i, goal in enumerate(goals):
+        if i in skip:
+            continue
+        ((kind, value),) = goal.items()
+        if kind in JOINT_GOALS:
+            steps.append({"joint_body": value["body"], "subtask": take()})
+            continue
+        if kind == "in" and i + 1 < len(goals) and "open" in goals[i + 1]:
+            steps.append({"joint_body": goals[i + 1]["open"]["body"], "subtask": take()})
+            skip.add(i + 1)
+        top, support = value if kind in ("on", "in") else (value["obj"], value["region"])
+        step = {"target": top, "top": top, "support": support}
+        if kind == "on_zone":
+            step["subtask"] = take()
+        else:
+            step["pick"], step["place"] = take(), take()
+        steps.append(step)
+    return {f"{k}_{n}": step.get(k, default) for n, step in enumerate(steps, 1) for k, default in STEP_DEFAULTS.items()}
+
+
 def context(namespace: str, robot, entry: dict, dataset: str, reply: str) -> dict:
     """The library's context keys for a RecipeScene episode (Plan A contract addition 7), from the
     Randomize reply {task, target, goal, subtasks} and the resolved robot entry. Per goal kind: PutOn / PutIn read
     top, support (a body or a region prim), pick, place; Pull / Turn read joint_body (the part they move) and subtask;
-    Push reads top, support (the zone's prim) and subtask."""
+    Push reads top, support (the zone's prim) and subtask. Those keys hold the last goal's (a single-goal task has one); a chain's
+    Episode reads step_keys' <key>_<i> instead."""
     from guide_core.types.geometry import Pose
 
     try:
@@ -84,7 +120,7 @@ def context(namespace: str, robot, entry: dict, dataset: str, reply: str) -> dic
             "pick": subtasks[0] if subtasks else "",
             "goal": next((g["in"][1] for g in goals if "in" in g), None),  # Place's container (block_bin-style tasks)
             "place": subtasks[1] if len(subtasks) > 1 else "", "subtask": lead, "dataset_path": dataset,
-            "joint_body": joint.get("body"),
+            "joint_body": joint.get("body"), **step_keys(goals, answer.get("subtasks") or []),
             "rest_pose": Pose.from_numpy(np.array(REST[0]), R.from_euler("xyz", REST[1])), "scene_pose_inv": Pose()}
 
 
@@ -650,7 +686,7 @@ def main(argv=None) -> int:
     ap.add_argument("--episodes", type=int, default=1, help="successful episodes wanted")
     ap.add_argument("--attempts", type=int, default=3, help="attempts allowed per episode")
     ap.add_argument("--dataset", default="", help="dataset directory (default: ~/dataset/<task dir name>)")
-    ap.add_argument("--arrangement", default="", help="config/arrangements/<id> to start from (default: a free draw)")
+    ap.add_argument("--arrangement", default="", help="config/arrangements.yaml id to start from (default: a free draw)")
     ap.add_argument("--arrangements", default="", help="comma list of arrangement ids, one episode each (overrides --episodes)")
     args = ap.parse_args(argv)
 
@@ -660,13 +696,17 @@ def main(argv=None) -> int:
 
     task = args.task.expanduser().resolve()
     init = yaml.safe_load((task / "config/init.yaml").read_text())
+    sim = "/" + args.namespace.strip("/").split("/")[0]
+    import rclpy
+
+    if not rclpy.ok():  # GUIDE publishes /Sim_N/clock; without a task launch's SetRemap, remap /clock here (ROS2Robot reuses this context)
+        rclpy.init(args=["--ros-args", "-r", f"/clock:={sim}/clock"])
     robots = make_robots(init, args.namespace)
     entry = resolve(next(iter(init["robots"].values())))
     robot = next(iter(robots.values()))
     for r in robots.values():
         r.connect()
     time.sleep(5)  # block_bin's wait for the connections
-    sim = "/" + args.namespace.strip("/").split("/")[0]
     for r in robots.values():  # one client per service per node (rmw_cyclonedds reply routing)
         for attr, (service, kind) in SERVICES.items():
             setattr(r, attr, r.node.create_client(getattr(srv, kind), f"{sim}/{service}",
@@ -700,12 +740,17 @@ def main(argv=None) -> int:
         if ok and episodes_saved(dataset) <= saved:  # Plan C Task 18: a solved episode the recorder never wrote
             ok, why = False, "solved, but no episode was written to the dataset"
         log(f"[solve] attempt {count} ({arrangement or 'free'}): {'SUCCESS' if ok else f'FAILURE {why}'}")
-        # an attempt that broke off leaves its episode open: drop it (a no-op when nothing is open)
+        # an attempt that broke off leaves its episode open: drop it (a no-op when nothing is open).
+        # GUIDE_KEEP_FAILED=1 (debugging a task that never succeeds): save it instead and count it as done,
+        # so the dataset shows what the failed attempts did. Never set it for a training dataset.
+        keep = not ok and os.environ.get("GUIDE_KEEP_FAILED") == "1"
         try:  # a stalled recorder costs this attempt, not the run (block_bin's solver)
-            robot.callService(robot.stop_recording, srv.StopRecording.Request(id=scene_id, save_episode=False), timeout_sec=300.0)
+            robot.callService(robot.stop_recording, srv.StopRecording.Request(id=scene_id, save_episode=keep), timeout_sec=300.0)
         except Exception as e:
             robot.node.get_logger().error(f"Cleanup stop_recording failed: {e}")
-        return ok
+        if keep:
+            log(f"[solve] attempt {count}: kept the failed episode (GUIDE_KEEP_FAILED)")
+        return ok or keep
 
     wanted = [a for a in args.arrangements.split(",") if a] or [args.arrangement] * args.episodes
     try:

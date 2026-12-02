@@ -23,6 +23,19 @@ BARRIERS = {
     "min_group_gap": 2,  # self-collision between link groups at least this many joints apart
     "softmin_beta": 1000.0,  # 1/m; the soft minimum undershoots the true gap by <= ln(pairs)/beta
 }
+# Integral action, as a shift of the goal: the PD's stiffness is the gain times the arm's effective inertia,
+# so a load the model lacks (a held 50 g bottle: 0.03 N m on the wrist, whose inertia is ~0.01 kg m^2) left
+# it 5-7 mm / 2 deg off (the arrival test needs 5 mm and 2 deg; Isaac pilots, rack and cream cheese,
+# 2026-10-22). The shift integrates the error only near the goal (a moving target's lag, ~4 cm at cruise,
+# would wind it up), closes it in about INTEGRAL_TAU and never exceeds the cap (a contact pushes no harder).
+# Away from the goal it decays on the same INTEGRAL_TAU: a shift kept from an earlier goal (wound up pressing
+# the bottle onto the rack) held the empty hand 1-1.5 cm off the retreat, outside the window, so it never
+# unwound and the retreat stalled (Isaac pilot, rack, 2026-10-22). The angle window and cap are 10 deg: a held
+# bowl sagged the wrist 6-6.6 deg (5-8 mm), past a 3 deg window, so the shift never started (sweep 2026-10-22);
+# the 1 cm position window alone keeps the cruise lag out.
+INTEGRAL_TAU = 0.5  # s
+INTEGRAL_NEAR = (0.01, math.radians(10.0), 0.05)  # integrate within: m, rad (pose); rad per joint
+INTEGRAL_CAP = (0.02, math.radians(10.0), 0.05)  # largest shift: m, rad (pose); rad per joint
 INFEASIBLE_TOL = 1e-2  # a QP row the relaxed solution breaks by more than this = infeasible
 SDF_EPS = 1e-12  # m^2 under the outside norm's root: finite gradients on the box surface, a 1 um bias
 CACHE_DIR = Path.home() / ".cache" / "guide_motion" / "jax"
@@ -61,6 +74,8 @@ class Controller:
         self.obstacles = np.zeros((self.obstacle_boxes, 16))
         self.obstacles[:, [0, 4, 8]], self.obstacles[:, 9] = 1.0, 1e3
         self._fn, self._joint_fn, self._h, self.gravity = _build(model, mode, self.gains, self.barriers, self.obstacle_boxes)
+        self.shift = np.zeros(6)  # the pose goal's integral shift: position (m), rotation vector (rad)
+        self.joint_shift = np.zeros(len(self.q_rest))
 
     def set_obstacles(self, poses, half_extents, margins) -> None:
         """Every obstacle box in the base frame: poses (B, 4, 4), half extents (B, 3), margins (B,).
@@ -85,13 +100,20 @@ class Controller:
         self.events["infeasible"] = 0
         return time.perf_counter() - start
 
-    def step(self, target: Target, q, qd) -> np.ndarray:
+    def step(self, target: Target, q, qd, dt: float = 0.0) -> np.ndarray:
+        """dt: the time since the last step, s; > 0 turns the integral action on (INTEGRAL_TAU)."""
         q, qd = np.asarray(q, float), np.asarray(qd, float)
         des_q, twist = self.q_rest, np.zeros(6)
         if target.mode == JOINTS:
             # Joint space, not the goal's FK pose: from a wound wrist (j5 -2.5, j7 at its limit) the
             # pose task held a branch 8 mm / 28 deg off home and the weak posture never unwound it.
-            u, violation = self._joint_fn(q, qd, np.asarray(target.joints, float), *self._args())
+            goal = np.asarray(target.joints, float)
+            error = goal - q
+            if dt > 0 and np.abs(error).max() < INTEGRAL_NEAR[2]:
+                self.joint_shift = np.clip(self.joint_shift + error * dt / INTEGRAL_TAU, -INTEGRAL_CAP[2], INTEGRAL_CAP[2])
+            elif dt > 0:
+                self.joint_shift *= max(0.0, 1.0 - dt / INTEGRAL_TAU)
+            u, violation = self._joint_fn(q, qd, goal + self.joint_shift, *self._args())
             return self._checked(u, violation, q, qd)
         if not self.pose_targets:
             raise ValueError(f"{self.model.nq_arm}-DOF arm: JOINTS targets only, got {target.mode}")
@@ -106,8 +128,26 @@ class Controller:
             # carried q1 into its limit on block_bin's place moves.
             if len(target.joints) == len(des_q):
                 des_q = np.asarray(target.joints, float)
+            if dt > 0:
+                position, rotation = self._shifted(position, rotation, q, dt)
         u, violation = self._fn(q, qd, position, rotation, twist[:3], twist[3:], des_q, *self._args())
         return self._checked(u, violation, q, qd)
+
+    def _shifted(self, position, rotation, q, dt):
+        """The pose goal moved by the integral shift, after integrating the error if the tool is near it."""
+        from scipy.spatial.transform import Rotation
+
+        p, R = self.model.ee_pose(q)
+        error = np.r_[position - p, Rotation.from_matrix(rotation @ R.T).as_rotvec()]
+        if np.linalg.norm(error[:3]) < INTEGRAL_NEAR[0] and np.linalg.norm(error[3:]) < INTEGRAL_NEAR[1]:
+            shift = self.shift + error * dt / INTEGRAL_TAU
+            for part, cap in ((slice(0, 3), INTEGRAL_CAP[0]), (slice(3, 6), INTEGRAL_CAP[1])):
+                norm = np.linalg.norm(shift[part])
+                shift[part] *= min(1.0, cap / norm) if norm > 0 else 1.0
+            self.shift = shift
+        else:
+            self.shift = self.shift * max(0.0, 1.0 - dt / INTEGRAL_TAU)
+        return position + self.shift[:3], Rotation.from_rotvec(self.shift[3:]).as_matrix() @ rotation
 
     def _checked(self, u, violation, q, qd) -> np.ndarray:
         """The QP's command, or the fallback when it is non-finite or breaks a row; clipped to the limits."""
