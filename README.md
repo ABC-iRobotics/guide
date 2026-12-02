@@ -80,7 +80,7 @@ guide/
 |-- guide_ex/          GUIDE-EX
 |-- guide_motion/      S2b motion layer (external/oscbf: OSCBF submodule)
 |-- guide_tasks/       block_bin, cube_stack
-|-- docker/            Dockerfile, container runner, mock simulator
+|-- docker/            one-image-per-task Dockerfile, container runner, mock simulator
 |-- scripts/           stand-alone dataset scripts
 |-- docs/              design notes and studies
 |-- modules/           git submodules: pymoveit2, irob_lerobot_ros, irob_franka_ros2
@@ -96,7 +96,7 @@ guide/
 | `guide_ex` | GUIDE-EX: composite nodes, steps (motion, gripper, scene queries), utilities | [guide_ex/README.md](guide_ex/README.md) |
 | `guide_motion` | plain-Python motion layer: targets, Pink IK planner, OSCBF control, robot descriptions; `external/oscbf` is the OSCBF submodule | [guide_motion/README.md](guide_motion/README.md) |
 | `guide_tasks` | the tasks: `block_bin`, `cube_stack` here; `peg_transfer` and `libero` on their task branches | [guide_tasks/README.md](guide_tasks/README.md) |
-| `docker` | container image, runner, mock simulator | [docker/README.md](docker/README.md) |
+| `docker` | one container image per task, the runner that records a plan in it, mock simulator | [docker/README.md](docker/README.md) |
 | `scripts` | `install.sh`, `slice_joint_space.py` | [scripts/README.md](scripts/README.md) |
 | `docs` | design notes, task-authoring pages, troubleshooting | [docs/README.md](docs/README.md) |
 
@@ -289,81 +289,44 @@ first one's recorder.
 
 ## Docker
 
-GUIDE also runs in containers: one simulator per GPU, several scenes per simulator, started by
-hand or as a swarm service. The images build from this checkout and run the
-[Prerequisites](#prerequisites) and [Installation](#installation) blocks above verbatim, so the
-image build is also the install test.
+GUIDE also runs in containers: one image per task (`guide-<task>`), one simulator per GPU,
+several scenes per simulator. GUIDE, the task and the pixi environment are built into the image;
+nothing is compiled or fetched when it runs, except Isaac's scene assets and shaders, which go
+into a cache volume on first use. The host needs Docker 26 or newer and the NVIDIA Container
+Toolkit as the default runtime; [docker/README.md](docker/README.md) has the host setup, the build
+stages, the runner's variables and what has been verified.
 
-**Host setup** (once per GPU node, needs sudo): Docker Engine, and the NVIDIA Container Toolkit
-as Docker's *default* runtime — swarm services cannot request GPUs, so every container on a GPU
-node runs under it.
+**Build** from a checkout of the task's branch (`task/<name>`), submodules first. `TASK` is the
+task's ROS package name; the `test` image runs the tests without a GPU.
 ```bash
-# Docker Engine, from Docker's apt repository
-sudo apt-get update && sudo apt-get install -y ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list
-sudo apt-get update
-sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo usermod -aG docker $USER   # log out and back in
-
-# NVIDIA Container Toolkit as the default runtime
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey \
-  | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
-curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list \
-  | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' \
-  | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
-sudo nvidia-ctk runtime configure --runtime=docker --set-as-default
-sudo systemctl restart docker
+git submodule update --init modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
+TASK=peg_transfer
+docker build -f docker/Dockerfile --target test --build-arg TASK=$TASK -t guide-$TASK:test . \
+  && docker run --rm guide-$TASK:test
+V=$(git describe --tags --always --match "$TASK/v*"); V=${V#*/}   # peg_transfer/v2.15.3 -> v2.15.3; no tag: the commit
+docker build -f docker/Dockerfile --target runtime --build-arg TASK=$TASK \
+  --build-arg VERSION=$V --build-arg REVISION=$(git rev-parse HEAD) -t guide-$TASK:$V .
 ```
-Check: every GPU is listed without `--gpus`. The runtime hands a container the GPUs only when
-the container sets `NVIDIA_VISIBLE_DEVICES` (the GUIDE images do):
-```bash
-docker run --rm -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=utility ubuntu:24.04 nvidia-smi -L
-```
+The first build takes about an hour; later builds of any task on the host reuse the environment
+layer. A runtime image is about 44 GB.
 
-**Swarm** (once, on the manager node): the GPU-node label, the private `guide-net` overlay that
-carries ROS 2, the `guide-egress` overlay for internet access, and the S3 key as a swarm secret.
+**Record** 5 episodes on the first GPU and deliver them to `~/dataset/peg_transfer/Sim_0/`:
 ```bash
-docker swarm init
-docker node update --label-add guide.gpu=a4000 $(docker node ls -q --filter role=manager)
-docker network create -d overlay --attachable --internal --opt encrypted --subnet 10.42.0.0/24 guide-net
-docker network create -d overlay --attachable guide-egress
-mkdir -p docker/secrets   # git-ignored
-printf '[default]\naws_access_key_id = guide\naws_secret_access_key = guidesecret\n' > docker/secrets/guide_s3
-docker secret create guide_s3 docker/secrets/guide_s3
-docker network ls --filter name=guide   # guide-net and guide-egress, both "overlay"
-```
-The `guide_s3` key above is the local MinIO test key; for real runs it is replaced by the Ceph
-key, write-only and scoped to one bucket/prefix. Every further GPU node joins with the
-`docker swarm join` command that `docker swarm init` prints, gets the `guide.gpu=a4000` label, and
-needs ESP (IP protocol 50), 2377/tcp, 7946/tcp+udp and 4789/udp open between the nodes.
-
-**Build** from the repository root (`guide:test` runs the test suite, no GPU needed):
-```bash
-docker build -f docker/Dockerfile --target build -t guide:build .
-docker build -f docker/Dockerfile --target test -t guide:test . && docker run --rm guide:test
-```
-
-**One simulator on a plan** — record, deliver to a folder, exit:
-```bash
-mkdir -p ~/dataset/block_bin   # the output folder must exist
-printf 'jobs:\n  - {task: block_bin, zones: [], counts: [5]}\n' > plan.yaml
-docker run --rm --init --shm-size=8g \
+mkdir -p ~/dataset/peg_transfer   # the output folder must exist
+printf 'jobs:\n  - {task: peg_transfer, zones: [], counts: [5]}\n' > plan.yaml
+docker run --rm -v guide-kit-cache:/v ubuntu:24.04 mkdir -p /v/cache /v/nv /v/kit /v/optix   # once per host
+docker run --rm --init --shm-size=8g --gpus '"device=0"' \
   -e GUIDE_PLAN=/plan.yaml -e GUIDE_OUTPUT=/out -e GUIDE_MAX_SCENES=1 \
-  -v "$PWD/plan.yaml:/plan.yaml:ro" -v ~/dataset/block_bin:/out -v guide-scratch:/scratch \
-  guide:build bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && exec /root/ros2_ws/src/guide/.pixi/envs/default/bin/python /root/ros2_ws/src/guide/docker/runner/guide_container.py'
+  -v "$PWD/plan.yaml:/plan.yaml:ro" -v ~/dataset/peg_transfer:/out -v guide-scratch:/scratch \
+  --mount type=volume,src=guide-kit-cache,dst=/root/.cache,volume-subpath=cache \
+  --mount type=volume,src=guide-kit-cache,dst=/root/.nv,volume-subpath=nv \
+  --mount type=volume,src=guide-kit-cache,dst=/root/ros2_ws/src/guide/.pixi/envs/default/lib/python3.12/site-packages/isaacsim/kit/cache,volume-subpath=kit \
+  --mount type=volume,src=guide-kit-cache,dst=/var/tmp/OptixCache_root,volume-subpath=optix \
+  guide-peg_transfer:$V
 ```
-The runner (`docker/runner/guide_container.py`) starts GUIDE, registers each job's task with its
-bring-up, spreads the jobs over `GUIDE_MAX_SCENES` scenes, and moves every finished dataset to
-`<output>/Sim_<id>/dataset_<sim>_<scene>_<time>/`, owned by the output folder's owner. It then
-shuts GUIDE down and exits 0 when every dataset is complete. Recording happens in `/scratch` (a
-volume, so a dataset that cannot be delivered survives the container). The first start compiles
-Isaac's shaders and downloads the scene assets, which takes minutes. Without `GUIDE_PLAN` the
-container waits for a master over ROS 2; the `GUIDE_*` variables are listed at the top of
-`docker/runner/guide_container.py`.
+The container's runner starts GUIDE, registers the plan's task, records, moves each finished
+dataset to `<output>/Sim_<id>/` and exits 0 when every dataset is complete. The first run on a
+host compiles shaders and downloads assets (minutes); later runs start from `guide-kit-cache`.
 
 ## Writing a task
 
@@ -602,6 +565,11 @@ which the injection does not reach.
   (`colcon build --packages-select <package>`), config and assets included.
 - **A running simulator's recording breaks when another GUIDE starts:** the recorder server
   takes `127.0.0.1:50050` and kills its holder. Use one simulator and add scenes instead.
+- **Episodes run but no dataset is written** (`Failed to import LeRobotDataset ... Recording will be
+  simulated but not written` on stderr): the pixi Python's `_ssl` could not load because the system
+  OpenSSL 3.0 was loaded first (by rclpy). GUIDE imports `ssl` before rclpy for this; a process that
+  imports rclpy earlier needs `LD_PRELOAD` of the pixi `lib/libssl.so.3` and `lib/libcrypto.so.3`,
+  as the Docker image sets.
 - **Every camera image comes back empty:** `CUDA_DEVICE_ORDER` is set in the simulator's
   environment; unset it.
 - **The environment drifted** (an install outside the lock): `pixi install --locked` in
@@ -618,7 +586,7 @@ which the injection does not reach.
 - A robot whose `init.yaml` entry omits `controller` gets `moveit` in `guide_core`
   (`SceneOrchestrator.create_robot_graphs`, `_cmd_simulator`) but `oscbf` in the bring-up
   launches and the solvers; both shipped tasks set `controller: oscbf` explicitly.
-- `docker/Dockerfile` and `docker/entrypoint.sh` disagree with their own header comments; see
+- Containers: only `peg_transfer` has recorded on a GPU in an image; see
   [docker/README.md](docker/README.md#known-gaps).
 - Per-component defects are listed in each component's README under *Known gaps*.
 

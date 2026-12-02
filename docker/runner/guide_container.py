@@ -211,12 +211,15 @@ def wait_for_name(host: str) -> None:
             time.sleep(1.0)
 
 
-def wait(client, guide, timeout: float = 1800.0) -> None:
+def wait(client, guide, timeout: float = 1800.0, ended=lambda: False) -> None:
     # A cold start compiles shaders (minutes); a solver waits for MoveIt and joint states.
+    # ended(): the scene was finalized already, i.e. its task launch died before serving.
     deadline = time.monotonic() + timeout
     while not client.wait_for_service(timeout_sec=1.0):
         if guide.poll() is not None:
             raise RuntimeError("GUIDE exited")
+        if ended():
+            raise RuntimeError(f"{client.srv_name}: the scene ended before the service came up")
         if time.monotonic() > deadline:
             raise TimeoutError(f"{client.srv_name} did not come up in {timeout:.0f} s")
 
@@ -272,7 +275,7 @@ def run_plan(node, plan, cap, scratch, finalized, handle, guide, scenes) -> bool
             scenes[add(job["task"])[0]] = part
     for sid, part in scenes.items():
         client = node.create_client(Demonstration, f"Scene_{sid}/generate_demonstration")
-        wait(client, guide)
+        wait(client, guide, ended=lambda: any(e["scene"] == sid for e in list(finalized.queue)))
         request = Demonstration.Request(
             path=str(scratch / f"scene_{sid}"), zones=part["zones"], counts=part["counts"])
         reply = call(client, request, guide, 60)
@@ -286,7 +289,8 @@ def run_plan(node, plan, cap, scratch, finalized, handle, guide, scenes) -> bool
             event = finalized.get(timeout=1.0)
         except queue.Empty:
             continue
-        results[event["scene"]] = handle(event, scenes.get(event["scene"]))
+        # The first result stands: a later "" for the scene (a second finalize) must not undo it.
+        results.setdefault(event["scene"], handle(event, scenes.get(event["scene"])))
     # The same exit a master uses.
     call(node.create_client(Trigger, "shutdown"), Trigger.Request(), guide, 60)
     return all(results.values())
