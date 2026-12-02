@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+# Before rclpy: its cyclonedds loads the system libcrypto (OpenSSL 3.0), after which the pixi
+# python's _ssl (needs OPENSSL_3.3.0) can't load, and with it huggingface_hub, LeRobotDataset in
+# the forked recorder and Kit's registry client. Loaded first, the pixi OpenSSL serves them all.
+import ssl  # noqa: F401  isort: skip
 import argparse
 import json
 import re
