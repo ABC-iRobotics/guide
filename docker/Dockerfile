@@ -22,6 +22,9 @@ WORKDIR /root/ros2_ws/src/guide
 COPY pixi.toml pixi.lock ./
 COPY guide_motion/ guide_motion/
 RUN --mount=type=cache,target=/root/.cache/rattler pixi install --locked
+# Bytecode once here, else every container compiles torch/lerobot/Isaac on start (lerobot import: 17 s cold, 5 s
+# warm). A few vendored files don't parse; compileall skips them and exits 1.
+RUN .pixi/envs/default/bin/python -m compileall -qq -j0 .pixi/envs/default/lib/python3.12/site-packages || true
 
 FROM env AS builder
 ARG TASK
@@ -51,7 +54,7 @@ RUN names=$(colcon list --packages-up-to "$TASK" --names-only | tr '\n' ' ') \
 
 FROM builder AS test
 ARG TASK
-ENV TASK=${TASK}
+ENV TASK=${TASK} GUIDE_TEST_TASKS=${TASK}
 WORKDIR /root/ros2_ws/src/guide
 # Runs guide_core, guide_ex, the task's tests and docker/runner. No GPU: Isaac is stubbed.
 CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /root/ros2_ws/src/guide/.pixi/envs/default/bin/python -m pytest -q guide_core/test guide_ex/test guide_tasks/${TASK}/test docker/runner --ignore-glob='*test_flake8.py' --ignore-glob='*test_pep257.py' --ignore-glob='*test_copyright.py'"]
