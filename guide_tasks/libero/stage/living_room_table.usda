@@ -92,6 +92,15 @@ def Cube "plate_left_region"
     float3 xformOp:scale = (0.1, 0.1, 0.014)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
 }
+def Cube "desk_caddy_right_region"
+{
+    double size = 1
+    token visibility = "invisible"
+    uniform token purpose = "guide"
+    double3 xformOp:translate = (-0.2, 0.15, -0.01584)
+    float3 xformOp:scale = (0.1, 0.1, 0.014)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+}
 def Camera "agentview"
 {
     float focalLength = 25.294923

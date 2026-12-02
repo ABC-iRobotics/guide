@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "black_book"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "black_book"
+{
+    def Scope "Materials"
+    {
+        def Material "black_book" (
+            prepend references = @../../../goal/models/black_book/MaterialsLibrary.usdc@</Materials/black_book>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "Body"
+        {
+            over "object"
+            {
+                over "black_book_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </black_book/Materials/black_book>
+                }
+            }
+        }
+    }
+}
+

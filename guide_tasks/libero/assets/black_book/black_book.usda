@@ -1,0 +1,83 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "black_book"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "black_book" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "black_book"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.0155436, -0.0687068, 0), (0.014648, 0.044620402, 0.1381984), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.005, -0.005, -0.065), (0.03, 0.03, 0.044999998)]
+
+    over "Geometry"
+    {
+        over "Body" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+        )
+        {
+            over "object" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00041998288, -0.008454666, 0.06972839)
+                float3 physics:diagonalInertia = (0.00029756635, 0.00018258482, 0.00013519106)
+                float physics:mass = 0.15588659
+                quatf physics:principalAxes = (0.9999977, -0.0018266465, -0.000055410517, -0.001145176)
+                custom float physxRigidBody:maxDepenetrationVelocity = 2
+
+                over "Box"
+                {
+                    uniform token purpose = "guide"
+                }
+
+                over "PhysicsFixedJoint"
+                {
+                    bool physics:jointEnabled = 0
+                }
+
+                over "black_book_vis" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </black_book/Materials/guide_cover>
+                }
+            }
+
+            over "PhysicsFixedJoint"
+            {
+                bool physics:jointEnabled = 0
+            }
+        }
+    }
+
+    over "Materials"
+    {
+        def Material "guide_cover"
+        {
+            token outputs:mdl:displacement.connect = </black_book/Materials/guide_cover/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </black_book/Materials/guide_cover/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </black_book/Materials/guide_cover/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/NVIDIA/Materials/Base/Wall_Board/Paper.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Paper"
+                asset inputs:diffuse_texture = @../../goal/models/black_book/Textures/black_book_texture.png@
+                token outputs:out
+            }
+        }
+    }
+}
+

@@ -1,0 +1,7373 @@
+{
+ "benchmark": "libero",
+ "suite": "90",
+ "name": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+ "language": [
+  "pick up the book and place it in the left compartment of the caddy",
+  "pick up the book and place it in the left compartment of the caddy"
+ ],
+ "scene": {
+  "supports": [
+   {
+    "name": "study_table",
+    "size": [
+     1.37892,
+     2.78546,
+     0.07168
+    ],
+    "height": 0.88513,
+    "friction": 0.6,
+    "offset": [
+     0.2,
+     0.0
+    ]
+   }
+  ],
+  "fixtures": [
+   {
+    "name": "desk_caddy_1",
+    "asset": "desk_caddy",
+    "joints": []
+   }
+  ],
+  "objects": [
+   {
+    "name": "black_book_1",
+    "asset": "black_book",
+    "joints": []
+   },
+   {
+    "name": "red_coffee_mug_1",
+    "asset": "red_coffee_mug",
+    "joints": []
+   },
+   {
+    "name": "porcelain_mug_1",
+    "asset": "porcelain_mug",
+    "joints": []
+   }
+  ]
+ },
+ "placements": [
+  {
+   "instance": "desk_caddy_1",
+   "low": [
+    -0.21,
+    -0.15,
+    2.1e-05
+   ],
+   "high": [
+    -0.19,
+    -0.13,
+    2.1e-05
+   ],
+   "yaw": [
+    3.1415927,
+    3.1415927
+   ],
+   "fixed": null,
+   "relation": "on desk_caddy_1 study_table_desk_caddy_init_region",
+   "on": "study_table"
+  },
+  {
+   "instance": "black_book_1",
+   "low": [
+    -0.025,
+    -0.175,
+    0.00783
+   ],
+   "high": [
+    0.025,
+    -0.125,
+    0.00783
+   ],
+   "yaw": [
+    3.9269908,
+    4.712389
+   ],
+   "fixed": null,
+   "relation": "on black_book_1 study_table_desk_caddy_front_left_contain_region",
+   "on": "study_table"
+  },
+  {
+   "instance": "red_coffee_mug_1",
+   "low": [
+    0.175,
+    0.125,
+    0.0118392
+   ],
+   "high": [
+    0.225,
+    0.175,
+    0.0118392
+   ],
+   "yaw": [
+    4.712389,
+    4.712389
+   ],
+   "fixed": null,
+   "relation": "on red_coffee_mug_1 study_table_red_coffee_mug_init_region",
+   "on": "study_table"
+  },
+  {
+   "instance": "porcelain_mug_1",
+   "low": [
+    -0.025,
+    -0.025,
+    0.00761
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.00761
+   ],
+   "yaw": [
+    4.712389,
+    4.712389
+   ],
+   "fixed": null,
+   "relation": "on porcelain_mug_1 study_table_porcelain_mug_init_region",
+   "on": "study_table"
+  }
+ ],
+ "joint_states": [],
+ "init_states": [
+  {
+   "name": "demo_0",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.198834,
+      -0.135523,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0163832,
+      -0.142271,
+      -0.00217
+     ],
+     "quat": [
+      -0.6478056,
+      0.0,
+      -0.0,
+      0.7618057
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1875592,
+      0.1633951,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0017943,
+      0.0119017,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0197977,
+    -0.1466715,
+    -0.0280665,
+    -2.4781796,
+    -0.0371377,
+    2.2297071,
+    0.7818763,
+    0.0340009,
+    -0.0341012
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_0"
+  },
+  {
+   "name": "demo_1",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.203486,
+      -0.137836,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0195548,
+      -0.1452182,
+      -0.00217
+     ],
+     "quat": [
+      -0.4623687,
+      0.0,
+      -1e-07,
+      0.8866877
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.22266,
+      0.1461376,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0001044,
+      -0.0026569,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0295186,
+    -0.1628306,
+    0.0034672,
+    -2.4151731,
+    0.006769,
+    2.222317,
+    0.7875524,
+    0.0340449,
+    -0.0340593
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_1"
+  },
+  {
+   "name": "demo_2",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.201151,
+      -0.142685,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0215547,
+      -0.1461425,
+      -0.00217
+     ],
+     "quat": [
+      -0.6721404,
+      0.0,
+      -0.0,
+      0.7404237
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2063529,
+      0.1659947,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0002093,
+      0.0014359,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0224555,
+    -0.1298558,
+    0.0080197,
+    -2.4475448,
+    0.0019331,
+    2.2572472,
+    0.7958805,
+    0.0340655,
+    -0.0340457
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_2"
+  },
+  {
+   "name": "demo_3",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.201268,
+      -0.149581,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0078096,
+      -0.1637985,
+      -0.00217
+     ],
+     "quat": [
+      -0.6147603,
+      0.0,
+      -0.0,
+      0.788714
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1949827,
+      0.1687313,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.008716,
+      -0.0076294,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0032174,
+    -0.1587024,
+    -0.0179345,
+    -2.4235725,
+    -0.0098737,
+    2.238477,
+    0.7939276,
+    0.0340236,
+    -0.0340834
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_3"
+  },
+  {
+   "name": "demo_4",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.194068,
+      -0.141051,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0238564,
+      -0.1656902,
+      -0.00217
+     ],
+     "quat": [
+      -0.6115582,
+      0.0,
+      -0.0,
+      0.7911995
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1881972,
+      0.1487474,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0143449,
+      0.0058662,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0140835,
+    -0.1243263,
+    -0.0106436,
+    -2.431469,
+    0.0374486,
+    2.2233148,
+    0.7672912,
+    0.0340688,
+    -0.0340431
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_4"
+  },
+  {
+   "name": "demo_5",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.201861,
+      -0.144086,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0238726,
+      -0.147225,
+      -0.00217
+     ],
+     "quat": [
+      -0.6187078,
+      0.0,
+      -0.0,
+      0.7856212
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1989294,
+      0.1648454,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0190472,
+      -0.0210883,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0084815,
+    -0.1429001,
+    -0.040563,
+    -2.4399442,
+    -0.0012111,
+    2.272391,
+    0.7679814,
+    0.0339991,
+    -0.0340909
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_5"
+  },
+  {
+   "name": "demo_6",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.197613,
+      -0.145562,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0017561,
+      -0.1418083,
+      -0.00217
+     ],
+     "quat": [
+      -0.6306621,
+      0.0,
+      -0.0,
+      0.7760576
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2165019,
+      0.1506112,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0056826,
+      0.0149098,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.008183,
+    -0.1528016,
+    -0.0058767,
+    -2.423571,
+    0.0162886,
+    2.2085897,
+    0.8360218,
+    0.0340709,
+    -0.0340415
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_6"
+  },
+  {
+   "name": "demo_7",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.209252,
+      -0.131548,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0192957,
+      -0.1724889,
+      -0.00217
+     ],
+     "quat": [
+      -0.5619698,
+      0.0,
+      -0.0,
+      0.8271578
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2037718,
+      0.1464327,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0152357,
+      -0.0033594,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0138018,
+    -0.14553,
+    -0.0123905,
+    -2.4377073,
+    -0.0230649,
+    2.2337709,
+    0.7849361,
+    0.0340052,
+    -0.0340937
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_7"
+  },
+  {
+   "name": "demo_8",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.195002,
+      -0.135934,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0213261,
+      -0.1565357,
+      -0.00217
+     ],
+     "quat": [
+      -0.5515371,
+      0.0,
+      -0.0,
+      0.8341503
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2148103,
+      0.1633512,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0245593,
+      0.0021234,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0087519,
+    -0.152569,
+    -0.0226602,
+    -2.4404766,
+    -0.0095643,
+    2.2615106,
+    0.8258763,
+    0.0339925,
+    -0.0340913
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_8"
+  },
+  {
+   "name": "demo_9",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.207186,
+      -0.144937,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.015611,
+      -0.1582019,
+      -0.00217
+     ],
+     "quat": [
+      -0.4301392,
+      0.0,
+      -1e-07,
+      0.9027626
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2027544,
+      0.1562505,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0212044,
+      -0.0095171,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0082958,
+    -0.1537579,
+    -0.0141216,
+    -2.4378917,
+    -0.0190276,
+    2.2752438,
+    0.7885764,
+    0.0340231,
+    -0.0340872
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_9"
+  },
+  {
+   "name": "demo_10",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.203455,
+      -0.130162,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0002545,
+      -0.168928,
+      -0.00217
+     ],
+     "quat": [
+      -0.5037615,
+      0.0,
+      -0.0,
+      0.8638428
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1983166,
+      0.1708671,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0040663,
+      0.0031938,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0086679,
+    -0.1425262,
+    0.0029928,
+    -2.4248714,
+    0.0175547,
+    2.2364278,
+    0.8281291,
+    0.0340579,
+    -0.0340503
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_10"
+  },
+  {
+   "name": "demo_11",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.203372,
+      -0.133659,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0195211,
+      -0.1541455,
+      -0.00217
+     ],
+     "quat": [
+      -0.4563105,
+      0.0,
+      -1e-07,
+      0.8898206
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1842312,
+      0.1317522,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0026029,
+      0.0013504,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.005709,
+    -0.1410134,
+    -0.023651,
+    -2.4834076,
+    0.0269409,
+    2.2874551,
+    0.8031884,
+    0.0340154,
+    -0.0340762
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_11"
+  },
+  {
+   "name": "demo_12",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.196927,
+      -0.138279,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0159843,
+      -0.1492809,
+      -0.00217
+     ],
+     "quat": [
+      -0.4342321,
+      0.0,
+      -1e-07,
+      0.900801
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1974631,
+      0.1304686,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0053618,
+      -0.0016821,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.003572,
+    -0.1383185,
+    0.0282166,
+    -2.3904866,
+    0.0297908,
+    2.246049,
+    0.7958585,
+    0.0340844,
+    -0.034027
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_12"
+  },
+  {
+   "name": "demo_13",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.20105,
+      -0.147832,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0216277,
+      -0.1704654,
+      -0.00217
+     ],
+     "quat": [
+      -0.6270194,
+      0.0,
+      -0.0,
+      0.7790037
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2102055,
+      0.1253691,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0211223,
+      0.0222689,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0053298,
+    -0.1448114,
+    -0.0040058,
+    -2.4323422,
+    0.0206505,
+    2.2657111,
+    0.7576689,
+    0.0340689,
+    -0.0340425
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_13"
+  },
+  {
+   "name": "demo_14",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.202052,
+      -0.143743,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0115317,
+      -0.1692985,
+      -0.00217
+     ],
+     "quat": [
+      -0.5676651,
+      0.0,
+      -0.0,
+      0.8232596
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1781952,
+      0.1585783,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0198163,
+      -0.0248085,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0246534,
+    -0.1900511,
+    0.0021669,
+    -2.4299397,
+    -0.0001382,
+    2.1897504,
+    0.7690545,
+    0.0340503,
+    -0.0340615
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_14"
+  },
+  {
+   "name": "demo_15",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.196248,
+      -0.14182,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0049031,
+      -0.1648802,
+      -0.00217
+     ],
+     "quat": [
+      -0.6784703,
+      0.0,
+      -0.0,
+      0.7346278
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.197282,
+      0.1456114,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0147554,
+      0.0129065,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0177991,
+    -0.1381089,
+    -0.0056838,
+    -2.4414258,
+    0.0163835,
+    2.2635176,
+    0.8081362,
+    0.0340844,
+    -0.0340254
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_15"
+  },
+  {
+   "name": "demo_16",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.201369,
+      -0.134188,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0198155,
+      -0.1335319,
+      -0.00217
+     ],
+     "quat": [
+      -0.4043162,
+      0.0,
+      -1e-07,
+      0.9146193
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1865407,
+      0.1331965,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.02288,
+      0.0024511,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.017375,
+    -0.1010758,
+    -0.0234774,
+    -2.4283127,
+    -0.0230358,
+    2.2316383,
+    0.7559719,
+    0.0340399,
+    -0.0340724
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_16"
+  },
+  {
+   "name": "demo_17",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.20001,
+      -0.143225,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0052717,
+      -0.1407004,
+      -0.00217
+     ],
+     "quat": [
+      -0.6168363,
+      0.0,
+      -0.0,
+      0.7870915
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2062056,
+      0.1510174,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.003789,
+      -0.004021,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0060938,
+    -0.1053614,
+    -0.0097056,
+    -2.4187453,
+    -0.0081098,
+    2.2278298,
+    0.8027038,
+    0.0339659,
+    -0.0340955
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_17"
+  },
+  {
+   "name": "demo_18",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.195843,
+      -0.134645,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0160905,
+      -0.1322993,
+      -0.00217
+     ],
+     "quat": [
+      -0.5735854,
+      0.0,
+      -0.0,
+      0.8191458
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1882753,
+      0.1510162,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0224001,
+      -0.00313,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0044961,
+    -0.1736085,
+    0.0078364,
+    -2.4363755,
+    0.0067307,
+    2.197021,
+    0.7896394,
+    0.034056,
+    -0.0340544
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_18"
+  },
+  {
+   "name": "demo_19",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.193268,
+      -0.132802,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0064932,
+      -0.1397758,
+      -0.00217
+     ],
+     "quat": [
+      -0.5995987,
+      0.0,
+      -0.0,
+      0.8003008
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1865193,
+      0.1740435,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0166069,
+      0.0092132,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0192294,
+    -0.1722491,
+    -0.0061559,
+    -2.4347926,
+    0.0231474,
+    2.2257538,
+    0.7700924,
+    0.0340583,
+    -0.0340455
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_19"
+  },
+  {
+   "name": "demo_20",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.199354,
+      -0.144776,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.01527,
+      -0.1587823,
+      -0.00217
+     ],
+     "quat": [
+      -0.5796116,
+      0.0,
+      -0.0,
+      0.8148929
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2083341,
+      0.1408113,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0048758,
+      -0.002285,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0120852,
+    -0.1144709,
+    0.0328871,
+    -2.4329157,
+    0.0127262,
+    2.1836014,
+    0.8341251,
+    0.0340823,
+    -0.0340274
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_20"
+  },
+  {
+   "name": "demo_21",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.192944,
+      -0.131312,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0171585,
+      -0.1374566,
+      -0.00217
+     ],
+     "quat": [
+      -0.5961663,
+      0.0,
+      -0.0,
+      0.802861
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1915729,
+      0.1732766,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0181609,
+      -0.0008494,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0194537,
+    -0.1706552,
+    -0.0029045,
+    -2.4668935,
+    0.0206276,
+    2.255355,
+    0.7581843,
+    0.034043,
+    -0.0340613
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_21"
+  },
+  {
+   "name": "demo_22",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.19084,
+      -0.132075,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0129194,
+      -0.144964,
+      -0.00217
+     ],
+     "quat": [
+      -0.4503831,
+      0.0,
+      -1e-07,
+      0.8928354
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2183703,
+      0.1699441,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0026344,
+      0.0216046,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0151338,
+    -0.1645281,
+    -0.0215557,
+    -2.4266104,
+    -0.0248814,
+    2.2253974,
+    0.7715983,
+    0.0340267,
+    -0.0340843
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_22"
+  },
+  {
+   "name": "demo_23",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.204709,
+      -0.149324,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0191748,
+      -0.1301451,
+      -0.00217
+     ],
+     "quat": [
+      -0.5478381,
+      0.0,
+      -0.0,
+      0.8365843
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2129661,
+      0.1595558,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0191044,
+      0.0155906,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0267649,
+    -0.1712407,
+    -0.0041626,
+    -2.4502354,
+    -0.0085568,
+    2.2187182,
+    0.8077634,
+    0.0340347,
+    -0.034077
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_23"
+  },
+  {
+   "name": "demo_24",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.204698,
+      -0.135492,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0005298,
+      -0.1431969,
+      -0.00217
+     ],
+     "quat": [
+      -0.6607773,
+      0.0,
+      -0.0,
+      0.750582
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2145955,
+      0.1746331,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0050826,
+      0.0240388,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.009001,
+    -0.1028553,
+    -0.022856,
+    -2.4366044,
+    -0.0295449,
+    2.2676029,
+    0.8328601,
+    0.0339975,
+    -0.0341065
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_24"
+  },
+  {
+   "name": "demo_25",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.202873,
+      -0.149347,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0101842,
+      -0.1716486,
+      -0.00217
+     ],
+     "quat": [
+      -0.6931031,
+      0.0,
+      -0.0,
+      0.7208385
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.18106,
+      0.1721818,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0014266,
+      -0.0122255,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0275786,
+    -0.1295067,
+    -0.0151005,
+    -2.4021048,
+    -0.0132848,
+    2.2265555,
+    0.7877127,
+    0.0340057,
+    -0.0340979
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_25"
+  },
+  {
+   "name": "demo_26",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.195943,
+      -0.142524,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.004378,
+      -0.1723017,
+      -0.00217
+     ],
+     "quat": [
+      -0.440497,
+      0.0,
+      -1e-07,
+      0.8977541
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1947113,
+      0.1551272,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0010673,
+      0.0187282,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0087576,
+    -0.1102611,
+    -0.0139053,
+    -2.4033089,
+    0.0014477,
+    2.242048,
+    0.8098466,
+    0.0340263,
+    -0.0340805
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_26"
+  },
+  {
+   "name": "demo_27",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.20129,
+      -0.142378,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0085847,
+      -0.1584876,
+      -0.00217
+     ],
+     "quat": [
+      -0.4580273,
+      0.0,
+      -1e-07,
+      0.8889381
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2071872,
+      0.1412057,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0189877,
+      -0.0062882,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0235662,
+    -0.174018,
+    -0.0060639,
+    -2.4635003,
+    -0.0110511,
+    2.2273844,
+    0.7712827,
+    0.0340283,
+    -0.0340825
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_27"
+  },
+  {
+   "name": "demo_28",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.191596,
+      -0.133282,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0053618,
+      -0.1500639,
+      -0.00217
+     ],
+     "quat": [
+      -0.6739599,
+      0.0,
+      -0.0,
+      0.738768
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2224726,
+      0.1455128,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0196615,
+      -0.0125005,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0112654,
+    -0.1186563,
+    -0.0313419,
+    -2.407208,
+    -0.0110845,
+    2.2357765,
+    0.7552627,
+    0.0340158,
+    -0.03409
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_28"
+  },
+  {
+   "name": "demo_29",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.192679,
+      -0.130373,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0203713,
+      -0.1548167,
+      -0.00217
+     ],
+     "quat": [
+      -0.6499514,
+      0.0,
+      -0.0,
+      0.7599758
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2083592,
+      0.1562928,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0236886,
+      -0.0023788,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0220834,
+    -0.1544118,
+    -0.0157066,
+    -2.4623025,
+    0.0053827,
+    2.2186471,
+    0.7732195,
+    0.0340535,
+    -0.0340578
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_29"
+  },
+  {
+   "name": "demo_30",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.194977,
+      -0.140713,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0154407,
+      -0.1599449,
+      -0.00217
+     ],
+     "quat": [
+      -0.702458,
+      0.0,
+      -0.0,
+      0.7117252
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.206011,
+      0.150499,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.017928,
+      -0.0082757,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0077995,
+    -0.1420578,
+    -0.0062663,
+    -2.4391641,
+    -0.0022405,
+    2.2356678,
+    0.7903643,
+    0.0340548,
+    -0.0340576
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_30"
+  },
+  {
+   "name": "demo_31",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.203325,
+      -0.142817,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0137861,
+      -0.1437655,
+      -0.00217
+     ],
+     "quat": [
+      -0.5938571,
+      0.0,
+      -0.0,
+      0.8045705
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1905818,
+      0.1709126,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0049135,
+      0.0180549,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0171065,
+    -0.1877403,
+    0.0091215,
+    -2.4191828,
+    0.0063927,
+    2.1905818,
+    0.8018941,
+    0.0340701,
+    -0.0340412
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_31"
+  },
+  {
+   "name": "demo_32",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.197736,
+      -0.142981,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0152161,
+      -0.1352089,
+      -0.00217
+     ],
+     "quat": [
+      -0.3993763,
+      0.0,
+      -1e-07,
+      0.9167871
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1869564,
+      0.1719526,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0063306,
+      0.0216086,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0080536,
+    -0.1503152,
+    -0.0140704,
+    -2.454166,
+    0.0091709,
+    2.2394908,
+    0.7759313,
+    0.0340167,
+    -0.0340808
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_32"
+  },
+  {
+   "name": "demo_33",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.208413,
+      -0.135537,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0068416,
+      -0.1573895,
+      -0.00217
+     ],
+     "quat": [
+      -0.4055324,
+      0.0,
+      -1e-07,
+      0.9140807
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.204558,
+      0.1259275,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0008239,
+      0.0062532,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0082861,
+    -0.1741517,
+    -0.0069992,
+    -2.4352935,
+    -0.0038074,
+    2.2144041,
+    0.75861,
+    0.0340164,
+    -0.0340785
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_33"
+  },
+  {
+   "name": "demo_34",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.199569,
+      -0.134365,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0049915,
+      -0.1585149,
+      -0.00217
+     ],
+     "quat": [
+      -0.624437,
+      0.0,
+      -0.0,
+      0.7810752
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2167165,
+      0.1740478,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0168589,
+      -0.0163795,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0052277,
+    -0.1375638,
+    -0.0101065,
+    -2.4543256,
+    0.0475065,
+    2.2759924,
+    0.7740404,
+    0.0340779,
+    -0.0340342
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_34"
+  },
+  {
+   "name": "demo_35",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.204092,
+      -0.145103,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0105006,
+      -0.1695846,
+      -0.00217
+     ],
+     "quat": [
+      -0.6707596,
+      0.0,
+      -0.0,
+      0.7416748
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.208647,
+      0.1457874,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0126902,
+      -0.0155707,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0059427,
+    -0.1280021,
+    -0.0234432,
+    -2.4475688,
+    -0.0382763,
+    2.2329074,
+    0.8065797,
+    0.0339686,
+    -0.0341213
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_35"
+  },
+  {
+   "name": "demo_36",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.197094,
+      -0.136687,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0085833,
+      -0.1599985,
+      -0.00217
+     ],
+     "quat": [
+      -0.6364871,
+      0.0,
+      -0.0,
+      0.7712873
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2206299,
+      0.1298198,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0234505,
+      0.0044644,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0052388,
+    -0.1469441,
+    -0.0059112,
+    -2.4299184,
+    -0.0078473,
+    2.2334731,
+    0.7886282,
+    0.034028,
+    -0.0340816
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_36"
+  },
+  {
+   "name": "demo_37",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.205906,
+      -0.146396,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0081105,
+      -0.1366692,
+      -0.00217
+     ],
+     "quat": [
+      -0.6096356,
+      0.0,
+      -0.0,
+      0.7926818
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1872331,
+      0.1395292,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0241613,
+      -0.0246453,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0272532,
+    -0.1266561,
+    -0.0082684,
+    -2.4247336,
+    0.0085729,
+    2.2271786,
+    0.8086967,
+    0.0340588,
+    -0.0340512
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_37"
+  },
+  {
+   "name": "demo_38",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.202537,
+      -0.14783,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0040876,
+      -0.1488281,
+      -0.00217
+     ],
+     "quat": [
+      -0.5251434,
+      0.0,
+      -0.0,
+      0.8510137
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.202009,
+      0.1450851,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0234388,
+      0.0078767,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0038113,
+    -0.1429848,
+    -0.0008616,
+    -2.4417659,
+    0.0017563,
+    2.2287025,
+    0.7945539,
+    0.0340447,
+    -0.0340664
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_38"
+  },
+  {
+   "name": "demo_39",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.195862,
+      -0.144386,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0061291,
+      -0.1324135,
+      -0.00217
+     ],
+     "quat": [
+      -0.5118185,
+      0.0,
+      -0.0,
+      0.8590936
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2000986,
+      0.1348314,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0202213,
+      -0.0100448,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0165999,
+    -0.1316656,
+    -0.0080591,
+    -2.4418479,
+    -0.0140265,
+    2.2212861,
+    0.8020022,
+    0.0340168,
+    -0.0340898
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_39"
+  },
+  {
+   "name": "demo_40",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.197229,
+      -0.132612,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0096815,
+      -0.1408906,
+      -0.00217
+     ],
+     "quat": [
+      -0.5011069,
+      0.0,
+      -0.0,
+      0.8653854
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2148416,
+      0.1312895,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0183239,
+      0.0128971,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0129148,
+    -0.1405135,
+    -0.0505646,
+    -2.4139698,
+    -0.0073535,
+    2.235201,
+    0.7912692,
+    0.0339843,
+    -0.0341007
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_40"
+  },
+  {
+   "name": "demo_41",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.208336,
+      -0.145383,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0230581,
+      -0.1540036,
+      -0.00217
+     ],
+     "quat": [
+      -0.6833724,
+      0.0,
+      -0.0,
+      0.73007
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1975687,
+      0.1497381,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0202863,
+      -0.0141305,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.021374,
+    -0.1428921,
+    0.0184183,
+    -2.4335171,
+    0.001727,
+    2.2315006,
+    0.8065392,
+    0.0340618,
+    -0.0340495
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_41"
+  },
+  {
+   "name": "demo_42",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.204774,
+      -0.132157,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0178427,
+      -0.1341408,
+      -0.00217
+     ],
+     "quat": [
+      -0.6669619,
+      0.0,
+      -0.0,
+      0.7450919
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2047091,
+      0.1626109,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0149408,
+      0.0139723,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0217008,
+    -0.1333626,
+    -0.0113899,
+    -2.444608,
+    -0.0012292,
+    2.2573736,
+    0.7879671,
+    0.0340612,
+    -0.0340508
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_42"
+  },
+  {
+   "name": "demo_43",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.206093,
+      -0.1416,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0010825,
+      -0.1610643,
+      -0.00217
+     ],
+     "quat": [
+      -0.4636983,
+      0.0,
+      -1e-07,
+      0.8859931
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1768612,
+      0.1400315,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0216265,
+      -0.0173611,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    1.15e-05,
+    -0.1562102,
+    -0.0162237,
+    -2.4223126,
+    -0.0053531,
+    2.2198484,
+    0.7701251,
+    0.0340501,
+    -0.034062
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_43"
+  },
+  {
+   "name": "demo_44",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.205441,
+      -0.147744,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0049275,
+      -0.1353307,
+      -0.00217
+     ],
+     "quat": [
+      -0.6930593,
+      0.0,
+      -0.0,
+      0.7208806
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2175027,
+      0.1696232,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0146661,
+      0.0092967,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0170597,
+    -0.1516889,
+    -0.0139921,
+    -2.4445901,
+    0.0209798,
+    2.2371247,
+    0.7797072,
+    0.0340592,
+    -0.0340525
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_44"
+  },
+  {
+   "name": "demo_45",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.190976,
+      -0.138922,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0190977,
+      -0.1462754,
+      -0.00217
+     ],
+     "quat": [
+      -0.5970167,
+      0.0,
+      -0.0,
+      0.8022288
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1795901,
+      0.1575301,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0212282,
+      -0.0016361,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0079323,
+    -0.13886,
+    0.0051784,
+    -2.4368539,
+    0.0003182,
+    2.2446239,
+    0.7974786,
+    0.0340544,
+    -0.0340578
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_45"
+  },
+  {
+   "name": "demo_46",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.196752,
+      -0.134211,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0046368,
+      -0.1446484,
+      -0.00217
+     ],
+     "quat": [
+      -0.4936226,
+      0.0,
+      -0.0,
+      0.8696762
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1804638,
+      0.1271028,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0043918,
+      0.0044125,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0212163,
+    -0.1765106,
+    -0.0090342,
+    -2.4344718,
+    -0.0230577,
+    2.2479399,
+    0.7626707,
+    0.0339902,
+    -0.0341065
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_46"
+  },
+  {
+   "name": "demo_47",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.192084,
+      -0.140692,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0083076,
+      -0.1287845,
+      -0.00217
+     ],
+     "quat": [
+      -0.5529239,
+      0.0,
+      -0.0,
+      0.8332317
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2150057,
+      0.1278764,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0092166,
+      -0.0200448,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0068951,
+    -0.1571651,
+    -0.0320022,
+    -2.4514273,
+    -0.0197381,
+    2.2381775,
+    0.7932203,
+    0.0339947,
+    -0.0340997
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_47"
+  },
+  {
+   "name": "demo_48",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.194516,
+      -0.134227,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0226527,
+      -0.1253439,
+      -0.00217
+     ],
+     "quat": [
+      -0.6384845,
+      0.0,
+      -0.0,
+      0.7696347
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2213198,
+      0.1624624,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0190444,
+      0.0160565,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0192748,
+    -0.1349778,
+    0.0116967,
+    -2.4296294,
+    -0.04495,
+    2.2185133,
+    0.8285318,
+    0.0339773,
+    -0.0341218
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_48"
+  },
+  {
+   "name": "demo_49",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.190133,
+      -0.148455,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0212702,
+      -0.1411248,
+      -0.00217
+     ],
+     "quat": [
+      -0.5204272,
+      0.0,
+      -0.0,
+      0.853906
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1985128,
+      0.1413795,
+      0.0018393
+     ],
+     "quat": [
+      -0.7071069,
+      -6e-07,
+      4e-07,
+      0.7071067
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0202967,
+      -0.0234662,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071069,
+      1e-07,
+      1e-07,
+      0.7071066
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0156857,
+    -0.1262668,
+    -0.0149446,
+    -2.4190644,
+    -0.0428042,
+    2.2280534,
+    0.7820446,
+    0.0339963,
+    -0.0341077
+   ],
+   "seed": null,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy_demo.hdf5 demo_49"
+  },
+  {
+   "name": "eval_0",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2046043,
+      -0.1491805,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0128736,
+      -0.1257414,
+      -0.00217
+     ],
+     "quat": [
+      -0.5013365,
+      0.0,
+      0.0,
+      0.8652524
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2212557,
+      0.1538056,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0204415,
+      -0.0115301,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0184306,
+    -0.1706219,
+    0.0052147,
+    -2.4577514,
+    -0.0290447,
+    2.2301426,
+    0.7798655,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 0,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 0"
+  },
+  {
+   "name": "eval_1",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1909907,
+      -0.1471168,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0081484,
+      -0.1718669,
+      -0.00217
+     ],
+     "quat": [
+      -0.6843728,
+      0.0,
+      0.0,
+      0.7291323
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.176007,
+      0.1624731,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0015038,
+      -0.0162737,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0122522,
+    -0.1772982,
+    -0.0089089,
+    -2.4746927,
+    -0.0064872,
+    2.2121016,
+    0.7805176,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 1,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 1"
+  },
+  {
+   "name": "eval_2",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2040302,
+      -0.1337155,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0223226,
+      -0.1423047,
+      -0.00217
+     ],
+     "quat": [
+      -0.3920574,
+      0.0,
+      0.0,
+      0.9199408
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2059573,
+      0.1298413,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0197058,
+      -0.0003821,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0271392,
+    -0.1618326,
+    0.0034212,
+    -2.444801,
+    0.0125873,
+    2.2284418,
+    0.7889529,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 2,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 2"
+  },
+  {
+   "name": "eval_3",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2052638,
+      -0.1339745,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.00529,
+      -0.1661828,
+      -0.00217
+     ],
+     "quat": [
+      -0.5728865,
+      0.0,
+      0.0,
+      0.8196347
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1928489,
+      0.1539403,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0186469,
+      0.0096545,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0209673,
+    -0.1717742,
+    -0.0210366,
+    -2.4776214,
+    -0.0004179,
+    2.2276571,
+    0.8041788,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 3,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 3"
+  },
+  {
+   "name": "eval_4",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1997734,
+      -0.1304751,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0153186,
+      -0.1445953,
+      -0.00217
+     ],
+     "quat": [
+      -0.4247504,
+      0.0,
+      0.0,
+      0.9053105
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.193266,
+      0.1546764,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0008878,
+      0.0135594,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.006937,
+    -0.174185,
+    -0.0102197,
+    -2.4638549,
+    -0.0086142,
+    2.2451125,
+    0.7440645,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 4,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 4"
+  },
+  {
+   "name": "eval_5",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1938412,
+      -0.1396935,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0046718,
+      -0.1401235,
+      -0.00217
+     ],
+     "quat": [
+      -0.5833952,
+      0.0,
+      0.0,
+      0.8121884
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2181408,
+      0.1504473,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0120517,
+      0.0183418,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.027305,
+    -0.1731651,
+    0.0037772,
+    -2.4163829,
+    0.0098676,
+    2.2299843,
+    0.763861,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 5,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 5"
+  },
+  {
+   "name": "eval_6",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2031346,
+      -0.1426187,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0076135,
+      -0.1337872,
+      -0.00217
+     ],
+     "quat": [
+      -0.5853822,
+      0.0,
+      0.0,
+      0.8107575
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2219637,
+      0.170719,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0208676,
+      -0.0041591,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0250125,
+    -0.1557551,
+    0.0120536,
+    -2.4284436,
+    0.0153831,
+    2.2205877,
+    0.7725188,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 6,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 6"
+  },
+  {
+   "name": "eval_7",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1920557,
+      -0.1344863,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0146332,
+      -0.1347921,
+      -0.00217
+     ],
+     "quat": [
+      -0.5773672,
+      0.0,
+      0.0,
+      0.8164846
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1777409,
+      0.1357214,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0051543,
+      -0.0224234,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0124995,
+    -0.1232414,
+    0.0223581,
+    -2.4382469,
+    -0.0129174,
+    2.2137468,
+    0.8331311,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 7,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 7"
+  },
+  {
+   "name": "eval_8",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1902545,
+      -0.1436258,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0223516,
+      -0.1350979,
+      -0.00217
+     ],
+     "quat": [
+      -0.535056,
+      0.0,
+      0.0,
+      0.8448166
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1990607,
+      0.1660849,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0159537,
+      -0.0135422,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0146783,
+    -0.1463774,
+    0.0045719,
+    -2.4395209,
+    0.0074209,
+    2.2263288,
+    0.7859067,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 8,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 8"
+  },
+  {
+   "name": "eval_9",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2042637,
+      -0.137937,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0016378,
+      -0.1630976,
+      -0.00217
+     ],
+     "quat": [
+      -0.6313614,
+      0.0,
+      0.0,
+      0.7754887
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.208012,
+      0.1516474,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0175625,
+      -0.0008894,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0063464,
+    -0.156981,
+    -0.0188714,
+    -2.4147852,
+    -0.0142059,
+    2.2315599,
+    0.7664611,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 9,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 9"
+  },
+  {
+   "name": "eval_10",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2058464,
+      -0.1334311,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0177734,
+      -0.1567235,
+      -0.00217
+     ],
+     "quat": [
+      -0.6417483,
+      0.0,
+      0.0,
+      0.7669153
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2169587,
+      0.1435525,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0173418,
+      -0.0136559,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0299927,
+    -0.1652923,
+    0.016763,
+    -2.4576575,
+    -0.039399,
+    2.2235174,
+    0.7652551,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 10,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 10"
+  },
+  {
+   "name": "eval_11",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2000144,
+      -0.13797,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0016259,
+      -0.1466613,
+      -0.00217
+     ],
+     "quat": [
+      -0.6109013,
+      0.0,
+      0.0,
+      0.7917067
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1973938,
+      0.1602082,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0088976,
+      -0.0201035,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0117587,
+    -0.1529592,
+    0.0205667,
+    -2.4401933,
+    0.0015914,
+    2.2495902,
+    0.7870673,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 11,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 11"
+  },
+  {
+   "name": "eval_12",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1910649,
+      -0.1462136,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0140553,
+      -0.1391186,
+      -0.00217
+     ],
+     "quat": [
+      -0.4955887,
+      0.0,
+      0.0,
+      0.8685573
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1894287,
+      0.149397,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0240848,
+      -0.0064699,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0045272,
+    -0.1508589,
+    -0.0094242,
+    -2.442038,
+    -0.018707,
+    2.2149655,
+    0.789803,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 12,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 12"
+  },
+  {
+   "name": "eval_13",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1928939,
+      -0.1337795,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0218357,
+      -0.1514137,
+      -0.00217
+     ],
+     "quat": [
+      -0.6146651,
+      0.0,
+      0.0,
+      0.7887882
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1887608,
+      0.1658459,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0233703,
+      0.000232,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0029082,
+    -0.1615291,
+    0.0093705,
+    -2.4365778,
+    -0.0189651,
+    2.2352121,
+    0.7796088,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 13,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 13"
+  },
+  {
+   "name": "eval_14",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2027811,
+      -0.1359452,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0155439,
+      -0.1583986,
+      -0.00217
+     ],
+     "quat": [
+      -0.3954041,
+      0.0,
+      0.0,
+      0.9185073
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1832564,
+      0.1704037,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0013831,
+      0.0190631,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0337169,
+    -0.1687435,
+    0.003491,
+    -2.4359839,
+    -0.0209006,
+    2.2411369,
+    0.8068529,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 14,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 14"
+  },
+  {
+   "name": "eval_15",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1936837,
+      -0.1431119,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0140719,
+      -0.1545186,
+      -0.00217
+     ],
+     "quat": [
+      -0.5953414,
+      0.0,
+      0.0,
+      0.8034729
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1880165,
+      0.1530858,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0219744,
+      -0.0030804,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0034065,
+    -0.1430611,
+    -0.0082003,
+    -2.4141639,
+    0.0107495,
+    2.2183965,
+    0.7736036,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 15,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 15"
+  },
+  {
+   "name": "eval_16",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2013851,
+      -0.1481185,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0008171,
+      -0.1691341,
+      -0.00217
+     ],
+     "quat": [
+      -0.5872584,
+      0.0,
+      0.0,
+      0.8093995
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2175953,
+      0.1645909,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0121262,
+      0.0020491,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0241283,
+    -0.1785197,
+    0.0134516,
+    -2.429746,
+    0.0022852,
+    2.2632416,
+    0.7461022,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 16,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 16"
+  },
+  {
+   "name": "eval_17",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2067805,
+      -0.1388451,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0033018,
+      -0.1543012,
+      -0.00217
+     ],
+     "quat": [
+      -0.5110429,
+      0.0,
+      0.0,
+      0.8595552
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1870264,
+      0.1389647,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0180542,
+      -0.0066256,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0201162,
+    -0.1313633,
+    0.031406,
+    -2.4455844,
+    -0.0122364,
+    2.2220869,
+    0.7901786,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 17,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 17"
+  },
+  {
+   "name": "eval_18",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1956517,
+      -0.1443835,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0196438,
+      -0.1413425,
+      -0.00217
+     ],
+     "quat": [
+      -0.5982607,
+      0.0,
+      0.0,
+      0.8013015
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2111718,
+      0.165316,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0002369,
+      -0.014698,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.001414,
+    -0.155326,
+    0.0328931,
+    -2.4443978,
+    0.0098399,
+    2.2287879,
+    0.8053625,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 18,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 18"
+  },
+  {
+   "name": "eval_19",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1914826,
+      -0.1445226,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0042124,
+      -0.1355838,
+      -0.00217
+     ],
+     "quat": [
+      -0.5940869,
+      0.0,
+      0.0,
+      0.8044009
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2234786,
+      0.1356188,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0154602,
+      0.0154145,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0043061,
+    -0.1720384,
+    0.0003442,
+    -2.446111,
+    0.0412066,
+    2.2321697,
+    0.8065022,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 19,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 19"
+  },
+  {
+   "name": "eval_20",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2007771,
+      -0.1475656,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0230543,
+      -0.1334518,
+      -0.00217
+     ],
+     "quat": [
+      -0.5612405,
+      0.0,
+      0.0,
+      0.8276528
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2040391,
+      0.1291342,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0211999,
+      -0.0108105,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0141966,
+    -0.1881161,
+    -0.0041782,
+    -2.4229327,
+    -0.0302997,
+    2.2511594,
+    0.7775597,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 20,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 20"
+  },
+  {
+   "name": "eval_21",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1978831,
+      -0.135804,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0215688,
+      -0.1718407,
+      -0.00217
+     ],
+     "quat": [
+      -0.6510089,
+      0.0,
+      0.0,
+      0.7590701
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2167125,
+      0.1577131,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0027678,
+      -0.0013483,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0115074,
+    -0.165746,
+    0.0214474,
+    -2.4466488,
+    0.0279084,
+    2.2583019,
+    0.7756022,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 21,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 21"
+  },
+  {
+   "name": "eval_22",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2060141,
+      -0.1482288,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0054424,
+      -0.1719702,
+      -0.00217
+     ],
+     "quat": [
+      -0.6687538,
+      0.0,
+      0.0,
+      0.7434839
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1776283,
+      0.135365,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0101565,
+      -0.0246067,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.008242,
+    -0.165079,
+    0.0170143,
+    -2.4826637,
+    0.0057637,
+    2.2204851,
+    0.7605242,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 22,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 22"
+  },
+  {
+   "name": "eval_23",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1971708,
+      -0.1474271,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0239348,
+      -0.1259196,
+      -0.00217
+     ],
+     "quat": [
+      -0.4506418,
+      0.0,
+      0.0,
+      0.8927049
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.178147,
+      0.1683279,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0147699,
+      0.0159958,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0065666,
+    -0.1748133,
+    -0.0272446,
+    -2.4117262,
+    -0.018936,
+    2.2295328,
+    0.7940166,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 23,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 23"
+  },
+  {
+   "name": "eval_24",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2018965,
+      -0.1385052,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0163795,
+      -0.1741046,
+      -0.00217
+     ],
+     "quat": [
+      -0.5504884,
+      0.0,
+      0.0,
+      0.8348428
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.188415,
+      0.1473417,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0038587,
+      0.0225105,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0096159,
+    -0.1873034,
+    -0.0191291,
+    -2.4025588,
+    0.0014595,
+    2.1847143,
+    0.8013581,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 24,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 24"
+  },
+  {
+   "name": "eval_25",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2099938,
+      -0.145668,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0045913,
+      -0.1325533,
+      -0.00217
+     ],
+     "quat": [
+      -0.4460653,
+      0.0,
+      0.0,
+      0.8950004
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2159364,
+      0.1685842,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0066313,
+      -0.019993,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0057189,
+    -0.171078,
+    -0.0163179,
+    -2.4487593,
+    0.0229201,
+    2.2118909,
+    0.7795431,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 25,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 25"
+  },
+  {
+   "name": "eval_26",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.205312,
+      -0.1486478,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0040106,
+      -0.1577311,
+      -0.00217
+     ],
+     "quat": [
+      -0.4715077,
+      0.0,
+      0.0,
+      0.8818619
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1868324,
+      0.1278725,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0139063,
+      0.0003275,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0008317,
+    -0.1371977,
+    0.0010296,
+    -2.4463783,
+    0.0044211,
+    2.2061327,
+    0.7983433,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 26,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 26"
+  },
+  {
+   "name": "eval_27",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2037237,
+      -0.1475761,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0039198,
+      -0.136613,
+      -0.00217
+     ],
+     "quat": [
+      -0.6944879,
+      0.0,
+      0.0,
+      0.7195044
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1915039,
+      0.1590561,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0153828,
+      -0.0111747,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0148326,
+    -0.1309679,
+    0.011108,
+    -2.4367934,
+    -0.0014546,
+    2.2059208,
+    0.80548,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 27,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 27"
+  },
+  {
+   "name": "eval_28",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1923021,
+      -0.1346858,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0088543,
+      -0.1650904,
+      -0.00217
+     ],
+     "quat": [
+      -0.5927814,
+      0.0,
+      0.0,
+      0.8053634
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.222251,
+      0.1353218,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0123487,
+      -0.0204429,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0127694,
+    -0.1495473,
+    0.0129411,
+    -2.4458345,
+    -0.0073446,
+    2.2698886,
+    0.8320219,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 28,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 28"
+  },
+  {
+   "name": "eval_29",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1998736,
+      -0.1396153,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0221161,
+      -0.1366287,
+      -0.00217
+     ],
+     "quat": [
+      -0.6428054,
+      0.0,
+      0.0,
+      0.7660295
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1767365,
+      0.1718833,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0018956,
+      0.0243868,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0196928,
+    -0.1195078,
+    0.0061777,
+    -2.4460658,
+    -0.0325885,
+    2.2062727,
+    0.7803771,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 29,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 29"
+  },
+  {
+   "name": "eval_30",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2014179,
+      -0.1481545,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0088514,
+      -0.1308914,
+      -0.00217
+     ],
+     "quat": [
+      -0.6570622,
+      0.0,
+      0.0,
+      0.7538363
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1983559,
+      0.1613491,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0031741,
+      -0.0186216,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0141759,
+    -0.1967455,
+    0.0187587,
+    -2.4603259,
+    0.0017582,
+    2.2323703,
+    0.7783788,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 30,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 30"
+  },
+  {
+   "name": "eval_31",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2086464,
+      -0.1365454,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0144532,
+      -0.1601261,
+      -0.00217
+     ],
+     "quat": [
+      -0.4041539,
+      0.0,
+      0.0,
+      0.914691
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2000165,
+      0.1488394,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0219744,
+      -0.0149265,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0206064,
+    -0.1630839,
+    0.0249713,
+    -2.462662,
+    -0.0006624,
+    2.2140232,
+    0.7630858,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 31,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 31"
+  },
+  {
+   "name": "eval_32",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1985554,
+      -0.1424573,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0070293,
+      -0.1716036,
+      -0.00217
+     ],
+     "quat": [
+      -0.5608637,
+      0.0,
+      0.0,
+      0.8279081
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1935814,
+      0.1349578,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0216519,
+      0.0044436,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0269838,
+    -0.1660314,
+    0.0066873,
+    -2.4457893,
+    0.017863,
+    2.2468799,
+    0.7950789,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 32,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 32"
+  },
+  {
+   "name": "eval_33",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1986302,
+      -0.1318379,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0031107,
+      -0.1637892,
+      -0.00217
+     ],
+     "quat": [
+      -0.5933999,
+      0.0,
+      0.0,
+      0.8049078
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1881776,
+      0.1725646,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0053446,
+      -0.0214618,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0011283,
+    -0.1364546,
+    -0.0238852,
+    -2.4409833,
+    -0.0224143,
+    2.209614,
+    0.8206645,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 33,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 33"
+  },
+  {
+   "name": "eval_34",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1925565,
+      -0.1451452,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0154115,
+      -0.1400615,
+      -0.00217
+     ],
+     "quat": [
+      -0.7051908,
+      0.0,
+      0.0,
+      0.7090176
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1835591,
+      0.1315797,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0065006,
+      -0.0080811,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0156764,
+    -0.1605417,
+    0.0057673,
+    -2.431819,
+    -0.0099331,
+    2.2638303,
+    0.8068204,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 34,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 34"
+  },
+  {
+   "name": "eval_35",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2008301,
+      -0.1312999,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0105542,
+      -0.1418247,
+      -0.00217
+     ],
+     "quat": [
+      -0.6671676,
+      0.0,
+      0.0,
+      0.7449077
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.177647,
+      0.1565477,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0222374,
+      0.0212503,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0057945,
+    -0.1496131,
+    0.0151433,
+    -2.4540776,
+    -0.0042986,
+    2.232741,
+    0.7576739,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 35,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 35"
+  },
+  {
+   "name": "eval_36",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2020353,
+      -0.1321234,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0053486,
+      -0.1623133,
+      -0.00217
+     ],
+     "quat": [
+      -0.4892667,
+      0.0,
+      0.0,
+      0.8721342
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.215234,
+      0.1708377,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0066222,
+      0.0016945,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0612754,
+    -0.1785191,
+    0.0120178,
+    -2.4369765,
+    0.0136881,
+    2.2242243,
+    0.8064754,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 36,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 36"
+  },
+  {
+   "name": "eval_37",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1967666,
+      -0.1486201,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0241252,
+      -0.1431163,
+      -0.00217
+     ],
+     "quat": [
+      -0.6495058,
+      0.0,
+      0.0,
+      0.7603566
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2129654,
+      0.1726503,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0118343,
+      -0.017237,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0338746,
+    -0.1247568,
+    -0.0080321,
+    -2.4545012,
+    0.0011361,
+    2.2109936,
+    0.7952338,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 37,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 37"
+  },
+  {
+   "name": "eval_38",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2050053,
+      -0.1355924,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0084098,
+      -0.1651257,
+      -0.00217
+     ],
+     "quat": [
+      -0.5662147,
+      0.0,
+      0.0,
+      0.8242578
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.198344,
+      0.1279585,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0106707,
+      -0.0139063,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0021589,
+    -0.1624879,
+    0.0448194,
+    -2.422449,
+    -0.0231012,
+    2.2157041,
+    0.7794751,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 38,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 38"
+  },
+  {
+   "name": "eval_39",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1992133,
+      -0.1472825,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0142706,
+      -0.161544,
+      -0.00217
+     ],
+     "quat": [
+      -0.5979287,
+      0.0,
+      0.0,
+      0.8015493
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2012132,
+      0.1295536,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0158291,
+      -0.007648,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0259617,
+    -0.1938815,
+    -0.0180103,
+    -2.459634,
+    -0.0340084,
+    2.2528168,
+    0.7896963,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 39,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 39"
+  },
+  {
+   "name": "eval_40",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1961317,
+      -0.1311616,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0237229,
+      -0.126548,
+      -0.00217
+     ],
+     "quat": [
+      -0.6746076,
+      0.0,
+      0.0,
+      0.7381765
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2056127,
+      0.1395292,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0018804,
+      -0.0098717,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0251206,
+    -0.147066,
+    0.0020922,
+    -2.4519768,
+    0.0160538,
+    2.2356533,
+    0.8180588,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 40,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 40"
+  },
+  {
+   "name": "eval_41",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1946414,
+      -0.1474806,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0230789,
+      -0.1483924,
+      -0.00217
+     ],
+     "quat": [
+      -0.4553537,
+      0.0,
+      0.0,
+      0.8903106
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1959829,
+      0.1726681,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0220495,
+      -0.0074067,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0190791,
+    -0.1753185,
+    0.0219584,
+    -2.4126826,
+    0.0006554,
+    2.1998713,
+    0.825492,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 41,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 41"
+  },
+  {
+   "name": "eval_42",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2012224,
+      -0.132828,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.001757,
+      -0.1631235,
+      -0.00217
+     ],
+     "quat": [
+      -0.4802237,
+      0.0,
+      0.0,
+      0.877146
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.186215,
+      0.1526652,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0112087,
+      -0.0206119,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0051244,
+    -0.1809089,
+    -0.0035878,
+    -2.4303751,
+    -0.0374625,
+    2.2373454,
+    0.7853916,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 42,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 42"
+  },
+  {
+   "name": "eval_43",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2091245,
+      -0.1495994,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0066112,
+      -0.1371378,
+      -0.00217
+     ],
+     "quat": [
+      -0.440699,
+      0.0,
+      0.0,
+      0.897655
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2214937,
+      0.1288742,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0065294,
+      0.0061388,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0200893,
+    -0.1964698,
+    -0.0285007,
+    -2.4265898,
+    0.0335736,
+    2.221918,
+    0.8033536,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 43,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 43"
+  },
+  {
+   "name": "eval_44",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2048377,
+      -0.1418846,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0061846,
+      -0.1720062,
+      -0.00217
+     ],
+     "quat": [
+      -0.6041225,
+      0.0,
+      0.0,
+      0.7968914
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2071188,
+      0.1354942,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0132082,
+      -0.0015556,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0253508,
+    -0.1873237,
+    0.0097407,
+    -2.4289779,
+    -0.0114065,
+    2.2250839,
+    0.7811441,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 44,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 44"
+  },
+  {
+   "name": "eval_45",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1994302,
+      -0.134727,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0249827,
+      -0.1715333,
+      -0.00217
+     ],
+     "quat": [
+      -0.5396149,
+      0.0,
+      0.0,
+      0.841912
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2014862,
+      0.1694786,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0243451,
+      0.0234157,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.005226,
+    -0.1690809,
+    -0.0284962,
+    -2.4433074,
+    -0.0174818,
+    2.2307261,
+    0.7687949,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 45,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 45"
+  },
+  {
+   "name": "eval_46",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.2084555,
+      -0.1445486,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0081307,
+      -0.1667565,
+      -0.00217
+     ],
+     "quat": [
+      -0.5617225,
+      0.0,
+      0.0,
+      0.8273257
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2195456,
+      0.1330578,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      0.0064582,
+      -0.0228913,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.040801,
+    -0.1575789,
+    0.0037987,
+    -2.4444513,
+    -0.0016224,
+    2.1961648,
+    0.7905853,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 46,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 46"
+  },
+  {
+   "name": "eval_47",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1949266,
+      -0.1406964,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      -0.0034165,
+      -0.1524929,
+      -0.00217
+     ],
+     "quat": [
+      -0.5539995,
+      0.0,
+      0.0,
+      0.832517
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1763372,
+      0.1745109,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0135155,
+      -0.0226687,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    0.0037829,
+    -0.1302929,
+    0.0190028,
+    -2.4321683,
+    0.0167894,
+    2.1969255,
+    0.7680224,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 47,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 47"
+  },
+  {
+   "name": "eval_48",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1980845,
+      -0.139724,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.0116071,
+      -0.1482298,
+      -0.00217
+     ],
+     "quat": [
+      -0.4001284,
+      0.0,
+      0.0,
+      0.9164591
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.2146537,
+      0.1701222,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0220224,
+      0.0087218,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.0225972,
+    -0.1732999,
+    -0.0180445,
+    -2.4645063,
+    -0.0016113,
+    2.2311712,
+    0.7597557,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 48,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 48"
+  },
+  {
+   "name": "eval_49",
+   "poses": {
+    "desk_caddy_1": {
+     "position": [
+      -0.1981357,
+      -0.142161,
+      2.1e-05
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "black_book_1": {
+     "position": [
+      0.019093,
+      -0.1251648,
+      -0.00217
+     ],
+     "quat": [
+      -0.6643428,
+      0.0,
+      0.0,
+      0.7474281
+     ]
+    },
+    "red_coffee_mug_1": {
+     "position": [
+      0.1937821,
+      0.1316455,
+      0.0018392
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    },
+    "porcelain_mug_1": {
+     "position": [
+      -0.0204001,
+      0.0091327,
+      -0.00239
+     ],
+     "quat": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+     ]
+    }
+   },
+   "joints": {},
+   "robot_joints": [
+    -0.017751,
+    -0.1403969,
+    0.0019229,
+    -2.4855348,
+    0.017148,
+    2.2080369,
+    0.8078278,
+    0.020833,
+    -0.020833
+   ],
+   "seed": 49,
+   "source": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy.pruned_init row 49"
+  }
+ ],
+ "goal": [
+  {
+   "predicate": "in",
+   "args": [
+    "black_book_1",
+    "desk_caddy_1_left_contain_region"
+   ],
+   "params": {
+    "grasp": {
+     "position": [
+      -0.01215,
+      0.0,
+      0.1
+     ],
+     "orientation": {
+      "euler": [
+       "x",
+       3.141592653589793
+      ]
+     }
+    },
+    "close": 0.0,
+    "heading": [
+     "y",
+     2
+    ],
+    "carry": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "orientation": {
+      "euler": [
+       "xz",
+       3.141592653589793,
+       -1.5707963267948966
+      ]
+     }
+    },
+    "over": 0.2405,
+    "release": 0.0841
+   },
+   "region": {
+    "kind": "site",
+    "instance": "desk_caddy_1",
+    "name": "left_contain_region",
+    "pos": [
+     0.00631,
+     0.14551,
+     0.06558
+    ],
+    "quat": [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "size": [
+     0.06196,
+     0.06216,
+     0.06046
+    ],
+    "body": "object",
+    "joint": ""
+   }
+  }
+ ],
+ "success": {
+  "xy_tol": 0.03,
+  "contact": true
+ },
+ "robot_base": {
+  "position": [
+   -0.55,
+   0.0,
+   0.02687
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "robot_home": [
+  0.0,
+  -0.161,
+  0.0,
+  -2.445,
+  0.0,
+  2.227,
+  0.7853982
+ ],
+ "cameras": [
+  {
+   "name": "agentview",
+   "parent": "",
+   "pose": {
+    "position": [
+     0.658613,
+     0.0,
+     0.72522
+    ],
+    "quat": [
+     0.638018,
+     0.30485,
+     0.30485,
+     0.638018
+    ]
+   },
+   "fovy": 45.0
+  },
+  {
+   "name": "wrist",
+   "parent": "hand",
+   "pose": {
+    "position": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     0.0,
+     0.707107,
+     0.707107,
+     0.0
+    ]
+   },
+   "fovy": 75.0
+  }
+ ],
+ "radii": {
+  "black_book_1": 0.025,
+  "red_coffee_mug_1": 0.025,
+  "porcelain_mug_1": 0.025
+ }
+}
