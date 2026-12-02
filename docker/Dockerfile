@@ -83,4 +83,7 @@ COPY docker/runner/guide_container.py /opt/guide/guide_container.py
 COPY docker/entrypoint.sh /opt/guide/entrypoint.sh
 # Task launches start their solver with ISAACSIM_PYTHON (their defaults point at host venvs).
 ENV ISAACSIM_PYTHON=/root/ros2_ws/src/guide/.pixi/envs/default/bin/python
+# rclpy's cyclonedds loads the system OpenSSL 3.0 first, then the pixi python's _ssl (needs >= 3.3) fails to import,
+# and with it huggingface_hub and LeRobotDataset: the recorder writes nothing. OpenSSL 3.x keeps 3.0's symbols.
+ENV LD_PRELOAD="/root/ros2_ws/src/guide/.pixi/envs/default/lib/libssl.so.3 /root/ros2_ws/src/guide/.pixi/envs/default/lib/libcrypto.so.3"
 ENTRYPOINT ["/opt/guide/entrypoint.sh"]
