@@ -81,4 +81,6 @@ RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-instal
 COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
 COPY docker/runner/guide_container.py /opt/guide/guide_container.py
 COPY docker/entrypoint.sh /opt/guide/entrypoint.sh
+# Task launches start their solver with ISAACSIM_PYTHON (their defaults point at host venvs).
+ENV ISAACSIM_PYTHON=/root/ros2_ws/src/guide/.pixi/envs/default/bin/python
 ENTRYPOINT ["/opt/guide/entrypoint.sh"]
