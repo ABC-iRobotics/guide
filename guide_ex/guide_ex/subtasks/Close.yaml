@@ -1,0 +1,92 @@
+# Close a sliding part that stands open (part: a drawer body): announce the subtask (close), close the fingers, go
+# behind the drawer's front face beside its handle, push straight along the slide axis until the drawer is shut,
+# let the hand rest on it, and back away. No grasp: the stop is the drawer's end stop (a stalled push settles and
+# resumes at the retreat, FromDrawer), and the task's goal check judges the joint.
+# The hand is pitched 50 deg (z axis into the face and down, so the wrist stays behind and above the fingertips) and rolled
+# -90 deg about it (its wide axis along the part's x, across the push). A level hand cannot reach the white cabinet's
+# drawer at 0.73 m from the base, a vertical one clears the cabinet top by less than 2 cm: offline IK on the 50 K10 and 50 K5
+# starts, 2026-10-26, reaches all of them at 40-60 deg with the wrist 0.7+ rad from its limits (the other roll sign touches joint 7's).
+# PushPose is the TCP in the part's frame beside the handle bar (x 0.075: the bar ends at 0.042, the panel at 0.113; the
+# closed fingers are 2 cm wide), its fingertips (9.5 mm past the TCP along the hand's z) 2 cm in front of the face
+# (y -0.0779) at z 0.18; the other poses are the same hand at y -0.10 (approach), +0.19 (the end: the drawer's 0.14-0.16 m of
+# opening, the 2 cm gap and ~1 cm of press) and -0.01 (retreat, FromDrawer's back: 10 cm back from the end), from the part's frame at the start.
+# A task overrides the poses for another drawer.
+# guess from guide_tasks/libero/assets/wooden_cabinet/Payload/Geometry.usda (cabinet_top Box: front panel y -0.0779, z 0.149 .. 0.217): verify in Isaac
+node_type: CompositeNode
+name: Close
+level: SUBTASK
+dynamic_map:
+  robot: robot
+  sim_namespace: sim_namespace
+  scene_namespace: scene_namespace
+  scene_id: scene_id
+  part: part
+  close: close
+children:
+  - ref: SetPrompt
+    alias: AnnounceClose
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: close}
+
+  - ref: GetPrimPose
+    alias: GetPartStart
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: part}
+    output_map: {pose: part_start}
+
+  - ref: TransformPose
+    alias: PushPose
+    dynamic_map: {l_pose: part_start}
+    static_args:
+      r_pose:
+        position: [0.075, -0.1040, 0.187]
+        orientation: {euler: [ZXZ, 3.141592653589793, 2.443460952792061, -1.5707963267948966]}
+    output_map: {pose: push_start_pose}
+
+  - ref: TransformPose
+    alias: PushApproachPose
+    dynamic_map: {l_pose: part_start}
+    static_args:
+      r_pose:
+        position: [0.075, -0.2040, 0.187]
+        orientation: {euler: [ZXZ, 3.141592653589793, 2.443460952792061, -1.5707963267948966]}
+    output_map: {pose: push_approach_pose}
+
+  - ref: TransformPose
+    alias: PushEndPose
+    dynamic_map: {l_pose: part_start}
+    static_args:
+      r_pose:
+        position: [0.075, 0.0860, 0.187]
+        orientation: {euler: [ZXZ, 3.141592653589793, 2.443460952792061, -1.5707963267948966]}
+    output_map: {pose: push_end_pose}
+
+  - ref: SetGripperState
+    alias: ClosePushFingers
+    dynamic_map: {robot: robot}
+    static_args:
+      gripper_goal_pos: {"${robot.gripper_joint}": 0.0}
+
+  - ref: MoveToCartesianPose
+    alias: MoveToPushApproach
+    dynamic_map: {robot: robot, target_pose: push_approach_pose}
+    static_args: {speed: 0.5, cartesian: true}
+
+  - ref: MoveToCartesianPose
+    alias: MoveBehindFace
+    dynamic_map: {robot: robot, target_pose: push_start_pose}
+    static_args: {speed: 0.2, cartesian: true}
+
+  - ref: MoveToCartesianPose
+    alias: PushShut
+    dynamic_map: {robot: robot, target_pose: push_end_pose}
+    static_args: {speed: 0.15, cartesian: true}
+
+  - ref: BackOff
+    alias: FromDrawer
+    dynamic_map: {pose: part_start}
+    static_args:
+      back:
+        position: [0.075, -0.0140, 0.187]
+        orientation: {euler: [ZXZ, 3.141592653589793, 2.443460952792061, -1.5707963267948966]}
+      open_last: true
+fallbacks:
+  PushShut: {ref: SettleAndResume, resume_target: FromDrawer}
