@@ -2,7 +2,7 @@
 # One GUIDE image per task, built from the guide repo root (the build context IS the checkout).
 # Run the README Installation step 2 (git submodule update --init ...) first: submodules are build input.
 #   docker build -f docker/Dockerfile --target test --build-arg TASK=cube_stack -t guide-cube_stack:test .
-# TASK = the task's ROS package name. Stages: env (shared, heavy), builder, test.
+# TASK = the task's ROS package name. Stages: env (shared, heavy), builder, test, runtime (FROM env). See docker/README.md.
 
 FROM ros:jazzy-ros-core@sha256:d0b8e70ceecc98a1d475c6b9ca96de9c90bf4e91e7163bf4c7543b794ff7d1f2 AS env
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -73,7 +73,7 @@ COPY --from=builder /root/exec-deps.txt /tmp/
 RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
       libgomp1 libquadmath0 libhwloc15 \
     && { python3 -m compileall -qq /opt/ros/jazzy/lib/python3.12/site-packages || true; } && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
-# ROS debs pull cmake/gcc in through their -dev dependencies; nothing compiles at runtime.
+# ROS debs pull cmake in through their -dev dependencies (no compiler); nothing compiles at runtime.
 COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
 COPY docker/runner/guide_container.py /opt/guide/guide_container.py
 COPY docker/entrypoint.sh /opt/guide/entrypoint.sh

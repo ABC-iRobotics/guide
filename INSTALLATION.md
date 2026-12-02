@@ -24,7 +24,8 @@ Requirements: Ubuntu 24.04, ROS 2 Jazzy with MoveIt 2, an NVIDIA GPU with a rece
 ### 0. Prerequisites
 
 The `apt` block of the README's [Prerequisites](README.md#prerequisites), on top of ROS 2
-Jazzy ros-base, then `rosdep` and `pixi`. The Docker image runs that block verbatim.
+Jazzy ros-base, then `rosdep` and `pixi`. The Docker images keep their own, shorter apt lists
+([docker/README.md](docker/README.md#build)).
 
 - The `ros-jazzy-*` packages: what `colcon build` needs for the FR3 MoveIt config,
   `topic_based_ros2_control` and GUIDE (the workspace is built without `rosdep install`),
