@@ -3,7 +3,7 @@
 The files under `assets/` are **not part of GUIDE and are not covered by GUIDE's GPL-3.0 licence.** They are under licences different from GUIDE's.
 
 - Each asset keeps the licence of its source. The licences are listed below and in the `LICENSE` file in each asset's folder.
-- The assets (except the TurboSquid models `wine_rack`, `wine_bottle`, `wooden_tray`, `moka_pot` and `wooden_two_layer_shelf`, see below) ship beside GUIDE as an aggregate, converted for Isaac Sim, so that the LIBERO tasks under `spatial/`, `goal/` and `object/` run without a LIBERO checkout.
+- The assets (except the meshes of the TurboSquid models `wine_rack`, `wine_bottle`, `wooden_tray`, `moka_pot`, `wooden_two_layer_shelf`, `porcelain_mug`, `red_coffee_mug`, `white_yellow_mug`, `desk_caddy`, `black_book` and `yellow_book`, see below) ship beside GUIDE as an aggregate, converted for Isaac Sim, so that the LIBERO tasks under `spatial/`, `goal/`, `object/`, `90/` and `10/` run without a LIBERO checkout (the TurboSquid meshes excepted).
 - Check an asset's licence before you redistribute it or use it commercially: `cookies` and the other HOPE items (`cream_cheese` and the Object suite's groceries) are non-commercial and share-alike, and the terms of `wooden_cabinet`, `flat_stove`, `white_cabinet` and `microwave` are unverified.
 - This file is a record of provenance, not legal advice.
 
