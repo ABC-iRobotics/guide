@@ -193,10 +193,10 @@ def register(isaac_import, prepare, bringup=True):
     )
     tasks = SimpleNamespace(
         prepare=lambda path: order.append("prepare") or prepare(path),
-        launch=lambda pkg, scene_id: order.append(("launch", pkg, scene_id)),
+        launch=lambda pkg, scene_id, **kw: order.append(("launch", pkg, scene_id)),
     )
     me = SimpleNamespace(
-        _backend=backend, _logger=MagicMock(), _has_clock=True, _tasks=tasks,
+        _backend=backend, _logger=MagicMock(), _has_clock=True, _tasks=tasks, _bringup_ended=None,
         get_namespace=lambda: "/Sim_3",
     )
     request = RegisterScene.Request(path="s3://t/my_task.tar.gz", bringup=bringup)
@@ -264,6 +264,20 @@ def test_a_recorder_that_never_finishes_fails_finalize(isaac_import):
 
     assert not reply.success and "did not finish" in reply.message
     assert announced == []
+
+
+def test_a_scene_whose_launch_died_is_finalized_and_announced(isaac_import):
+    scenes = SimpleNamespace(finalize_recording=MagicMock(), wait_finalized=lambda id, timeout=None: "")
+    announced = []
+    me = SimpleNamespace(
+        _backend=SimpleNamespace(_scene_manager=scenes), _logger=MagicMock(),
+        _announce_finalized=lambda i, p: announced.append((i, p)),
+    )
+
+    ros_class(isaac_import)._bringup_ended(me, 2, 1)
+
+    scenes.finalize_recording.assert_called_once_with(2)
+    assert announced == [(2, "")]  # "nothing recorded" still ends the runner's wait for scene 2
 
 
 def test_announcements_are_json_with_scene_and_path(isaac_import):
