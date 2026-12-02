@@ -255,8 +255,11 @@ class GUIDEROS2Interface(Node):
             path = self._backend._scene_manager.wait_finalized(scene_id, FINALIZE_TIMEOUT_S)
         except RuntimeError:
             return  # shutting down: finalize_all_recordings announces the scene
-        if path is not None:
-            self._announce_finalized(scene_id, path)
+        except Exception as e:  # noqa: BLE001  a watcher thread: a raise here is lost and the runner waits forever
+            self._logger.error(f"Scene {scene_id}: finalizing after the launch exit failed: {e!r}")
+            path = None
+        # None = finalize failed or timed out: announce "nothing recorded" so the waiter still moves on.
+        self._announce_finalized(scene_id, path or "")
 
     def _announce_finalized(self, scene_id: int, path: str) -> None:
         if path in self._announced:

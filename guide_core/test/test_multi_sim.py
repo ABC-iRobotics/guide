@@ -280,6 +280,19 @@ def test_a_scene_whose_launch_died_is_finalized_and_announced(isaac_import):
     assert announced == [(2, "")]  # "nothing recorded" still ends the runner's wait for scene 2
 
 
+def test_a_failed_finalize_after_a_dead_launch_still_ends_the_wait(isaac_import):
+    scenes = SimpleNamespace(finalize_recording=MagicMock(side_effect=KeyError(2)), wait_finalized=None)
+    announced = []
+    me = SimpleNamespace(
+        _backend=SimpleNamespace(_scene_manager=scenes), _logger=MagicMock(),
+        _announce_finalized=lambda i, p: announced.append((i, p)),
+    )
+
+    ros_class(isaac_import)._bringup_ended(me, 2, 1)
+
+    assert announced == [(2, "")]
+
+
 def test_announcements_are_json_with_scene_and_path(isaac_import):
     published = []
     me = SimpleNamespace(_finalized_pub=SimpleNamespace(publish=published.append), _announced=set())
