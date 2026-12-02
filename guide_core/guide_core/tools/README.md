@@ -17,10 +17,10 @@ PyYAML).
 ## Usage
 
 ```bash
-python -m guide_core.tools.arrangement <dataset_dir> <episode_index> <out.yaml>
+python -m guide_core.tools.arrangement <dataset_dir> <episode_index> <task>/config/arrangements.yaml <id>
 ```
 
-Put `<out.yaml>` in the task's `config/arrangements/`, then call `Randomize` with `arrangement: <its stem>`
+The tool appends `<id>: {...}` to the task's `config/arrangements.yaml`; then call `Randomize` with `arrangement: <id>`
 (see the [Randomize service](../../CATALOGUE.md#services)). `SceneOrchestrator.arrangement_values` reads that file
 and `replicator_guide.pinning` pins the named distributions. An arrangement fixes the layout, so it excludes
 `zone` and `zones`.

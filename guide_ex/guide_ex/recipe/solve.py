@@ -649,7 +649,7 @@ def main(argv=None) -> int:
     ap.add_argument("--episodes", type=int, default=1, help="successful episodes wanted")
     ap.add_argument("--attempts", type=int, default=3, help="attempts allowed per episode")
     ap.add_argument("--dataset", default="", help="dataset directory (default: ~/dataset/<task dir name>)")
-    ap.add_argument("--arrangement", default="", help="config/arrangements/<id> to start from (default: a free draw)")
+    ap.add_argument("--arrangement", default="", help="config/arrangements.yaml id to start from (default: a free draw)")
     ap.add_argument("--arrangements", default="", help="comma list of arrangement ids, one episode each (overrides --episodes)")
     args = ap.parse_args(argv)
 

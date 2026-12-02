@@ -1,4 +1,4 @@
-"""Arrangements (S3 v2 contract B -> C): Randomize {arrangement} loads config/arrangements/<id>.yaml
+"""Arrangements (S3 v2 contract B -> C): Randomize {arrangement} loads config/arrangements.yaml[<id>]
 and pins it into the Replicator fire."""
 import logging
 import shutil
@@ -18,9 +18,8 @@ def registered(tmp_path):
     """The dummy task registered (no Isaac, no recorder) with a Replicator randomize state stubbed in."""
     task = tmp_path / "task"
     shutil.copytree(DUMMY, task)
-    (task / "config" / "arrangements").mkdir()
-    (task / "config" / "arrangements" / "demo_7.yaml").write_text(
-        "plate_position: [0.1, 0.2, 0.0]\ncabinet_top_state: -0.12\n")
+    (task / "config" / "arrangements.yaml").write_text(
+        "# a header\ndemo_7: {plate_position: [0.1, 0.2, 0.0], cabinet_top_state: -0.12}\nempty:\n")
     manager = SceneManager(sim_id=0, logger=logging.getLogger("test"))
     sid, _, cfg = manager.add_scene(str(task))
     assert sid == 0, cfg
@@ -51,11 +50,14 @@ def test_a_free_draw_pins_nothing(registered, monkeypatch):
     assert scene.randomize().arrangement is None and seen["values"] is None
 
 
-@pytest.mark.parametrize("arrangement, error", [("missing", FileNotFoundError), ("../demo_7", ValueError), ("empty", ValueError)])
-def test_an_arrangement_that_is_not_a_file_of_values_fails(registered, monkeypatch, arrangement, error):
-    """Review focus 2: no file, a path for an id, an empty file -- nothing fires."""
+@pytest.mark.parametrize("arrangement, error", [("missing", ValueError), ("../demo_7", ValueError), ("empty", ValueError),
+                                                ("no file", FileNotFoundError)])
+def test_an_arrangement_that_is_not_a_mapping_of_values_fails(registered, monkeypatch, arrangement, error):
+    """Review focus 2: no such id, a path for an id, an empty entry, no arrangements.yaml -- nothing fires."""
     _, scene = registered
-    (scene._path / "config" / "arrangements" / "empty.yaml").write_text("")
+    if arrangement == "no file":
+        (scene._path / "config" / "arrangements.yaml").unlink()
+        arrangement = "demo_7"
     monkeypatch.setattr(rg, "fire", lambda *a, **k: pytest.fail("nothing may fire"))
     with pytest.raises(error):
         scene.randomize(arrangement=arrangement)

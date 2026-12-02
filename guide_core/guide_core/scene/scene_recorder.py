@@ -13,7 +13,7 @@ from threading import Event, Thread
 
 import numpy as np
 
-from guide_core.scene.extra_features import POSE, cartesian_robots, pose_keys, pose_names, with_info
+from guide_core.scene.extra_features import POSE, cartesian_robots, ordered, pose_keys, pose_names, with_info
 
 # Schema version for the GUIDE metadata sidecar (guide_info.json / guide_episodes.jsonl).
 GUIDE_META_SCHEMA = 1
@@ -65,6 +65,32 @@ def camera_transition(config: dict) -> dict | None:
     if not isinstance(label, str) or not label.strip():
         raise ValueError(f"{where}.label must be a non-empty string; got {label!r}")
     return {"duration": float(duration), "from": source, "label": label}
+
+
+INDICATOR_KEYS = ("prim", "joint", "above")
+
+
+def indicators(config: dict) -> list[dict]:
+    """The top-level ``indicators:`` of a task config, checked: [{prim, joint, above}], [] when absent.
+    Each ``prim`` (scene-relative path) is visible while ``joint``'s position is >= ``above``, else
+    invisible. Raises ValueError on anything else, so a bad list fails the scene's registration."""
+    section = config.get("indicators")
+    if section is None:
+        return []
+    if not isinstance(section, list):
+        raise ValueError(f"indicators must be a list; got {section!r}")
+    out = []
+    for entry in section:
+        if not isinstance(entry, dict) or set(entry) != set(INDICATOR_KEYS):
+            raise ValueError(f"indicators entries take exactly {', '.join(INDICATOR_KEYS)}; got {entry!r}")
+        for key in ("prim", "joint"):
+            if not isinstance(entry[key], str) or not entry[key].startswith("/"):
+                raise ValueError(f"indicators.{key} must be a prim path starting with /; got {entry[key]!r}")
+        above = entry["above"]
+        if isinstance(above, bool) or not isinstance(above, (int, float)):
+            raise ValueError(f"indicators.above must be a number; got {above!r}")
+        out.append({"prim": entry["prim"], "joint": entry["joint"], "above": float(above)})
+    return out
 
 
 def register_guide_styles() -> None:
@@ -391,8 +417,12 @@ class SceneRecorder(Thread):
                 else:
                     obs_features[k] = float
 
-            pose = [k for ks in pose_names(cartesian_robots(self.config.get("dataset", {}))).values() for k in ks] or POSE
+            robots = cartesian_robots(self.config.get("dataset", {}))
+            pose = [k for ks in pose_names(robots).values() for k in ks] or POSE
+            # one robot: joints, then TCP pose, twist, wrench; several keep per_robot's robot-by-robot layout
+            order = ordered if len(robots) <= 1 else list
             obs_features = {**obs_features, **dict.fromkeys(pose, float)}
+            obs_features = {k: obs_features[k] for k in order(obs_features)}
 
         # ~~~~~~~~~~~~~~~~ Actions ~~~~~~~~~~~~~~~~ #
         action_features = {}
@@ -401,6 +431,7 @@ class SceneRecorder(Thread):
                 action_features[k] = float
 
             action_features = {**action_features, **dict.fromkeys(pose, float)}
+            action_features = {k: action_features[k] for k in order(action_features)}
 
         from lerobot.utils.feature_utils import hw_to_dataset_features
 
