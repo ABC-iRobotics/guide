@@ -217,8 +217,9 @@ def handover_poses(block: Pose, held: Pose, marker: Pose, giver_base: Pose, rece
     line between the RCMs, else turned by the first of HANDOVER_YAWS that works), its closing axis turned
     about the jaws so that its wrist and the receiver's work least (wrist_load) with both closing axes
     near up (VERTICAL_COST: the gripped walls on top), the marker's z (randomize.yaml's roll) breaking
-    ties. The receiver faces it, level, pointing back, and takes the wall that suits its wrist best at
-    the block's other end face, like a grasp. The block's axis lies along the jaws."""
+    ties. The receiver's grip is the one ReceivePoses measures there (receive_options, its approach
+    included: scored apart, the giver turned for a wall the receiver then did not take). The block's
+    axis lies along the jaws."""
     up = _unit(up)
     c = marker.position.to_numpy()
     pref = marker.orientation.to_numpy()[:, 2]
@@ -226,37 +227,51 @@ def handover_poses(block: Pose, held: Pose, marker: Pose, giver_base: Pose, rece
     o, rb = in_tip.position.to_numpy(), in_tip.orientation.to_numpy()
     line = receiver_base.position.to_numpy() - giver_base.position.to_numpy()
     h0 = _unit(line - (line @ up) * up)
-    normals = [np.array([np.cos(a), np.sin(a), 0.0]) for a in WALLS]
     best = None
     for yaw in HANDOVER_YAWS:
         h = _about(up, yaw) @ h0
         side = np.cross(h, up)
-        receiver = {}  # the receiver's wrist load per closing-axis angle about h (15 deg grid)
-        for k in range(24):
-            n = np.cos(k * np.pi / 12) * up + np.sin(k * np.pi / 12) * side
-            receiver[k] = wrist_load(receiver_base, c + frame(n, h) @ GRIP, frame(n, h))
         for phi in np.radians(np.arange(0.0, 360.0, 30.0)):
             rot = frame(np.cos(phi) * up + np.sin(phi) * side, -h)  # z back up the jaws: they point along h
             # reached at the handover and backed off along the jaws (HandoverPoses' give_back)
             load = max(wrist_load(giver_base, c - rot @ o + d * rot[:, 2], rot) for d in (0.0, RETREAT))
             if not np.isfinite(load):
                 continue
-            b = rot @ rb  # the block, turned with the jaws
             wall = -(rot @ o)  # block centre to the gripped wall (not rot x: near_home may have flipped the tip)
             wall = wall - (wall @ h) * h
-            face = b[:, 2] if b[:, 2] @ h > 0 else -b[:, 2]  # its end face toward the receiver
-            for n in (b @ w for w in normals):
-                angle = np.arctan2(n @ side, n @ up)
-                k = int(round(angle / (np.pi / 12))) % 24
-                key = (max(load, receiver[k]) + 0.3 * abs(yaw) + 0.05 * axis_deviation(rot[:, 0], pref)
-                       + VERTICAL_COST * (off_up(wall, up) + off_up(n, up)))
-                if np.isfinite(key) and (best is None or key < best[0]):
-                    best = (key, Pose.from_numpy(c - rot @ o, R.from_matrix(rot)), tip_for(c, frame(n, face)))
+            # the receiver's grip as ReceivePoses will measure it there (receive_options: approach included)
+            given = Pose.from_numpy(c, R.from_matrix(rot @ rb))
+            take, grip = min(receive_options(given, -rot[:, 2], receiver_base, up), key=lambda o: o[0])
+            key = (max(load, take) + 0.3 * abs(yaw) + 0.05 * axis_deviation(rot[:, 0], pref)
+                   + VERTICAL_COST * off_up(wall, up))
+            if np.isfinite(key) and (best is None or key < best[0]):
+                best = (key, Pose.from_numpy(c - rot @ o, R.from_matrix(rot)), grip)
         if best is not None:
             break  # pointing straight at the receiver, or the least turn off it that both wrists reach
     if best is None:
         raise ValueError("no level handover within the PSMs' joint limits")
     return best[1], best[2]
+
+
+def receive_options(block: Pose, toward, base: Pose, up, near=None) -> list:
+    """(cost, tip) per candidate grip of receive_pose's (inf: out of reach); handover_poses scores the
+    receiver with them."""
+    up = _unit(up)
+    c, b = block.position.to_numpy(), block.orientation.to_numpy()
+    face = b[:, 2] if b[:, 2] @ toward > 0 else -b[:, 2]  # the end face toward the receiver
+    level = _unit(face - (face @ up) * up)
+    turn = (lambda q: 0.0) if near is None else (lambda q: np.abs(q - near)[3:].sum())
+    options = []
+    # along the block's axis; where a block drooping in the giver's jaws puts that out of reach, level
+    for f, extra in ((face, 0.0), (level, 0.5)):
+        for a in WALLS:
+            t = tip_for(c, frame(b @ [np.cos(a), np.sin(a), 0.0], f))
+            rot = t.orientation.to_numpy()
+            load = wrist_load(base, t.position.to_numpy(), rot)
+            pre = min((pl + turn(q) for pl, q in wrist_ik(base, back_off(t, APPROACH).position.to_numpy(), rot)),
+                      default=np.inf) if np.isfinite(load) else np.inf
+            options.append((max(load, pre) + extra + VERTICAL_COST * off_up(rot[:, 0], up), t))
+    return options
 
 
 def receive_pose(block: Pose, toward, base: Pose, up, near=None) -> Pose:
@@ -268,26 +283,13 @@ def receive_pose(block: Pose, toward, base: Pose, up, near=None) -> Pose:
     the grip whose wrist turns least from them, a rad of wrist turn costing a full wrist load: the
     approach is Cartesian and cannot swap the wrist's branch (c00: the receiver waited on tool roll
     2.8, every IK of the chosen grip's receive_pre at -1.6 -- the planner refused 9 of 45 failures)."""
-    up = _unit(up)
-    c, b = block.position.to_numpy(), block.orientation.to_numpy()
-    face = b[:, 2] if b[:, 2] @ toward > 0 else -b[:, 2]  # the end face toward the receiver
-    level = _unit(face - (face @ up) * up)
-    turn = (lambda q: 0.0) if near is None else (lambda q: np.abs(q - near)[3:].sum())
-    tips, cost = [], []
-    # along the block's axis; where a block drooping in the giver's jaws puts that out of reach, level
-    for f, extra in ((face, 0.0), (level, 0.5)):
-        for a in WALLS:
-            t = tip_for(c, frame(b @ [np.cos(a), np.sin(a), 0.0], f))
-            rot = t.orientation.to_numpy()
-            tips.append(t)
-            load = wrist_load(base, t.position.to_numpy(), rot)
-            pre = min((pl + turn(q) for pl, q in wrist_ik(base, back_off(t, APPROACH).position.to_numpy(), rot)),
-                      default=np.inf) if np.isfinite(load) else np.inf
-            cost.append(max(load, pre) + extra + VERTICAL_COST * off_up(rot[:, 0], up))
-    if not np.isfinite(min(cost)):
+    cost, tip = min(receive_options(block, toward, base, up, near), key=lambda o: o[0])
+    if not np.isfinite(cost):
+        b = block.orientation.to_numpy()
         raise ValueError(f"no receiving grip within the PSM's joint limits (the block's axis "
-                         f"{np.degrees(axis_deviation(face, toward)):.0f} deg off the giver's jaws)")
-    return tips[int(np.argmin(cost))]
+                         f"{np.degrees(min(axis_deviation(b[:, 2], toward), axis_deviation(-b[:, 2], toward))):.0f} "
+                         f"deg off the giver's jaws)")
+    return tip
 
 
 def back_off(tip: Pose, distance: float) -> Pose:
