@@ -1,163 +1,131 @@
 # GUIDE-EX
 
-GUIDE-EX (version 2.1.0) turns a demonstration into a tree of nodes, one layer per level of
-meaning, built from YAML recipes (`guide_ex.recipe.load`). Each layer has a folder with its
-own readme: `guide_ex/steps`, `sequences`, `subtasks`, `tasks`, `utility`; the execution model
-is in `guide_ex/core`, every leaf and library recipe in `guide_ex/CATALOGUE.md`.
+> **Scope** - *For task authors and GUIDE developers.* What GUIDE-EX is, how its node tree is
+> layered and run, how recipes build trees, how failures recover, and where each node lives.
+> Source of truth: `guide_ex/guide_ex/core` (execution), `guide_ex/guide_ex/recipe` (loader,
+> registry, solver, editor), the level folders `steps`, `sequences`, `subtasks`, `tasks`,
+> `utility`. Part of [GUIDE](../README.md); the documentation map is [docs/README.md](../docs/README.md).
 
-## Layers and node types
+GUIDE-EX (*EX* for execution) is GUIDE's task layer: a demonstration is a tree of nodes, one
+layer per scale of meaning, written as YAML recipes and run by plain Python objects. The nodes are
+not ROS 2 nodes: a tree runs synchronously on the calling thread and reaches the simulator only
+through the robot object in its context. The full execution model (constructor parameters, the
+map-in/run/map-out cycle, layer rules) is in
+[docs/guide_ex/execution-model.md](../docs/guide_ex/execution-model.md); this README does not
+repeat it.
 
-| Level | Meaning | Language level (recorded prompt) |
+## Contents
+
+| Folder | Holds | Readme |
 |---|---|---|
-| SERVICE | the organisation's offer | - |
-| PROCEDURE | the whole job, e.g. "Stack the cubes." | `procedure` style |
-| TASK | one transfer or machine operation, e.g. "Put the red cube on the blue cube." | LeRobot `task` |
-| SUBTASK | a meaningful part of a task: pick, place, return home | `subtask` style |
-| SEQUENCE | a trajectory or an evasion within a subtask | - |
-| STEP | one motion, gripper command or scene query | - |
-| PRIMITIVE, PHYSICAL_PROCESS | the software and physics below a step | - |
-| UTILITY | moves no robot: pose math, waits, prompts, recording, checks | - |
+| `guide_ex/core` | `BaseNode`, `CompositeNode`, `RecoveryNode`, `ParallelExecuter`, events | [core](guide_ex/core/readme.md) |
+| `guide_ex/recipe` | YAML loader, `@node` registry, solver, catalogue, editor | [recipe](guide_ex/recipe/README.md) |
+| `guide_ex/steps` | STEP leaves and recipes | [steps](guide_ex/steps/readme.md) |
+| `guide_ex/sequences` | SEQUENCE recipes | [sequences](guide_ex/sequences/readme.md) |
+| `guide_ex/subtasks` | SUBTASK recipes | [subtasks](guide_ex/subtasks/readme.md) |
+| `guide_ex/tasks` | TASK recipes | [tasks](guide_ex/tasks/readme.md) |
+| `guide_ex/utility` | UTILITY leaves and recipes | [utility](guide_ex/utility/readme.md) |
+| `guide_ex/CATALOGUE.md` | generated list of every leaf and library recipe | [CATALOGUE.md](guide_ex/CATALOGUE.md) |
+| `guide_ex/core/CATALOGUE.md`, `guide_ex/recipe/CATALOGUE.md` | hand-written: composite kinds, modes, enums, events; CLI, recover triggers | [core](guide_ex/core/CATALOGUE.md), [recipe](guide_ex/recipe/CATALOGUE.md) |
+| `test` | pytest suite | below |
 
-Node types:
+## Layers
 
-- leaf: a Python class registered with `@node`, at its class's level.
-- `CompositeNode`: runs its `children` in order, in one `mode`: `normal`; `condition` (after
-  the children, run `true_branch` or `false_branch` by `condition_expr`); `loop` (run the
-  children again until `condition_expr` holds, at most `max_loops`).
-- `RecoveryNode`: a composite run from a child's `recover:` list (below); it resumes its parent
-  at `resume_target`.
-- `ParallelExecuter`: runs `branches` at once, one thread each (`guide_ex/core/readme.md`).
+Scale of meaning, highest first. The organisation owns SERVICE and PROCEDURE; GUIDE-EX owns TASK
+to STEP plus UTILITY; software and physics own the rest (`core.states.Layer`).
 
-### The hierarchy rule (strict)
+| Level | Value | Meaning | Recorded language level |
+|---|---|---|---|
+| SERVICE | 7 | the organisation's offer | none |
+| PROCEDURE | 6 | the whole job, e.g. "Stack the cubes." | `procedure` style |
+| TASK | 5 | one transfer or machine operation, e.g. "Put the red cube on the blue cube." | LeRobot `task` |
+| SUBTASK | 4 | a meaningful part of a task: pick, place, return home | `subtask` style |
+| SEQUENCE | 3 | a trajectory or an evasion within a subtask | none |
+| STEP | 2 | one motion, gripper command or scene query | none |
+| PRIMITIVE | 1 | the software below a step: the robot's controller (OSCBF in the physics step, or MoveIt under `controller: moveit`), the gripper action, simulator services | none |
+| PHYSICAL_PROCESS | 0 | contact, gravity, the object moving | none |
+| UTILITY | -1 | moves no robot: pose math, waits, prompts, recording | none |
 
-Every plan follows the hierarchy: a child is strictly below its parent. There are exactly three
-exceptions, and no others:
+Node kinds:
 
-1. A UTILITY node ranks as the largest node it runs. A UTILITY leaf runs none, so it may sit
-   anywhere. A `ParallelExecuter` ranks as its largest branch, so each branch must stand where
-   the executer stands.
-2. A recovery node (the `node` of a `recover:` item) may be at its parent's level.
-3. A `true_branch`/`false_branch` may be at its parent's level. The branch carries on the
-   parent's meaning, it does not nest a new one. This is how a procedure continues as a loop
-   (`BuildTower` below) and how a task-level choice runs one of two tasks (`NextCube`).
+- Leaf: a Python class registered with `@node` (`guide_ex.recipe.node`), at a fixed level.
+- `CompositeNode`: runs `children` in order in one `mode`: `normal`; `condition` (then
+  `true_branch` or `false_branch` by `condition_expr`); `loop` (children again until
+  `condition_expr` holds, at most `max_loops`, default 10).
+- `RecoveryNode`: a composite named in a child's `recover:` item; resumes its parent at
+  `resume_target`.
+- `ParallelExecuter`: runs `branches` at once, one thread each ([core](guide_ex/core/readme.md)).
 
-`load()` checks the whole tree, overrides applied, and refuses a plan that breaks the rule with
-a `RecipeError` naming the node and its path. The solver builds every tree through `load()`;
-a `RecipeError` ends the run, it never counts as a failed attempt. A leaf's level is its
-class's: a recipe cannot restate it.
+The composite modes, enum values and event kinds are in the [core catalogue](guide_ex/core/CATALOGUE.md).
 
-## Example: cube_stack's episode tree
+### Hierarchy rule
 
-The tree `solve.build_tree` loads for a 4-cube tower, recovery nodes left out (`true:` and
-`false:` mark branches). `[level, type]`; the loop body is shown once.
+A child sits strictly below its parent. Exactly three exceptions exist:
 
-```text
-StackingDemonstration  [PROCEDURE, CompositeNode, condition `not done`]
-  Unclutch  [SUBTASK, CompositeNode, normal]
-    MoveHome  [STEP, leaf MoveToJointConfiguration]
-    UnclutchPose  [UTILITY, leaf TransformPose]
-    UnclutchTurn  [UTILITY, leaf TransformPose]
-    MoveToUnclutch  [STEP, leaf MoveToCartesianPose]
-    OpenGripper  [STEP, leaf SetGripperState]
-    OpenGripperSettle  [UTILITY, leaf WaitForSeconds]
-  LocateScene  [SEQUENCE, CompositeNode, normal]
-    GetScenePose  [STEP, leaf GetPrimPose]
-    InvertScenePose  [UTILITY, leaf InvertPose]
-  AnnounceFirst  [UTILITY, leaf SetPrompt]
-  StartRecording  [UTILITY, leaf StartRecording]
-  MeasureTower  [STEP, leaf GetPrimPoses]
-  TowerHeight  [UTILITY, leaf ChainLength]
-  true: BuildTower  [PROCEDURE, CompositeNode, loop `done`]
-    NextCube  [TASK, CompositeNode, condition `done`]
-      MeasureTower  [STEP, leaf GetPrimPoses]
-      TowerHeight  [UTILITY, leaf ChainLength]
-      TowerIntact  [UTILITY, leaf NoDrop]
-      true: Finish  [TASK, CompositeNode, normal]
-        AnnounceFinish  [UTILITY, leaf SetPrompt]
-        GoHome  [SUBTASK, CompositeNode, normal]
-          MoveToHome  [STEP, leaf MoveToCartesianPose]
-          WaitForTower  [UTILITY, leaf WaitForSeconds]
-        CheckSuccess  [STEP, leaf IsTaskSuccessful]
-        StopRecording  [UTILITY, leaf StopRecording]
-      false: PutOn  [TASK, CompositeNode, normal]
-        NextTop  [UTILITY, leaf GetItem]
-        NextSupport  [UTILITY, leaf GetItem]
-        NextTask  [UTILITY, leaf GetItem]
-        NextPick  [UTILITY, leaf GetItem]
-        NextPlace  [UTILITY, leaf GetItem]
-        NextSetDown  [UTILITY, leaf GetItem]
-        AnnounceTask  [UTILITY, leaf SetPrompt]
-        LocateCube  [SEQUENCE, CompositeNode, normal]
-          GetPose  [STEP, leaf GetPrimPose]
-          InFrame  [UTILITY, leaf TransformPose]
-          Flatten  [UTILITY, leaf ProjectRotationToBaseZ]
-          Symmetrise  [UTILITY, leaf ReduceRotationToSymmetry]
-          GripperDown  [UTILITY, leaf TransformPose]
-        TiltGrasp  [UTILITY, leaf TransformPose]
-        Pick  [SUBTASK, CompositeNode, condition `holding`]
-          AnnouncePick  [UTILITY, leaf SetPrompt]
-          GetTowerPose  [STEP, leaf GetPrimPose]
-          TowerInScene  [UTILITY, leaf TransformPose]
-          GraspAlongTower  [UTILITY, leaf FaceNarrowSide]
-          OverCubePose  [UTILITY, leaf TransformPose]
-          MoveOverCube  [STEP, leaf MoveToCartesianPose]
-          PreGraspPose  [UTILITY, leaf TransformPose]
-          MissPreGrasp  [UTILITY, leaf MissPose]
-          MoveToPreGrasp  [STEP, leaf MoveToCartesianPose]
-          GraspPose  [UTILITY, leaf TransformPose]
-          MissGrasp  [UTILITY, leaf MissPose]
-          MoveToGrasp  [STEP, leaf MoveToCartesianPose]
-          CloseGripper  [STEP, leaf SetGripperState]
-          CloseGripperSettle  [UTILITY, leaf WaitForSeconds]
-          LiftCube  [STEP, leaf MoveToCartesianPose]
-          CheckHolding  [STEP, leaf IsPrimClashing]
-          false: NotHolding  [UTILITY, leaf NodeException]
-        PlaceOn  [SUBTASK, CompositeNode, normal]
-          AnnouncePlace  [UTILITY, leaf SetPrompt]
-          MeasureSupport  [SEQUENCE, CompositeNode, normal]
-            GetPose  [STEP, leaf GetPrimPose]
-            InFrame  [UTILITY, leaf TransformPose]
-            Flatten  [UTILITY, leaf ProjectRotationToBaseZ]
-            GetLikePose  [STEP, leaf GetPrimPose]
-            LikeInFrame  [UTILITY, leaf TransformPose]
-            CopyYaw  [UTILITY, leaf CopyYaw]
-            Symmetrise  [UTILITY, leaf ReduceRotationToSymmetry]
-            KeepTurn  [UTILITY, leaf ReduceRotationToSymmetry]
-            GripperDown  [UTILITY, leaf TransformPose]
-          CarryToSupport  [SEQUENCE, CompositeNode, condition `holding`]
-            OverSupportPose  [UTILITY, leaf TransformPose]
-            MoveOverSupport  [STEP, leaf MoveToCartesianPose]
-            CheckStillHolding  [STEP, leaf IsPrimClashing]
-            false: DroppedInTransit  [UTILITY, leaf NodeException]
-          Release  [SEQUENCE, CompositeNode, normal]
-            PlacePose  [UTILITY, leaf TransformPose]
-            PrePlacePose  [UTILITY, leaf TransformPose]
-            MissPrePlace  [UTILITY, leaf MissPose]
-            MissPlace  [UTILITY, leaf MissPose]
-            MoveToPrePlace  [STEP, leaf MoveToCartesianPose]
-            LowerOntoSupport  [STEP, leaf MoveToCartesianPose]
-            OpenGripper  [STEP, leaf SetGripperState]
-            OpenGripperSettle  [UTILITY, leaf WaitForSeconds]
-            RetreatFromTower  [STEP, leaf MoveToCartesianPose]
-  false: AlreadyStacked  [UTILITY, leaf NodeException]
+1. UTILITY. A UTILITY leaf runs nothing and may sit anywhere. A `ParallelExecuter` ranks as its
+   branches: each branch must stand strictly below the executer's parent.
+2. A recovery node (the `node` of a `recover:` item) may sit at its parent's level.
+3. A `true_branch` or `false_branch` may sit at its parent's level.
+
+`recipe.load()` checks the whole tree, overrides applied, and raises `RecipeError` naming the node
+path when the rule breaks. `CompositeNode.__init__` repeats the check as `ValueError`.
+
+```mermaid
+flowchart TD
+    P["StackingDemonstration (PROCEDURE, condition)"] -->|true| B["BuildTower (PROCEDURE, loop)"]
+    P -->|false| X["AlreadyStacked (UTILITY, NodeException)"]
+    B --> N["NextCube (TASK, condition)"]
+    N -->|true| F["Finish (TASK)"]
+    N -->|false| T["PutOn (TASK)"]
+    T --> S["Pick, PlaceOn (SUBTASK)"]
+    S --> Q["LocateCube, CarryToSupport, Release (SEQUENCE)"]
+    Q --> E["MoveToCartesianPose, SetGripperState (STEP)"]
 ```
 
-- `StackingDemonstration` (PROCEDURE, condition): setup, recording start and the first prompt,
-  then `BuildTower` unless the tower already stands.
-- `BuildTower` (PROCEDURE, loop until `done`): the same procedure, continued as a loop. One
-  composite has one mode, so the setup-and-check and the loop are two nodes at one level.
-- `NextCube` (TASK, condition `done`): one pass of the loop is one task. It measures the tower
-  and runs either `PutOn` (the next placement) or `Finish` ("Return home."), both TASK.
-- `PutOn` -> `Pick`, `PlaceOn` (SUBTASK) -> `LocateCube`, `MeasureSupport`, `CarryToSupport`,
-  `Release` (SEQUENCE) -> steps and utilities.
+The diagram is `guide_tasks/cube_stack/config/recipes` (`Episode.yaml`, `BuildTower.yaml`): a
+procedure continues as a loop through a same-level `true_branch`, and a task-level choice runs one
+of two tasks through branches (exceptions 3). Names under SUBTASK are the library's
+(`subtasks/Pick.yaml`, `subtasks/PlaceOn.yaml`) or the task's own.
 
-## Recoveries and events
+## Recipes
 
-### Recover lists
+A recipe is a YAML file holding one node. The library's recipes sit beside the leaves of their
+level, one per `<level folder>/<Name>.yaml`, named by file stem; a task adds its own under
+`guide_tasks/<task>/config/recipes/`, whose top file is `Episode.yaml`. Full format, `ref`
+resolution, `overrides`, `${...}` values and the solver: [recipe README](guide_ex/recipe/README.md).
 
-A child names its own recoveries: a `recover:` list on its entry in the parent's `children`.
-Each item has one trigger and the `node` (a `RecoveryNode`) that fixes it, with a one-line
-comment saying which case it covers and what the fix is:
+A task reuses the library by reference and overrides what differs, for example block_bin's whole
+episode (`guide_tasks/block_bin/config/recipes/Episode.yaml`):
+
+```yaml
+ref: PickAndPlace
+overrides:
+  Pick: {ref: Pick, static_args: {lift: {position: [0.0, 0.0, 0.28]}}}
+  GetTargetPose: {ref: ClearanceTargetPose}
+```
+
+Before adding a node or recipe, run the reuse gate (parametrise an existing node, then compose
+existing ones, then design a generic one); the [catalogue](guide_ex/CATALOGUE.md) lists what exists.
+
+## Node lifecycle and recovery
+
+Per node, `BaseNode.execute` maps the parent context into `run()` arguments (`dynamic_map`,
+`static_args`), calls `run()`, and maps outputs back (`output_map`). A composite runs its
+children, merges each child's outputs into its context, and returns `DemoStatus.PERFECT` or
+`FAILURE` (`RECOVERY` exists in the enum, no code sets it).
+
+```mermaid
+flowchart LR
+    C[child runs] --> M{recover item matches?}
+    M -->|no, FAILURE| A[parent FAILURE]
+    M -->|no, PERFECT| N[next child]
+    M -->|yes, retries left| R[RecoveryNode runs]
+    M -->|yes, none left| A
+    R -->|success| U[resume at resume_target]
+    R -->|failure| A
+```
+
+A child names its recoveries in a `recover:` list on its entry in the parent's `children`:
 
 ```yaml
 children:
@@ -165,30 +133,65 @@ children:
     alias: MoveToRest
     dynamic_map: {robot: robot, target_pose: rest_pose}
     recover:
-      # no straight-line IK from a wrist at its limits: home by joints, retry once
       - {fail: any, node: {ref: RetryViaHome, alias: RestViaHome, resume_target: MoveToRest, max_retries: 1}}
   - ref: Pick
     recover:
-      # e.g. lifted without the target (grasp_success false): turn the grasp 90 deg, pick again
       - {post: grasp_success, node: {ref: RegraspTurned, alias: PickRecovery}}
 ```
 
-- Triggers: `fail: any` (any FAILURE) or `fail: "<text>"` (the failure's `error_message` holds
-  the text; a composite passes its failed child's message up); `post: "<expression>"` (a Python
-  expression over the parent's context, the child's outputs included, read after a PERFECT
-  result; recover when it is false). `guard` (a check before the child runs) is reserved: the
-  loader refuses it until it is implemented.
-- The recovery node reads what it needs from the context and measures the rest itself (a fresh
-  pose, the gripper state): the failed child hands it nothing.
-- Order: the first item whose trigger matches runs. Its retries are its own (`max_retries` of its
-  node, counted over the parent's whole run). Spent retries end the parent in FAILURE; a later
-  item is not tried. A failed recovery node also fails the parent.
-- After the node the parent resumes at its `resume_target`, a sibling of the child.
-- Legacy: a parent's `fallbacks: {Child: node}` still loads, as `recover: [{fail: any, node}]`
-  on that child.
-- Events: `fail:<path>` or `post:<path>` when an item triggers, `recover:<path>` once its node
-  succeeded (`<path>` = the node names from the root, `:`-joined). `MissPose` reports
-  `miss:<path>[:<key>]`.
-- `solve.without_recoveries` drops every item but those whose node name ends in a kept suffix
-  (`Contact`).
+The triggers (`fail: any`, `fail: "<text>"`, `post: "<expr>"`, the refused `guard`) and the `node` key are listed in the [recipe catalogue](guide_ex/recipe/CATALOGUE.md#recover-triggers).
 
+The first matching item runs. Retries (`max_retries` of its node, default 3) are counted per item
+over the parent's whole run, loop passes included; spent retries end the parent in FAILURE, and a
+later item is not tried. A failed recovery node fails the parent. The legacy
+`fallbacks: {Child: node}` still loads as `recover: [{fail: any, node}]`.
+
+Events while a tree runs (`core.events`): `fail:<path>` or `post:<path>` when an item triggers,
+`recover:<path>` after its node succeeded, `miss:<path>[:<key>]` from `MissPose`; `<path>` is the
+node names from the root joined by `:`. `solve.recorded_events` stamps them on the next recorded
+frame. `solve.without_recoveries` strips recover items except those whose node name ends in
+`Contact`. A policy takeover (`solve.takeover`, `core.composite_node.HandBackAfter`) enters the
+tree at a subtask and raises `HandBack` once that subtask is accepted.
+
+## Editor
+
+```bash
+cd guide_ex && python -m guide_ex.recipe edit
+```
+
+A tkinter recipe editor (needs `ruamel.yaml`; run from `guide_ex/` so it edits the source tree,
+not the installed copy). Details: [recipe README](guide_ex/recipe/README.md#editor).
+`python -m guide_ex.recipe catalogue` regenerates [CATALOGUE.md](guide_ex/CATALOGUE.md) and
+`catalogue.json`.
+
+## Tests
+
+`guide_ex/test`, pytest. Run from `guide_ex/`:
+
+```bash
+pytest test
+```
+
+| Files | Cover |
+|---|---|
+| `test_recipe_loader.py`, `test_recipe_blocks.py`, `test_recipe_registry.py`, `test_recipe_library.py`, `test_recipe_put_on.py`, `test_recipe_motion_flags.py` | loading, errors, registry, every library recipe at its folder's level, the paper's Fig. 3 (`test/data/fig3_pick_and_place.yaml`) |
+| `test_recipe_solve.py`, `test_recipe_editor.py`, `test_recipe_catalogue.py` | solver, editor, catalogue freshness |
+| `test_recover.py`, `test_events.py`, `test_hand_back.py`, `test_parallel.py`, `test_node_fixes.py` | recovery, events, takeover, parallel execution |
+| `test_cartesian_move.py`, `test_gripper_width.py`, `test_chain.py`, `test_clearance_yaw.py`, `test_miss_pose.py`, `test_recording.py` | single nodes |
+| `test_copyright.py`, `test_flake8.py`, `test_pep257.py` | ament lint |
+
+## Known gaps
+
+- `DemoStatus.RECOVERY` is defined but never produced.
+- The `guard` recover trigger is parsed and refused (`recipe.loader._recover`).
+- A `loop` composite without `condition_expr`, or whose condition never holds, ends in FAILURE
+  after `max_loops` passes.
+- `ParallelExecuter` is built by `node_type: ParallelExecuter`, not `@node`, so
+  [CATALOGUE.md](guide_ex/CATALOGUE.md) does not list it; see the
+  [core catalogue](guide_ex/core/CATALOGUE.md#composite-kinds).
+- CATALOGUE.md does not show recipe static_args defaults (catalogue.py); they are in the recipe
+  YAML files under `guide_ex/guide_ex/<level folder>/`.
+- `NodeException` has no docstring and takes `**kwargs`, so the loader's input check skips it and
+  the catalogue shows an empty description.
+- The package declares `console_scripts: []`; the solver and editor run as modules.
+- Planned pages `docs/guide_ex/guide_ex.md` and `docs/guide_ex/steps.md` do not exist yet.
