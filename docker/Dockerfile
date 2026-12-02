@@ -25,6 +25,11 @@ RUN --mount=type=cache,target=/root/.cache/rattler pixi install --locked
 # Bytecode once here, else every container compiles torch/lerobot/Isaac on start (lerobot import: 17 s cold, 5 s
 # warm). A few vendored files don't parse; compileall skips them and exits 1.
 RUN .pixi/envs/default/bin/python -m compileall -qq -j0 .pixi/envs/default/lib/python3.12/site-packages || true
+# Registry extensions GUIDE enables (clash_detection's omni.physx.clashdetection*), into ~/.local/share/ov/data/exts.
+# Fetched here: at runtime rclpy has loaded the system libcrypto and Kit's registry client (pixi's _ssl) can't import.
+RUN cd .pixi/envs/default/lib/python3.12/site-packages/isaacsim && ../../../../bin/python kit/kit_app.py \
+      apps/isaacsim.exp.base.python.kit --allow-root --no-window --ext-precache-mode --enable isaacsim.util.clash_detection \
+    && ls /root/.local/share/ov/data/exts/v2 | grep -q '^omni.physx.clashdetection.core-'
 
 FROM env AS builder
 ARG TASK
