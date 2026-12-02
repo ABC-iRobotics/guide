@@ -24,7 +24,35 @@ children:
     settle: 0.5
 - ref: StartEpisode
 - ref: CameraHold
-- ref: PutOnTilted
+- ref: PutOn
+  alias: PutOnTilted
+  overrides:
+    PlaceOn.MeasureSupport.Flatten:
+      ref: TransformPose
+      alias: Flatten
+      dynamic_map:
+        l_pose: pose
+      static_args:
+        r_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.0
+      output_map:
+        pose: pose
+    PlaceOn.MeasureSupport.Symmetrise:
+      ref: TransformPose
+      alias: Symmetrise
+      dynamic_map:
+        l_pose: pose
+      static_args:
+        r_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.0
+      output_map:
+        pose: pose
 - ref: GoToRest
   alias: Return
 - ref: CheckSuccess

@@ -95,7 +95,7 @@ flowchart LR
     D["config/task.yaml<br/>+ success.yaml"] --> S
     S -->|"Randomize reply:<br/>task, target, goal, subtasks"| R["guide_ex.recipe.solve"]
     E["config/recipes/Episode.yaml"] --> R
-    R --> L["GUIDE-EX library<br/>PutOn, PutIn, Pull, Turn, ..."]
+    R --> L["GUIDE-EX library<br/>PutOn, Pull, Turn, ..."]
     L -->|"OSCBF motion"| S
     S --> DS["LeRobot dataset"]
 ```
@@ -107,7 +107,7 @@ flowchart LR
 | Benchmark init states (`.pruned_init`, demo files) | Arrangements: `demo_0` .. `demo_49` and `eval_0` .. `eval_49`, each pins every named distribution of `randomize.yaml` to one value | `config/arrangements.yaml`, `SceneOrchestrator.arrangement_values` |
 | Goal predicate | `success.yaml` predicates, ANDed by `RecipeScene.is_success_postprocess` | `guide_core.scene.predicates`, `guide_core.core.commands._cmd_predicates` |
 | Language instruction | `task.yaml` `language.task` (the LeRobot task) and `language.subtasks` (the subtask prompts, in the order the skills run) | `guide_core.scene.recipe_scene.load_task` |
-| Scripted demonstration | GUIDE-EX `Episode` recipe composed of library nodes with per-task overrides | `config/recipes/Episode.yaml`, `guide_ex/guide_ex/tasks/`, `guide_ex/guide_ex/subtasks/` |
+| Scripted demonstration | GUIDE-EX `Episode` recipe composed of library nodes with per-task overrides, plus a task-local recipe where one task alone needs it | `config/recipes/`, `guide_ex/guide_ex/tasks/`, `guide_ex/guide_ex/subtasks/` |
 
 ### The Episode recipe
 
@@ -118,7 +118,9 @@ Every `Episode.yaml` is a `CompositeNode` named `Episode` at level `PROCEDURE`. 
 2. `StartEpisode`;
 3. `CameraHold`;
 4. the skill chain for the goal items. Counted as children: `PutOn` 57, `PutIn` 58, `Pull` 6,
-   `Close` 8, `Turn` 7, `Push` 1, `OpenDoor` 1, `CloseDoor` 1, `PutOnTilted` 1. When a skill repeats in
+   `Close` 8, `Turn` 7, `Push` 1, `OpenDoor` 1, `CloseDoor` 1, `PutOnTilted` 1. `PutIn` and `PutOnTilted`
+   are `ref: PutOn` under that alias, with their heights (or the kept tilt) as the child's `overrides`;
+   `Push`, `OpenDoor` and `CloseDoor` are task-local recipes beside their one `Episode.yaml`. When a skill repeats in
    a chain, the later children are aliased `<Skill>_1`, `<Skill>_2`. `MoveHome` sits between skills
    (18 children) and one task has a `SetGripperState` aliased `PreGrip`;
 5. `GoToRest` aliased `Return`;
@@ -436,7 +438,9 @@ needed 7 failed attempts for 4 episodes.
 
 ## Tests
 
-No test lives in this folder. The code the tasks run on is covered elsewhere (run with `pytest` on the file):
+`test/test_recipes.py` loads every `Episode.yaml` with its task's values and task-local recipes, checks that the
+solver's context feeds each skill, and covers `Push`, `OpenDoor`, `CloseDoor` and the `PutIn` / `PutOnTilted` call
+sites. The code the tasks run on is covered elsewhere (run with `pytest` on the file):
 
 | Test | Covers |
 |---|---|
@@ -444,8 +448,8 @@ No test lives in this folder. The code the tasks run on is covered elsewhere (ru
 | `guide_core/test/test_scene_recipe.py` | `scene.yaml`: `create.*` only, scene-prefixed parents, missing-model message, and `test_the_shipped_libero_assets_pass_the_asset_check` for the shipped assets |
 | `guide_core/test/test_predicates.py` | the predicates with LIBERO's thresholds |
 | `guide_ex/test/test_recipe_solve.py` | the runner: context keys from a Randomize reply, recipe values, arrangement fallback to a free draw |
-| `guide_ex/test/test_recipe_goal_skills.py` | LIBERO-Goal skills: `Pull`, `Turn`, `Push`, `PutIn`, `PutOnTilted` |
-| `guide_ex/test/test_recipe_close_door.py` | `Close`, `OpenDoor` |
+| `guide_ex/test/test_recipe_goal_skills.py` | LIBERO-Goal skills: `Pull`, `Turn`, `PushPoses` |
+| `guide_ex/test/test_recipe_close_door.py` | `Close` |
 | `guide_core/test/isaac_s3_scene_check.py` | manual, needs a running GUIDE (not collected by pytest): registration, arrangements, success and cameras on synthetic LIBERO-asset tasks |
 
 ## Known gaps

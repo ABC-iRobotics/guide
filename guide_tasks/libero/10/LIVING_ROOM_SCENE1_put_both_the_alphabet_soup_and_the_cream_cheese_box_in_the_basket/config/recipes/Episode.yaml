@@ -38,7 +38,7 @@ children:
     settle: 0.5
 - ref: StartEpisode
 - ref: CameraHold
-- ref: PutIn
+- ref: PutOn
   alias: PutIn_1
   dynamic_map:
     target: target_1
@@ -46,8 +46,40 @@ children:
     support: support_1
     pick: pick_1
     place: place_1
+  overrides:
+    PlaceOn.CarryToSupport.OverSupportPose:
+      ref: TransformPose
+      alias: OverSupportPose
+      dynamic_map:
+        r_pose: support_pose
+      static_args:
+        l_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.2
+      output_map:
+        pose: over_support_pose
+    PlaceOn.Release.PlacePose:
+      ref: TransformPose
+      alias: PlacePose
+      dynamic_map:
+        r_pose: support_pose
+      static_args:
+        l_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.0185
+      output_map:
+        pose: place_pose
+    PlaceOn.Release.LowerViaHome:
+      ref: SettleAndResume
+      alias: ReleaseOnContact
+      resume_target: OpenGripper
+      max_retries: 1
 - ref: MoveHome
-- ref: PutIn
+- ref: PutOn
   alias: PutIn_2
   dynamic_map:
     target: target_2
@@ -55,6 +87,38 @@ children:
     support: support_2
     pick: pick_2
     place: place_2
+  overrides:
+    PlaceOn.CarryToSupport.OverSupportPose:
+      ref: TransformPose
+      alias: OverSupportPose
+      dynamic_map:
+        r_pose: support_pose
+      static_args:
+        l_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.2
+      output_map:
+        pose: over_support_pose
+    PlaceOn.Release.PlacePose:
+      ref: TransformPose
+      alias: PlacePose
+      dynamic_map:
+        r_pose: support_pose
+      static_args:
+        l_pose:
+          position:
+          - 0.0
+          - 0.0
+          - 0.0185
+      output_map:
+        pose: place_pose
+    PlaceOn.Release.LowerViaHome:
+      ref: SettleAndResume
+      alias: ReleaseOnContact
+      resume_target: OpenGripper
+      max_retries: 1
 - ref: GoToRest
   alias: Return
 - ref: CheckSuccess
