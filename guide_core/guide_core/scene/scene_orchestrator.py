@@ -667,16 +667,17 @@ class SceneOrchestrator(ABC):
         return None
 
     def arrangement_values(self, arrangement: str) -> dict:
-        """The values ``config/arrangements/<arrangement>.yaml`` pins: {named distribution: value}.
+        """The values ``config/arrangements.yaml`` pins under ``arrangement``: {named distribution: value}.
         A task may override this to compute an arrangement instead of reading one."""
         if not arrangement or Path(arrangement).name != arrangement:
-            raise ValueError(f"arrangement {arrangement!r} must be a file stem under config/arrangements/")
-        path = Path(str(self._path)) / "config" / "arrangements" / f"{arrangement}.yaml"
+            raise ValueError(f"arrangement {arrangement!r} must be a plain id, a key of config/arrangements.yaml")
+        path = Path(str(self._path)) / "config" / "arrangements.yaml"
         if not path.is_file():
             raise FileNotFoundError(f"no arrangement {arrangement!r}: {path} does not exist")
-        values = yaml.safe_load(path.read_text())
+        doc = yaml.load(path.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        values = doc.get(arrangement) if isinstance(doc, dict) else None
         if not isinstance(values, dict) or not values:
-            raise ValueError(f"{path} must be a non-empty mapping {{named distribution: value}}")
+            raise ValueError(f"{path} has no arrangement {arrangement!r}: a non-empty mapping {{named distribution: value}}")
         return values
 
     def randomize(self, *, seed=None, inject=None, zone=None, arrangement=None, zones=None) -> SceneContext:

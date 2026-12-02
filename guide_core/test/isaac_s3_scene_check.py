@@ -9,7 +9,7 @@ profile: <dir>/s3_fr3 and <dir>/s3_panda. Each is a RecipeScene whose config/sce
 cabinet, a flat stove and a plate on a stage USD (table, lights, a 512 x 512 agentview camera, a mark and
 a region for the plate), whose robot comes from its profile at LIBERO's base pose, and whose
 randomize.yaml places everything per episode (modify.pose, guide.fixture_pose, guide.joint_state).
-config/arrangements/ holds a, b, c and bad.
+config/arrangements.yaml holds a, b, c and bad.
 
 check registers both (the second registration stops and replays the timeline) and gates, per scene and
 arrangement, after 0.25 s of sim time (spec 4 phase 6):
@@ -20,7 +20,7 @@ arrangement, after 0.25 s of sim time (spec 4 phase 6):
 - the robot base at its mount (1 mm / 0.1 deg);
 - a 512 x 512 frame from each camera, saved as PNG beside the report.
 It also gates that scene 0's cabinet stays at arrangement a's pose across scene 1's registration, that a
-free draw succeeds, and that 'bad' (an unknown distribution) and 'missing' (no file) fail. It writes
+free draw succeeds, and that 'bad' (an unknown distribution) and 'missing' (no such id) fail. It writes
 --out JSON and exits 1 on any failed gate. Not collected by pytest (no test_ prefix).
 """
 import argparse
@@ -258,7 +258,9 @@ def make(root: Path) -> None:
                  "config/init.yaml": INIT, "config/scene.yaml": SCENE, "config/randomize.yaml": RANDOMIZE,
                  "config/reset.yaml": "instructions: []\n", "config/success.yaml": SUCCESS,
                  "config/task.yaml": TASK, "assets/stage.usda": STAGE, "assets/plate.usda": PLATE_USDA,
-                 **{f"config/arrangements/{name}.yaml": yaml.safe_dump(values) for name, values in ARRANGEMENTS.items()}}
+                 "config/arrangements.yaml": "".join(
+                     f"{name}: " + yaml.safe_dump(values, default_flow_style=True, width=float("inf"))
+                     for name, values in ARRANGEMENTS.items())}
         for rel, text in files.items():
             for key, value in {**subs, "@ROBOT@": robot}.items():
                 text = text.replace(key, value)

@@ -76,7 +76,7 @@ Draws a new episode layout (`Randomize`) or puts the scene back to its reset sta
 | request | `zone` | `int32` | zone cell |
 | request | `use_seed` | `bool` | draw from `seed` instead of the scene's episode counter, so two policies see identical scenes (paired samples). Reproducible within one simulator session: the seed is combined with the scene's master seed, drawn from OS entropy at registration unless injected |
 | request | `seed` | `int32` | the named seed |
-| request | `arrangement` | `string` | load a fixed start: `<task>/config/arrangements/<arrangement>.yaml` pins each listed Replicator distribution for this draw (S3 v2). Empty: a free draw. Not with `use_zone` |
+| request | `arrangement` | `string` | load a fixed start: the `<arrangement>` line of `<task>/config/arrangements.yaml` pins each listed Replicator distribution for this draw (S3 v2). Empty: a free draw. Not with `use_zone` |
 | request | `zone_objects` | `string[]` | per-object zones: a zoned prim's name (e.g. `red_block`) or its path |
 | request | `object_zones` | `int32[]` | cell per object, -1 = anywhere. Replaces `use_zone`/`zone` when given; not with `arrangement` |
 | response | `message` | `string` | |

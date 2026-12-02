@@ -140,7 +140,7 @@ with the library's context and values, and runs it.
 | `--episodes` | 1 | successful episodes wanted |
 | `--attempts` | 3 | attempts allowed per episode |
 | `--dataset` | `~/dataset/<task dir name>` | dataset directory |
-| `--arrangement` | free draw | one `config/arrangements/<id>` to start from |
+| `--arrangement` | free draw | one `config/arrangements.yaml` id to start from |
 | `--arrangements` | none | comma list, one episode each (overrides `--episodes`) |
 
 A task with its own solver is a module of hooks served by `solve.serve` (`NOISE`, optional

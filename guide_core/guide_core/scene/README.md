@@ -61,7 +61,7 @@ Each is a pre/post pair on `SceneManager` around instructions run by the runtime
 `SceneOrchestrator.randomize` draws the scene's discrete choices first, then each instruction's pose
 distribution, then fires a Replicator-dialect `randomize.yaml`, and returns a `SceneContext`. Seed rules:
 a `seed` gives a repeatable layout; without one the stream is `(scene_id, episode_index)` of the scene's
-`SeedTree`. An `arrangement` pins Replicator distributions from `config/arrangements/<name>.yaml` and
+`SeedTree`. An `arrangement` pins Replicator distributions from the `<name>` line of `config/arrangements.yaml` and
 excludes zones. Details of the randomization package: [types](../types/README.md).
 
 ## Files read from a task
@@ -73,7 +73,7 @@ excludes zones. Details of the randomization package: [types](../types/README.md
 | `config/success.yaml` | `parse_instruction` |
 | `config/scene.yaml` | `replicator_guide.check_scene_recipe` at construction, `build_stage` at registration |
 | `config/task.yaml` | `RecipeScene` through `load_task`; keys `language`, `target`, `goal`, `separation` |
-| `config/arrangements/<name>.yaml` | `SceneOrchestrator.arrangement_values` |
+| `config/arrangements.yaml` (one line per id) | `SceneOrchestrator.arrangement_values` |
 
 `parse_instruction` prefixes the kwargs `prim_path`, `articulation_root`, `scope` and the prim kwargs of
 the success predicates (`PREDICATE_PATHS`) with `/Scene_<id>`. A scene class is found by
