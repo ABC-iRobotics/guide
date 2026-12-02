@@ -1,0 +1,43 @@
+# Leave what the hand is at: open the fingers to `width` first (open_first: let go, then `settle` s), move
+# to `back` in the frame of `pose` (at `speed`), open last (open_last: a closed hand that pushed). Leaves the
+# retreat as `retreat_pose`.
+node_type: CompositeNode
+name: BackOff
+level: SEQUENCE
+dynamic_map: {robot: robot, pose: pose}
+static_args:
+  back: {position: [0.0, 0.0, -0.10]}
+  speed: 0.3
+  width: 0.04
+  settle: 0.5
+  open_first: false
+  open_last: false
+children:
+  - ref: SetGripperState
+    alias: OpenFirst
+    when: ${...static_args.open_first}
+    dynamic_map: {robot: robot}
+    static_args: {width: "${....static_args.width}"}
+
+  - ref: WaitForSeconds
+    alias: WaitAfterOpen
+    when: ${...static_args.open_first}
+    dynamic_map: {timer: robot}
+    static_args: {seconds: "${....static_args.settle}"}
+
+  - ref: TransformPose
+    alias: RetreatPose
+    dynamic_map: {l_pose: pose}
+    static_args: {r_pose: "${....static_args.back}"}
+    output_map: {pose: retreat_pose}
+
+  - ref: MoveToCartesianPose
+    alias: MoveAway
+    dynamic_map: {robot: robot, target_pose: retreat_pose}
+    static_args: {speed: "${....static_args.speed}", cartesian: true}
+
+  - ref: SetGripperState
+    alias: OpenLast
+    when: ${...static_args.open_last}
+    dynamic_map: {robot: robot}
+    static_args: {width: "${....static_args.width}"}
