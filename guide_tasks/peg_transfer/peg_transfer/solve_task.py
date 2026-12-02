@@ -52,9 +52,11 @@ WIDE_RAD = 0.40
 # Closing aims past shut, like the dVRK's negative jaw angles: on a wall the drive (0.5 N m/rad) then
 # squeezes with 0.05 rad of error, not the 0.003 left at 0, and the block no longer droops out of level
 SQUEEZE_RAD = 0.1
-# +- per ECM joint about its home (init.yaml): yaw, pitch (rad; 0.04 ~7 mm at the board), insertion (m; home 0.0189,
-# its limit 0), tool roll (rad, ~5 deg: the image turns)
-ECM_JITTER = (0.04, 0.04, 0.01, 0.08)
+# +- per ECM joint about its home (init.yaml): yaw, pitch (rad; 0.02 ~3.5 mm at the board), insertion (m; home 0.0189,
+# its limit 0), tool roll (rad, ~2.3 deg: the image turns). Half the first box (0.04, 0.04, 0.01, 0.08), which with
+# the board's and the mount's jitter took the board out of the images; now at the worst corner it reaches 0.95 of
+# the endoscope's half width, 0.92 of the D435i's (test_scene).
+ECM_JITTER = (0.02, 0.02, 0.005, 0.04)
 # +- per PSM arm joint about its home (init.yaml), the episode's start and where its arm returns: yaw, pitch (rad;
 # ~1.5 cm at the tip each), insertion (m), tool roll (rad, ~30 deg), tool pitch, tool yaw (rad). The jaws stay.
 PSM_START_JITTER = (0.08, 0.08, 0.01, 0.5, 0.1, 0.1)

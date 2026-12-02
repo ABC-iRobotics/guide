@@ -40,21 +40,22 @@ robots:
     oscbf: {mode: torque}
     default_joint_states: [-0.0194, -0.2786, 0.0189, -0.2263]
 
-# The D435i's colour stream at its 640x480 mode, with depth rendered from the same camera: the RealSense
-# depth aligned to colour (the model reads rgb only; depth is recorded for later use); and the endoscope's
-# left image (Open-H's main view; stereo_right is not rendered).
+# The D435i's colour stream, with depth rendered from the same camera: the RealSense depth aligned to colour
+# (the model reads rgb only; depth is recorded for later use); and the endoscope's left image (Open-H's main
+# view; stereo_right is not rendered). Both square, 512x512, at their calibrated horizontal FOV (the USD's
+# apertures are square): the whole board stays in both under the camera jitter (test_scene).
 cameras:
   d435i:
     path: '/ECM/ecm/ecm_tool_link/d435i_mount/d435i'
-    width: 640
-    height: 480
+    width: 512
+    height: 512
     topic: '/d435i/color'
     rgb: true
     depth: true
   left:
     path: '/ECM/ecm/ecm_tool_link/stereo_left'
-    width: 720
-    height: 480
+    width: 512
+    height: 512
     topic: '/cam_left'
     rgb: true
 

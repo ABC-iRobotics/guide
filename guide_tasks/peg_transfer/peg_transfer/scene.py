@@ -44,7 +44,9 @@ LEAN_TURN = 12.0  # deg
 # The D435i mount's error about its calibrated pose (tools/openh_scene.py; d435i_mount, ecm_tool_link axes: z is
 # the view axis): +- m along x, y, z, then +- deg about x, y (where it looks), z (roll). Drawn per episode and held.
 MOUNT = "/ECM/ecm/ecm_tool_link/d435i_mount"
-MOUNT_JITTER = np.array([0.006, 0.006, 0.006, 4.0, 4.0, 5.0])  # 8 mm or 5 deg tilt lets the endoscope in: test_scene
+# A quarter of the first box (6 mm, 4 deg, 5 deg): in the square image (taller than the 4:3 stream) a mount
+# error from 0.3 of it lets the endoscope in, and the board must stay in view (test_scene).
+MOUNT_JITTER = np.array([0.0015, 0.0015, 0.0015, 1.0, 1.0, 1.25])
 
 PROCEDURE = "Transfer the block to the other side."
 

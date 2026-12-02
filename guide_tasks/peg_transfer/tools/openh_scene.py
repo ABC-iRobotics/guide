@@ -174,10 +174,14 @@ def main():
     mount.AddOrientOp().Set(Gf.Quatf(1, 0, 0, 0))
     cam = UsdGeom.Camera.Define(stage, f"{tool}/d435i_mount/d435i")
     # Datasheet colour FOV 69 x 42 deg is the 16:9 sensor; the 640x480 stream its 4:3 centre crop, so the 42 deg
-    # vertical FOV holds with square pixels: fx = fy = 240 / tan(21 deg) = 625.2 px (54.2 deg across).
+    # vertical FOV holds with square pixels: fx = fy = 240 / tan(21 deg) = 625.2 px (54.2 deg across). The render
+    # is square (init.yaml, 512x512): the calibrated 54.2 deg across, the same up (more than the sensor's 42).
     cam.GetFocalLengthAttr().Set(6.252)
     cam.GetHorizontalApertureAttr().Set(6.4)
-    cam.GetVerticalApertureAttr().Set(4.8)
+    cam.GetVerticalApertureAttr().Set(6.4)
+    # the endoscope's left image square too: its horizontal FOV, the same up
+    left_cam = UsdGeom.Camera(stage.GetPrimAtPath(f"{tool}/stereo_left"))
+    left_cam.GetVerticalApertureAttr().Set(left_cam.GetHorizontalApertureAttr().Get())
     cam.GetClippingRangeAttr().Set(Gf.Vec2f(0.005, 10))
     left = np.array(stage.GetPrimAtPath(f"{tool}/stereo_left").GetAttribute("xformOp:transform").Get()).T
     cam.AddTransformOp().Set(Gf.Matrix4d((left @ D435I_IN_LEFT).T.tolist()))

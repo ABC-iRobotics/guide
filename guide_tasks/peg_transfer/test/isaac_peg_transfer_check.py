@@ -17,7 +17,7 @@ It registers peg_transfer itself, then gates (plan T10):
    most 1 mm slip in the tip frame; CollisionRequest (T11's holding check, jaw vs block bounding boxes) reads
    False with the jaws closed 20 mm beside the block and True while holding;
 7. Randomize moves the board within randomize.yaml's range and puts the six blocks on the giver's pegs;
-   IsSuccess answers (False); 2 s of recording give init.yaml's feature list in order, two 480 x 720
+   IsSuccess answers (False); 2 s of recording give init.yaml's feature list in order, two 512 x 512
    images and fps 20; one left frame is saved as PNG beside the report (the image check is by eye).
 Writes --out JSON and exits 1 on a failed gate. Not collected by pytest (no test_ prefix).
 """

@@ -18,14 +18,14 @@ place:
         modify.pose:
           write_to_usd: true                     # PhysX picks up USD writes, not Fabric
           position:
-            distribution.uniform:                # authored (0, 0.813, 0.789) +- 1 cm in xy
-              lower: [-0.01, 0.803, 0.789]
-              upper: [ 0.01, 0.823, 0.789]
+            distribution.uniform:                # authored (0, 0.813, 0.789) +- 5 mm in xy (whole board in view: test_scene)
+              lower: [-0.005, 0.808, 0.789]
+              upper: [ 0.005, 0.818, 0.789]
               name: board_position
           rotation:
-            distribution.uniform:                # Euler XYZ, degrees: authored 103.4 +- 5 about z
-              lower: [0, 0, 98.4]
-              upper: [0, 0, 108.4]
+            distribution.uniform:                # Euler XYZ, degrees: authored 103.4 +- 2.5 about z
+              lower: [0, 0, 100.9]
+              upper: [0, 0, 105.9]
               name: board_rotation
       handover:
         get.prims: { path_pattern: '/PegTransfer/handover$' }

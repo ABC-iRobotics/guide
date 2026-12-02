@@ -186,3 +186,76 @@ def test_no_mount_error_lets_the_endoscope_into_the_d435i_image():
         front = X[2] < 0
         reach = np.max(np.abs(X[:2, front] / X[2, front]) / half[:, None], axis=0)  # < 1: inside the image
         assert not front.any() or reach.min() > 1.1, (m, reach.min())
+
+
+def test_the_whole_board_stays_in_both_images_under_the_camera_and_board_jitter():
+    """Every point of the board (its rendered mesh's hull and the 12 peg tops) lies inside the D435i's and the
+    endoscope's square images, 5 % in from the edge, at the ECM's home joints moved within solve_task.ECM_JITTER,
+    (the D435i) its mount within MOUNT_JITTER and the board moved within randomize.yaml's range: at every corner of
+    that 13-axis box and at 1000 draws inside it. The USD carries the ECM at zero joints: the tool link at q is
+    base . FK(q) . FK(0)^-1 . (its authored pose in the base)."""
+    pytest.importorskip("pxr")
+    pytest.importorskip("pinocchio")
+    import itertools
+
+    import yaml
+    from pxr import Usd, UsdGeom
+    from scipy.spatial import ConvexHull
+    from scipy.spatial.transform import Rotation
+
+    from guide_motion.model import Model
+    from peg_transfer.solve_task import ECM_JITTER
+
+    stage = Usd.Stage.Open(str(USD))
+    cache = UsdGeom.XformCache()
+    T = lambda p: np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath(p))).T  # USD rows -> columns
+    ecm = Model.load("ecm")
+
+    def fk(q):
+        p, rot = ecm.ee_pose(q)
+        X = np.eye(4)
+        X[:3, :3], X[:3, 3] = rot, p
+        return X
+
+    base, tool0 = T("/World/ECM/ecm/ecm_base_link"), T("/World/ECM/ecm/ecm_tool_link")
+    authored = np.linalg.inv(fk(np.zeros(4))) @ np.linalg.inv(base) @ tool0
+    visual = "/World/PegTransfer/Board/Visual"
+    v = np.array(UsdGeom.Mesh(stage.GetPrimAtPath(visual)).GetPointsAttr().Get())
+    pts = np.r_[(T(visual) @ np.c_[v, np.ones(len(v))].T)[:3].T,
+                [T(f"/World{peg(i)}")[:3, 3] + [0, 0, PEG_H / 2] for i in range(12)]]
+    pts = pts[ConvexHull(pts).vertices]
+    pts = np.c_[pts, np.ones(len(pts))].T
+    root = USD.parents[1] / "config"
+    config = yaml.safe_load((root / "init.yaml").read_text())
+    board = yaml.safe_load((root / "randomize.yaml").read_text())["place"]["randomizer.register"]["place"]["with.board"]["modify.pose"]
+    lo = np.r_[board["position"]["distribution.uniform"]["lower"][:2], board["rotation"]["distribution.uniform"]["lower"][2]]
+    hi = np.r_[board["position"]["distribution.uniform"]["upper"][:2], board["rotation"]["distribution.uniform"]["upper"][2]]
+    B = T("/World/PegTransfer/Board")
+    authored_board = np.r_[B[:2, 3], np.degrees(np.arctan2(B[1, 0], B[0, 0]))]
+
+    def board_moved(b):  # the board's world pose drawn at b (x, y, yaw deg), applied to its authored points
+        X = np.eye(4)
+        X[:3, :3] = Rotation.from_euler("z", b[2] - authored_board[2], degrees=True).as_matrix() @ B[:3, :3]
+        X[:3, 3] = np.r_[B[:2, 3] + b[:2] - authored_board[:2], B[2, 3]]
+        return X @ np.linalg.inv(B)
+
+    assert np.all(lo <= authored_board + 1e-6) and np.all(authored_board <= hi + 1e-6)
+    home = np.asarray(config["robots"]["ecm"]["default_joint_states"])
+    rng = np.random.default_rng(0)
+    unit = np.r_[np.array(list(itertools.product((-1, 1), repeat=13)), float), rng.uniform(-1, 1, (1000, 13))]
+    for name, path, mounted in [("d435i", f"/World{MOUNT}/d435i", True),
+                                ("left", "/World/ECM/ecm/ecm_tool_link/stereo_left", False)]:
+        assert config["cameras"][name]["width"] == config["cameras"][name]["height"]  # square: one half-angle
+        prim = stage.GetPrimAtPath(path)
+        cam = UsdGeom.Camera(prim)
+        assert cam.GetVerticalApertureAttr().Get() == pytest.approx(cam.GetHorizontalApertureAttr().Get())
+        half = cam.GetHorizontalApertureAttr().Get() / 2 / cam.GetFocalLengthAttr().Get()  # tan
+        local = np.array(cache.GetLocalTransformation(prim)[0]).T
+        worst = 0.0
+        for a in unit:
+            mount = mount_pose(a[4:10] * MOUNT_JITTER).to_numpy() if mounted else np.eye(4)
+            camera = base @ fk(home + a[:4] * ECM_JITTER) @ authored @ mount @ local
+            X = np.linalg.solve(camera, board_moved((lo + hi) / 2 + a[10:] * (hi - lo) / 2) @ pts)
+            assert (X[2] < 0).all(), (name, a)  # a USD camera looks down its -z
+            worst = max(worst, np.abs(X[:2] / X[2]).max() / half)
+        assert worst <= 0.95, (name, worst)
