@@ -66,7 +66,9 @@ LABEL org.opencontainers.image.title="guide-${TASK}" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"
 COPY --from=builder /root/exec-deps.txt /tmp/
+# libgomp1 libquadmath0 libhwloc15: Isaac's USD/RTX plugins link them; the builder only had them through gcc.
 RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
+      libgomp1 libquadmath0 libhwloc15 \
     && rm -rf /var/lib/apt/lists/* /tmp/exec-deps.txt
 # ROS debs pull cmake/gcc in through their -dev dependencies; nothing compiles at runtime.
 COPY --from=builder /root/ros2_ws/install /root/ros2_ws/install
