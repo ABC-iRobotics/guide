@@ -278,14 +278,16 @@ needs ESP (IP protocol 50), 2377/tcp, 7946/tcp+udp and 4789/udp open between the
 
 **Build** from a checkout of the task's branch (`task/<name>`), submodules first. `TASK` is the
 task's ROS package name. The `test` image runs the guide_core, guide_ex, task and runner tests
-(no GPU); `runtime` is the image that records, without compilers or colcon's `build/`/`log/`.
+(no GPU); `runtime` is the image that records: no colcon or colcon `build/`/`log/`, and nothing
+compiles when it runs (ROS `-dev` packages still pull gcc and cmake in).
 ```bash
 git submodule update --init modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
-docker build -f docker/Dockerfile --target test --build-arg TASK=peg_transfer -t guide-peg_transfer:test . \
-  && docker run --rm guide-peg_transfer:test
-V=$(git describe --tags)
-docker build -f docker/Dockerfile --target runtime --build-arg TASK=peg_transfer \
-  --build-arg VERSION=$V --build-arg REVISION=$(git rev-parse HEAD) -t guide-peg_transfer:$V .
+TASK=peg_transfer
+docker build -f docker/Dockerfile --target test --build-arg TASK=$TASK -t guide-$TASK:test . \
+  && docker run --rm guide-$TASK:test
+V=$(git describe --tags --match "$TASK/v*"); V=${V#*/}   # task tag peg_transfer/v2.15.3 -> v2.15.3
+docker build -f docker/Dockerfile --target runtime --build-arg TASK=$TASK \
+  --build-arg VERSION=$V --build-arg REVISION=$(git rev-parse HEAD) -t guide-$TASK:$V .
 ```
 The first build takes about an hour (Isaac Sim, torch and lerobot into the pixi environment) and
 the runtime image is about 41 GB. That environment layer depends only on `pixi.toml`, `pixi.lock`
@@ -307,7 +309,7 @@ docker run --rm --init --shm-size=8g --gpus '"device=0"' \
 ```
 The container renders on the first GPU it is given (`GUIDE_RENDER_DEVICE=cuda:0`; `-e` overrides
 it, as on the host). `guide-kit-cache` keeps Isaac's shader and asset caches between runs (Docker
-25 or newer for `volume-subpath`): the first run on a host compiles shaders and downloads the
+26 or newer for `volume-subpath`): the first run on a host compiles shaders and downloads the
 scene assets, which takes minutes; later runs start from the cache.
 
 The runner (`docker/runner/guide_container.py`) starts GUIDE, registers each job's task with its

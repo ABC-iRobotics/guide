@@ -40,11 +40,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 ADD https://github.com/ABC-iRobotics/irob_franka_description.git#db11772309ca9cef2f4b1318c49ea04f1a27e6e0 /root/ros2_ws/src/franka_description
 ADD https://github.com/PickNikRobotics/topic_based_ros2_control.git#6bd8d55e1c4ad3188770fe5c8b93b942bcede4a2 /root/ros2_ws/src/topic_based_ros2_control
+# rosdep's index before the checkout, so a code change doesn't refetch it.
+RUN rosdep init && rosdep update
 COPY . /root/ros2_ws/src/guide
 RUN test -f modules/irob_franka_ros2/README.md || { echo "run: git submodule update --init modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf (README Installation step 2)"; exit 1; }
 WORKDIR /root/ros2_ws
-RUN rosdep init && rosdep update \
-    && apt-get update \
+RUN apt-get update \
     && rosdep install --from-paths src --ignore-src -y --rosdistro jazzy \
     && rm -rf /var/lib/apt/lists/*
 RUN source /opt/ros/jazzy/setup.bash \
@@ -67,10 +68,6 @@ CMD ["bash", "-c", "source /root/ros2_ws/install/setup.bash && PYTEST_DISABLE_PL
 
 # Compiler-free runtime: env + the task's exec-only apt packages + install/ + the runner. No build tools, build/ or log/.
 FROM env AS runtime
-ARG TASK VERSION REVISION
-LABEL org.opencontainers.image.title="guide-${TASK}" \
-      org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.revision="${REVISION}"
 COPY --from=builder /root/exec-deps.txt /tmp/
 # libgomp1 libquadmath0 libhwloc15: Isaac's USD/RTX plugins link them; the builder only had them through gcc.
 RUN apt-get update && xargs -a /tmp/exec-deps.txt apt-get install -y --no-install-recommends \
@@ -85,6 +82,12 @@ ENV ISAACSIM_PYTHON=/root/ros2_ws/src/guide/.pixi/envs/default/bin/python
 # Render on the first GPU the container was given (init.yaml's render_device is the dev host's); -e overrides.
 ENV GUIDE_RENDER_DEVICE=cuda:0
 # rclpy's cyclonedds loads the system OpenSSL 3.0 first, then the pixi python's _ssl (needs >= 3.3) fails to import,
-# and with it huggingface_hub and LeRobotDataset: the recorder writes nothing. OpenSSL 3.x keeps 3.0's symbols.
+# and with it huggingface_hub and LeRobotDataset: the recorder writes nothing. GUIDE imports ssl first, but the task
+# solvers and this runner are other pixi pythons that load rclpy too. OpenSSL 3.x keeps 3.0's symbols.
 ENV LD_PRELOAD="/root/ros2_ws/src/guide/.pixi/envs/default/lib/libssl.so.3 /root/ros2_ws/src/guide/.pixi/envs/default/lib/libcrypto.so.3"
 ENTRYPOINT ["/opt/guide/entrypoint.sh"]
+# Last: per-commit values, so they don't bust the cache of the layers above.
+ARG TASK VERSION REVISION
+LABEL org.opencontainers.image.title="guide-${TASK}" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
