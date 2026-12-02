@@ -80,7 +80,8 @@ def source_stats(xml_path):
     """What the patched MJCF actually uses: mesh geoms, distinct materials on geoms, their texture files."""
     root = ET.parse(xml_path).getroot()
     mats = {m.get("name"): m.get("texture") for m in root.iter("material")}
-    texs = {t.get("name"): Path(t.get("file", "")).name for t in root.iter("texture")}
+    # the converter has no cube textures (the microwave's metal: a constant colour in the USD, SHADERS rebinds it)
+    texs = {t.get("name"): Path(t.get("file", "")).name for t in root.iter("texture") if t.get("type") != "cube"}
     used = {g.get("material") for g in root.iter("geom") if g.get("material")}
     return {"source_meshes": sum(g.get("mesh") is not None for g in root.iter("geom")),
             "source_materials": len(used),
@@ -98,6 +99,9 @@ def patch(name):
         dst.mkdir(parents=True)
         shutil.copy(xml, dst / xml.name)
         shutil.copytree(xml.parent / name, dst / name)
+        for extra in (f"meshes/{name}", "textures"):  # the microwave's STLs and textures sit in the folders shared by the articulated assets
+            if (xml.parent / extra).is_dir() and f"{extra}/" in xml.read_text():
+                shutil.copytree(xml.parent / extra, dst / extra)
     else:
         shutil.copytree(xml.parent, dst)
     n = 0
@@ -108,6 +112,11 @@ def patch(name):
     text = re.sub(r'(file="[^"]*)\.msh"', r'\1.obj"', out.read_text())
     text = re.sub(r'<mujoco model="[^"]*"', f'<mujoco model="{name}"', text)  # usd is named after the model
     text = dedupe_textures(text)
+    # the microwave's own <compiler inertiagrouprange="4 4"> counts no geom of it, so its door is massless (MuJoCo refuses to compile it).
+    # Count the collision geoms (group 0) only: the explicit masses the authors wrote, a 3 kg body and a 0.26 kg door. Dropping the
+    # range counted the visual meshes too (density 100): a 20.19 kg body and 1.686 kg door, 1.0-1.4 mm off the weld and the door
+    # off up to 0.13 rad in the K7 starts (validated 2026-10-25); the cabinets' and the stove's bodies are 2-3 kg.
+    text = re.sub(r'(inertiagrouprange=")[^"]*"', r'\g<1>0 0"', text)
     out.write_text(text)
     return out, n
 
