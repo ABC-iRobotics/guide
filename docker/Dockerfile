@@ -22,16 +22,15 @@ WORKDIR /root/ros2_ws/src/guide
 COPY pixi.toml pixi.lock ./
 COPY guide_motion/ guide_motion/
 RUN --mount=type=cache,target=/root/.cache/rattler pixi install --locked
-# Bytecode once here, else every container compiles torch/lerobot/Isaac on start (lerobot import: 17 s cold, 5 s
-# warm). A few vendored files don't parse; compileall skips them and exits 1.
-RUN .pixi/envs/default/bin/python -m compileall -qq -j0 .pixi/envs/default/lib/python3.12/site-packages || true
-# Registry extensions GUIDE enables (clash_detection's omni.physx.clashdetection*), moved into extscache, which Kit
-# scans without its registry client: at runtime rclpy has loaded the system libcrypto, so that client (pixi's _ssl)
-# can't import, and neither fetch nor the registry's own download cache work.
+# Registry extensions GUIDE enables (clash_detection's omni.physx.clashdetection*), baked into extscache, which Kit
+# scans without its registry client, so a container fetches no extension at runtime.
 RUN cd .pixi/envs/default/lib/python3.12/site-packages/isaacsim && ../../../../bin/python kit/kit_app.py \
       apps/isaacsim.exp.base.python.kit --allow-root --no-window --ext-precache-mode --enable isaacsim.util.clash_detection \
     && mv /root/.local/share/ov/data/exts/v2/omni.* extscache/ && rm -rf /root/.local/share/ov /root/.nvidia-omniverse \
     && ls extscache | grep -q '^omni.physx.clashdetection.core-'
+# Bytecode once here (after the extensions above moved in), else every container compiles torch/lerobot/Isaac on
+# start (lerobot import: 17 s cold, 5 s warm). A few vendored files don't parse; compileall skips them and exits 1.
+RUN .pixi/envs/default/bin/python -m compileall -qq -j0 .pixi/envs/default/lib/python3.12/site-packages guide_motion || true
 
 FROM env AS builder
 ARG TASK
@@ -83,6 +82,8 @@ COPY docker/runner/guide_container.py /opt/guide/guide_container.py
 COPY docker/entrypoint.sh /opt/guide/entrypoint.sh
 # Task launches start their solver with ISAACSIM_PYTHON (their defaults point at host venvs).
 ENV ISAACSIM_PYTHON=/root/ros2_ws/src/guide/.pixi/envs/default/bin/python
+# Render on the first GPU the container was given (init.yaml's render_device is the dev host's); -e overrides.
+ENV GUIDE_RENDER_DEVICE=cuda:0
 # rclpy's cyclonedds loads the system OpenSSL 3.0 first, then the pixi python's _ssl (needs >= 3.3) fails to import,
 # and with it huggingface_hub and LeRobotDataset: the recorder writes nothing. OpenSSL 3.x keeps 3.0's symbols.
 ENV LD_PRELOAD="/root/ros2_ws/src/guide/.pixi/envs/default/lib/libssl.so.3 /root/ros2_ws/src/guide/.pixi/envs/default/lib/libcrypto.so.3"

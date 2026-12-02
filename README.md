@@ -224,10 +224,10 @@ first one's recorder.
 
 ## Docker
 
-GUIDE also runs in containers: one simulator per GPU, several scenes per simulator, started by
-hand or as a swarm service. The images build from this checkout and run the
-[Prerequisites](#prerequisites) and [Installation](#installation) blocks above verbatim, so the
-image build is also the install test.
+GUIDE also runs in containers: one image per task (`guide-<task>`), one simulator per GPU, several
+scenes per simulator. GUIDE, the task, the pixi environment and the Isaac extensions GUIDE enables
+are all built into the image; nothing is compiled or fetched when it runs, except Isaac's scene
+assets and shaders, which go into a cache volume on first use.
 
 **Host setup** (once per GPU node, needs sudo): Docker Engine, and the NVIDIA Container Toolkit
 as Docker's *default* runtime — swarm services cannot request GPUs, so every container on a GPU
@@ -259,7 +259,7 @@ the container sets `NVIDIA_VISIBLE_DEVICES` (the GUIDE images do):
 docker run --rm -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=utility ubuntu:24.04 nvidia-smi -L
 ```
 
-**Swarm** (once, on the manager node): the GPU-node label, the private `guide-net` overlay that
+**Swarm** (deferred: the task images don't use it yet; once, on the manager node): the GPU-node label, the private `guide-net` overlay that
 carries ROS 2, the `guide-egress` overlay for internet access, and the S3 key as a swarm secret.
 ```bash
 docker swarm init
@@ -276,29 +276,47 @@ key, write-only and scoped to one bucket/prefix. Every further GPU node joins wi
 `docker swarm join` command that `docker swarm init` prints, gets the `guide.gpu=a4000` label, and
 needs ESP (IP protocol 50), 2377/tcp, 7946/tcp+udp and 4789/udp open between the nodes.
 
-**Build** from the repository root (`guide:test` runs the test suite, no GPU needed):
+**Build** from a checkout of the task's branch (`task/<name>`), submodules first. `TASK` is the
+task's ROS package name. The `test` image runs the guide_core, guide_ex, task and runner tests
+(no GPU); `runtime` is the image that records, without compilers or colcon's `build/`/`log/`.
 ```bash
-docker build -f docker/Dockerfile --target build -t guide:build .
-docker build -f docker/Dockerfile --target test -t guide:test . && docker run --rm guide:test
+git submodule update --init modules/irob_lerobot_ros modules/irob_franka_ros2 modules/pymoveit2 guide_motion/external/oscbf
+docker build -f docker/Dockerfile --target test --build-arg TASK=peg_transfer -t guide-peg_transfer:test . \
+  && docker run --rm guide-peg_transfer:test
+V=$(git describe --tags)
+docker build -f docker/Dockerfile --target runtime --build-arg TASK=peg_transfer \
+  --build-arg VERSION=$V --build-arg REVISION=$(git rev-parse HEAD) -t guide-peg_transfer:$V .
 ```
+The first build takes about an hour (Isaac Sim, torch and lerobot into the pixi environment) and
+the runtime image is about 41 GB. That environment layer depends only on `pixi.toml`, `pixi.lock`
+and `guide_motion/`, so every later build on the host, of any task, reuses it.
 
-**One simulator on a plan** — record, deliver to a folder, exit:
+**One simulator on a plan**: record, deliver to a folder, exit.
 ```bash
-mkdir -p ~/dataset/block_bin   # the output folder must exist
-printf 'jobs:\n  - {task: block_bin, zones: [], counts: [5]}\n' > plan.yaml
-docker run --rm --init --shm-size=8g \
+mkdir -p ~/dataset/peg_transfer   # the output folder must exist
+printf 'jobs:\n  - {task: peg_transfer, zones: [], counts: [5]}\n' > plan.yaml
+docker run --rm -v guide-kit-cache:/v ubuntu:24.04 mkdir -p /v/cache /v/nv /v/kit /v/optix   # once per host
+docker run --rm --init --shm-size=8g --gpus '"device=0"' \
   -e GUIDE_PLAN=/plan.yaml -e GUIDE_OUTPUT=/out -e GUIDE_MAX_SCENES=1 \
-  -v "$PWD/plan.yaml:/plan.yaml:ro" -v ~/dataset/block_bin:/out -v guide-scratch:/scratch \
-  guide:build bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && exec /root/ros2_ws/src/guide/.pixi/envs/default/bin/python /root/ros2_ws/src/guide/docker/runner/guide_container.py'
+  -v "$PWD/plan.yaml:/plan.yaml:ro" -v ~/dataset/peg_transfer:/out -v guide-scratch:/scratch \
+  --mount type=volume,src=guide-kit-cache,dst=/root/.cache,volume-subpath=cache \
+  --mount type=volume,src=guide-kit-cache,dst=/root/.nv,volume-subpath=nv \
+  --mount type=volume,src=guide-kit-cache,dst=/root/ros2_ws/src/guide/.pixi/envs/default/lib/python3.12/site-packages/isaacsim/kit/cache,volume-subpath=kit \
+  --mount type=volume,src=guide-kit-cache,dst=/var/tmp/OptixCache_root,volume-subpath=optix \
+  guide-peg_transfer:$V
 ```
+The container renders on the first GPU it is given (`GUIDE_RENDER_DEVICE=cuda:0`; `-e` overrides
+it, as on the host). `guide-kit-cache` keeps Isaac's shader and asset caches between runs (Docker
+25 or newer for `volume-subpath`): the first run on a host compiles shaders and downloads the
+scene assets, which takes minutes; later runs start from the cache.
+
 The runner (`docker/runner/guide_container.py`) starts GUIDE, registers each job's task with its
 bring-up, spreads the jobs over `GUIDE_MAX_SCENES` scenes, and moves every finished dataset to
 `<output>/Sim_<id>/dataset_<sim>_<scene>_<time>/`, owned by the output folder's owner. It then
-shuts GUIDE down and exits 0 when every dataset is complete. Recording happens in `/scratch` (a
-volume, so a dataset that cannot be delivered survives the container). The first start compiles
-Isaac's shaders and downloads the scene assets, which takes minutes. Without `GUIDE_PLAN` the
-container waits for a master over ROS 2; the `GUIDE_*` variables are listed at the top of
-`docker/runner/guide_container.py`.
+shuts GUIDE down and exits 0 when every dataset is complete. A job naming a task the image was not
+built for fails at Register. Recording happens in `/scratch` (a volume, so a dataset that cannot
+be delivered survives the container). Without `GUIDE_PLAN` the container waits for a master over
+ROS 2; the `GUIDE_*` variables are listed at the top of `docker/runner/guide_container.py`.
 
 ## Writing a task
 
