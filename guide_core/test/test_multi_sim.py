@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import logging
+import os
 import threading
 from pathlib import Path
 from types import MethodType, SimpleNamespace
@@ -21,7 +22,8 @@ def load_task_launch(package):
     return module
 
 
-@pytest.mark.parametrize("package", ["block_bin", "cube_stack"])
+# GUIDE_TEST_TASKS: the installed tasks to check (a task image sets its own)
+@pytest.mark.parametrize("package", os.environ.get("GUIDE_TEST_TASKS", "block_bin cube_stack").split())
 def test_a_task_launch_follows_its_simulator_and_clock(package):
     from launch import LaunchContext
     from launch.utilities import perform_substitutions
@@ -37,7 +39,7 @@ def test_a_task_launch_follows_its_simulator_and_clock(package):
     assert perform_substitutions(context, remap.src) == "/clock"
     assert perform_substitutions(context, remap.dst) == "/Sim_3/clock"
     solvers = [e for e in entities if isinstance(e, Node)]
-    assert [s._Node__arguments for s in solvers] == [["--namespace", "/Sim_3/Scene_2"]]
+    assert [s._Node__arguments[:2] for s in solvers] == [["--namespace", "/Sim_3/Scene_2"]]
 
 
 def recorder():
@@ -168,7 +170,7 @@ def test_the_clock_is_created_in_the_simulator_namespace(isaac_import):
 
     backend = SimpleNamespace(
         stop=MagicMock(), play=MagicMock(), call=MagicMock(),
-        register_scene=MagicMock(return_value=(0, (0.0, 0.0, 0.0))),
+        register_scene=MagicMock(return_value=(0, (0.0, 0.0, 0.0))), motion_hosts=lambda id: [],
     )
     me = SimpleNamespace(
         _backend=backend, _logger=MagicMock(), _has_clock=False, _tasks=None,
@@ -190,6 +192,7 @@ def register(isaac_import, prepare, bringup=True):
         play=lambda: order.append("play"),
         call=MagicMock(),
         register_scene=lambda path: order.append(("register", path)) or (1, (0.0, 2.0, 0.0)),
+        motion_hosts=lambda id: [],
     )
     tasks = SimpleNamespace(
         prepare=lambda path: order.append("prepare") or prepare(path),

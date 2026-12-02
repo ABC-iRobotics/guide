@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import inspect
 import logging
+import os
 import time
 from dataclasses import dataclass
 from queue import Empty, Queue
@@ -246,7 +247,8 @@ class IsaacSimRuntime:
             # pins CUDA_DEVICE_ORDER). Kept single-GPU: these two cards have no peer
             # access, and Isaac's multi-GPU renderer deadlocks on them ("Failed to
             # begin render graph ... semaphore timed out").
-            render_device = str(startup_config.get("render_device", "")).strip().lower()
+            # GUIDE_RENDER_DEVICE overrides init.yaml, to put a second GUIDE on the other card.
+            render_device = str(os.environ.get("GUIDE_RENDER_DEVICE") or startup_config.get("render_device", "")).strip().lower()
             if render_device.startswith("cuda:"):
                 startup_config["active_gpu"] = int(render_device.split(":")[1])
                 startup_config["multi_gpu"] = False
