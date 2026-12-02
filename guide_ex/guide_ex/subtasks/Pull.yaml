@@ -1,0 +1,63 @@
+# Pull a sliding part open (part: a drawer body): announce the subtask (pull), take hold of its handle
+# horizontally, pull back in one 15 cm stroke, again until the part has slid 14.5 cm from where it started
+# (read from the part's pose, so the stop follows the drawer's joint value), let go and back away.
+# HandlePose (ToHandle.GoalPose) is the hand pose on the handle in the part's frame: the hand's z axis points into the
+# drawer face and its y axis (the finger opening) is vertical, so the fingers straddle the horizontal bar;
+# the pull runs back along the hand's -z, which is the drawer's slide axis. The values are the LIBERO
+# wooden cabinet's top drawer, MJCF frame (handle bar centres, z: top 0.1839, middle 0.1104, bottom 0.0411;
+# a task overrides ToHandle.GoalPose for another drawer or asset). Isaac tuning: the USD frame of the part, the
+# fingers closing on a 1.6 cm bar (ToHandle.CloseOnArrival; a hook with closed fingers is the fallback if the
+# grasp slips), and the 15 cm stroke / 14.5 cm stop (the drawers' end stop is at 16 cm). At 14 cm the top drawer left the
+# bowl 1.4 cm of room between its front panel and the cabinet face, and it was placed tilted on an edge (user, 2026-10-22);
+# a longer pull moves the drawer's front over the bowl on the table (the hand's clearance at the grasp: 1.5 cm at 14.5 cm,
+# 1 cm at 15, 0.5 cm at 15.5; offline FK).
+# The stroke was 3 cm steps until 2026-10-22: each stopped to measure, so the recorded pull was five jerks.
+node_type: CompositeNode
+name: Pull
+level: SUBTASK
+dynamic_map:
+  robot: robot
+  sim_namespace: sim_namespace
+  scene_namespace: scene_namespace
+  scene_id: scene_id
+  part: part
+  pull: pull
+children:
+  - ref: SetPrompt
+    alias: AnnouncePull
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_id: scene_id, subtask: pull}
+
+  - ref: GetPrimPose
+    alias: GetPartStart
+    dynamic_map: {robot: robot, sim_namespace: sim_namespace, scene_namespace: scene_namespace, prim_path: part}
+    output_map: {pose: part_start}
+
+  # guess from guide_tasks/libero/assets/wooden_cabinet/Payload/Geometry.usda (cabinet_top Box_6, the handle bar: centre, 8.9 x 1.5 x 1.6 cm; the joint axis is +Y, range -0.16 .. 0.01 m, so the drawer opens toward -y and the pull runs along the hand's -z): verify in Isaac (G3)
+  # Width 0.0 per finger: the fingers stall on the 1.6 cm bar and keep squeezing (see CloseGripper).
+  - ref: ApproachAt
+    alias: ToHandle
+    dynamic_map: {frame: part_start}
+    static_args:
+      at:
+        position: [-0.00278, -0.10161, 0.18393]
+        orientation: {euler: [ZX, 3.141592653589793, 1.5707963267948966]}
+      close_on_arrival: true
+    output_map: {pose: handle_pose}
+
+  # Each pass moves the hand 15 cm further back (handle_pose accumulates in the loop's context) and
+  # measures the part; a second pass (a slipped grasp) runs into the end stop and settles there (the loop's
+  # Step fallback); 3 passes without reaching 14.5 cm fail the subtask.
+  - ref: MoveUntilDisplaced
+    alias: PullUntilOpen
+    max_loops: 3
+    condition_expr: distance >= 0.145
+    dynamic_map: {pose: handle_pose, reference: part_start}
+    static_args: {step: {position: [0.0, 0.0, -0.15]}}
+    output_map: {pose: handle_pose}
+
+  # 8 cm clears the handle bar; the LIBERO top drawer's handle, pulled, is ~0.70 m from the FR3 base and a
+  # 12 cm retreat ran past the arm's reach (no IK, pilot 2026-10-22; 9 cm still reached).
+  - ref: BackOff
+    alias: FromHandle
+    dynamic_map: {pose: handle_pose}
+    static_args: {back: {position: [0.0, 0.0, -0.08]}, open_first: true}

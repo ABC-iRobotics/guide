@@ -270,3 +270,10 @@ def test_a_missing_output_folder_never_starts_guide(tmp_path, monkeypatch):
                           GUIDE_CMD=f"touch {marker}"))
 
     assert code == 1 and not marker.exists()
+
+
+def test_a_scene_finalized_before_its_service_came_up_stops_the_wait():
+    client = type("C", (), {"srv_name": "Scene_1/generate_demonstration", "wait_for_service": lambda self, timeout_sec: False})()
+    guide = type("G", (), {"poll": lambda self: None})()
+    with pytest.raises(RuntimeError, match="ended before"):
+        c.wait(client, guide, timeout=5.0, ended=lambda: True)

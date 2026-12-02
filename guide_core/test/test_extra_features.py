@@ -84,13 +84,13 @@ def test_the_recorder_writes_the_named_keys_into_state_and_action(tmp_path):
     recorder._finalize_dataset()
     ds = lerobot_dataset.LeRobotDataset("pkg", root=root)
     names = ds.features["observation.state"]["names"]
-    assert names == ["x", "y", "z", "rx", "ry", "rz", "joint1.pos", "joint1.vel", "vz", "fx"]
-    assert ds.features["action"]["names"] == ["x", "y", "z", "rx", "ry", "rz", "joint1.pos", "joint1.vel", "vz"]
+    assert names == ["joint1.pos", "joint1.vel", "x", "y", "z", "rx", "ry", "rz", "vz", "fx"]  # joints, pose, twist, wrench
+    assert ds.features["action"]["names"] == ["joint1.pos", "joint1.vel", "x", "y", "z", "rx", "ry", "rz", "vz"]
     assert set(ds.features).isdisjoint({"observation.velocity", "observation.tcp_twist", "observation.tcp_wrench"})
     assert ds.features["observation.state"]["info"]["unit"]["vz"] == "m/s"  # survives info.json
     assert ds.features["action"]["info"]["unit"]["rx"] == "rad"
-    np.testing.assert_allclose(ds[2]["observation.state"].numpy()[-3:], [2, 4, -2])
-    np.testing.assert_allclose(ds[2]["action"].numpy()[-2:], [2, 4])
+    np.testing.assert_allclose(ds[2]["observation.state"].numpy()[[1, 8, 9]], [2, 4, -2])  # joint1.vel, vz, fx
+    np.testing.assert_allclose(ds[2]["action"].numpy()[[1, 8]], [2, 4])
 
 
 def test_the_old_opt_in_flags_are_refused():
@@ -110,3 +110,10 @@ def test_old_layout_wx_as_rotation_is_refused():
         check_layout({"observations": [{"wx": "wx"}, {"wz": "wz"}]})
     check_layout({"observations": [{"vx": "vx"}, {"wx": "wx"}]})  # a twist
     check_layout({"observations": [{"rx": "rx"}]})
+
+
+def test_ordered():
+    from guide_core.scene.extra_features import POSE, ordered
+    recorded = [*POSE, "joint1.pos", "gripper.pos", "joint1.vel", "joint1.eff", *TWIST, *WRENCH, "cam_front"]
+    assert ordered(recorded) == ["joint1.pos", "gripper.pos", "joint1.vel", "joint1.eff", "cam_front", *POSE, *TWIST, *WRENCH]
+    assert ordered(["x", "joint2.pos"]) == ["joint2.pos", "x"]  # nothing listed, nothing in the order

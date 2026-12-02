@@ -45,6 +45,24 @@
       "used_by": []
     },
     {
+      "doc": "Close a sliding part that stands open (part: a drawer body): announce the subtask (close), close the fingers, go behind the drawer's front face beside its handle, push straight along the slide axis until the drawer is shut, let the hand rest on it, and back away. No grasp: the stop is the drawer's end stop (a stalled push settles and resumes at the retreat, FromDrawer), and the task's goal check judges the joint. The hand is pitched 50 deg (z axis into the face and down, so the wrist stays behind and above the fingertips) and rolled -90 deg about it (its wide axis along the part's x, across the push). A level hand cannot reach the white cabinet's drawer at 0.73 m from the base, a vertical one clears the cabinet top by less than 2 cm: offline IK on the 50 K10 and 50 K5 starts, 2026-10-26, reaches all of them at 40-60 deg with the wrist 0.7+ rad from its limits (the other roll sign touches joint 7's). PushPose is the TCP in the part's frame beside the handle bar (x 0.075: the bar ends at 0.042, the panel at 0.113; the closed fingers are 2 cm wide), its fingertips (9.5 mm past the TCP along the hand's z) 2 cm in front of the face (y -0.0779) at z 0.18; the other poses are the same hand at y -0.10 (approach), +0.19 (the end: the drawer's 0.14-0.16 m of opening, the 2 cm gap and ~1 cm of press) and -0.01 (retreat, FromDrawer's back: 10 cm back from the end), from the part's frame at the start. A task overrides the poses for another drawer. guess from guide_tasks/libero/assets/wooden_cabinet/Payload/Geometry.usda (cabinet_top Box: front panel y -0.0779, z 0.149 .. 0.217): verify in Isaac",
+      "inputs": [
+        "close",
+        "part",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace",
+        "${robot.gripper_joint}"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Close",
+      "outputs": [],
+      "source": "subtasks/Close.yaml",
+      "used_by": []
+    },
+    {
       "doc": "Go to the rest pose and stay still for `settle` s. With `release`, also go `drop` lower (which moves the arm even if it already was at rest) and open the hand: the free, open start of an episode (`Unclutch`); without, the stationary end of going home (`Return`). A Cartesian move keeps the arm's posture: from a wrist at its limits (a failed Turn left joint 6 at 4.517 rad, or the rack's tilted release) the straight line to rest has no IK, so a refused MoveToRest goes home in joint space and retries once. Run before StartEpisode, that detour is never recorded.",
       "inputs": [
         "rest_pose",
@@ -134,6 +152,23 @@
       ]
     },
     {
+      "doc": "Pull a sliding part open (part: a drawer body): announce the subtask (pull), take hold of its handle horizontally, pull back in one 15 cm stroke, again until the part has slid 14.5 cm from where it started (read from the part's pose, so the stop follows the drawer's joint value), let go and back away. HandlePose (ToHandle.GoalPose) is the hand pose on the handle in the part's frame: the hand's z axis points into the drawer face and its y axis (the finger opening) is vertical, so the fingers straddle the horizontal bar; the pull runs back along the hand's -z, which is the drawer's slide axis. The values are the LIBERO wooden cabinet's top drawer, MJCF frame (handle bar centres, z: top 0.1839, middle 0.1104, bottom 0.0411; a task overrides ToHandle.GoalPose for another drawer or asset). Isaac tuning: the USD frame of the part, the fingers closing on a 1.6 cm bar (ToHandle.CloseOnArrival; a hook with closed fingers is the fallback if the grasp slips), and the 15 cm stroke / 14.5 cm stop (the drawers' end stop is at 16 cm). At 14 cm the top drawer left the bowl 1.4 cm of room between its front panel and the cabinet face, and it was placed tilted on an edge (user, 2026-10-22); a longer pull moves the drawer's front over the bowl on the table (the hand's clearance at the grasp: 1.5 cm at 14.5 cm, 1 cm at 15, 0.5 cm at 15.5; offline FK). The stroke was 3 cm steps until 2026-10-22: each stopped to measure, so the recorded pull was five jerks.",
+      "inputs": [
+        "part",
+        "pull",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Pull",
+      "outputs": [],
+      "source": "subtasks/Pull.yaml",
+      "used_by": []
+    },
+    {
       "doc": "A failed Pick's recovery (the paper's Fig. 3): measure the target again, open, and turn the grasp by `turn` (90 deg about z: the other pair of faces); its parent then resumes at Pick.",
       "inputs": [
         "robot",
@@ -154,6 +189,69 @@
       ]
     },
     {
+      "doc": "Turn a hinged part (part: a knob body) about its z axis: announce the subtask (turn), put the closed fingers on the flank of the knob's lever, sweep them round the knob axis in one 0.7 rad stroke, again until the knob has turned 0.55 rad from where it started (read from the part's pose), lift away. `direction` is +1 or -1, the sense of the turn about the part's z axis (a composite static_arg, 1 = the hinge's positive sense). RimPose (ToRim.GoalPose) is the hand pose in the part's frame, hand down, on the lever's trailing flank for direction +1 (a sweep at the flange's rim would only graze it: the lever is the torque arm). Values are the LIBERO flat stove knob, MJCF frame: flange radius 0.055 m, top 0.0128 m; lever 2.5 cm thick, from y -0.017 to +0.052 m, up to 0.050 m. Isaac tuning: the USD frame of the part, the finger clearance on the flank, the stroke and the 0.55 rad stop (the success is 0.5 rad; at 0.6 the knob, lagging the fingers, often stopped just short after one stroke and a 2nd followed, pilot 2026-10-22). The stroke was 0.15 rad steps until 2026-10-22: each stopped to measure, so the recorded turn was piecewise. One stroke is a straight Cartesian chord: it cuts 2.7 mm inside the 4.4 cm arc mid-sweep, still on the lever's flank.",
+      "inputs": [
+        "part",
+        "robot",
+        "scene_id",
+        "scene_namespace",
+        "sim_namespace",
+        "turn"
+      ],
+      "kind": "recipe",
+      "level": "SUBTASK",
+      "name": "Turn",
+      "outputs": [],
+      "source": "subtasks/Turn.yaml",
+      "used_by": []
+    },
+    {
+      "doc": "Bring the hand onto a goal pose along its own z: first to `approach` from the goal (at approach_speed), then onto it (at `speed`). The goal is `at` in `frame` (at_frame), or `pose` as the caller maps it (at_frame false). The fingers close to `width` before the moves (close_first: a closed hand that pushes or hooks) or on arrival (close_on_arrival: a grasp, then `settle` s). Leaves the goal as `pose`, the approach as `approach_pose` (map them out with output_map).",
+      "inputs": [
+        "robot",
+        "${....static_args.approach_speed}",
+        "${....static_args.approach}",
+        "${....static_args.at}",
+        "${....static_args.settle}",
+        "${....static_args.speed}",
+        "${....static_args.width}",
+        "${...static_args.at_frame}",
+        "${...static_args.close_first}",
+        "${...static_args.close_on_arrival}"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "ApproachAt",
+      "outputs": [],
+      "source": "sequences/ApproachAt.yaml",
+      "used_by": [
+        "Pull",
+        "Turn"
+      ]
+    },
+    {
+      "doc": "Leave what the hand is at: open the fingers to `width` first (open_first: let go, then `settle` s), move to `back` in the frame of `pose` (at `speed`), open last (open_last: a closed hand that pushed). Leaves the retreat as `retreat_pose`.",
+      "inputs": [
+        "pose",
+        "robot",
+        "${....static_args.back}",
+        "${....static_args.settle}",
+        "${....static_args.speed}",
+        "${....static_args.width}",
+        "${...static_args.open_first}",
+        "${...static_args.open_last}"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "BackOff",
+      "outputs": [],
+      "source": "sequences/BackOff.yaml",
+      "used_by": [
+        "Close",
+        "Pull"
+      ]
+    },
+    {
       "doc": "Carry what is held (top) over the support's top-down pose (support_pose, measured just before: the support may have been nudged): go 10 cm over where the cube will rest, and fail (DroppedInTransit) unless it is still in the fingers. A failed move detours through the home joints first.",
       "inputs": [
         "robot",
@@ -170,6 +268,31 @@
       "source": "sequences/CarryToSupport.yaml",
       "used_by": [
         "PlaceOn"
+      ]
+    },
+    {
+      "doc": "Move the hand in strokes until a part has moved far enough. Each pass steps the hand's goal (`pose`) by `step` in its own frame (linear), or turns it `angle` rad about `about`'s z axis in `direction` (set linear false, turn true), moves there at `speed`, and measures the part (`part`) against `reference`: `distance` and `angle` in the loop's context. The caller sets condition_expr over them and max_loops (the strokes allowed), and maps the goal back out (output_map {pose: ...}). A stroke that stalls (the part at its stop) settles and is measured (fallback Step; `fallbacks: {Step: {when: false}}` for none).",
+      "inputs": [
+        "part",
+        "pose",
+        "reference",
+        "robot",
+        "scene_namespace",
+        "sim_namespace",
+        "${....static_args.angle}",
+        "${....static_args.speed}",
+        "${....static_args.step}",
+        "${...static_args.linear}",
+        "${...static_args.turn}"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "MoveUntilDisplaced",
+      "outputs": [],
+      "source": "sequences/MoveUntilDisplaced.yaml",
+      "used_by": [
+        "Pull",
+        "Turn"
       ]
     },
     {
@@ -222,6 +345,23 @@
         "CarryToSupport",
         "GoToRest",
         "Release"
+      ]
+    },
+    {
+      "doc": "Recover a move that stalled against what stops it (an end stop, a contact, a friction load): settle for `seconds`, then resume where the caller says (`resume_target`, a sibling of the stalled child); the caller's later check judges the outcome. The caller names it after the stall it absorbs (`alias`; a name ending in Contact survives solve.without_recoveries) and may set `max_retries`.",
+      "inputs": [
+        "robot",
+        "${....static_args.seconds}"
+      ],
+      "kind": "recipe",
+      "level": "SEQUENCE",
+      "name": "SettleAndResume",
+      "outputs": [],
+      "source": "sequences/SettleAndResume.yaml",
+      "used_by": [
+        "Close",
+        "MoveUntilDisplaced",
+        "Pick"
       ]
     },
     {
@@ -286,7 +426,11 @@
       ],
       "source": "steps/simulation/isaac/prim.py",
       "used_by": [
-        "TopDownPose"
+        "Close",
+        "MoveUntilDisplaced",
+        "Pull",
+        "TopDownPose",
+        "Turn"
       ]
     },
     {
@@ -358,7 +502,8 @@
       "outputs": [],
       "source": "steps/MoveHome.yaml",
       "used_by": [
-        "RetryViaHome"
+        "RetryViaHome",
+        "Turn"
       ]
     },
     {
@@ -379,13 +524,18 @@
       "outputs": [],
       "source": "steps/manipulation/cartesian_move.py",
       "used_by": [
+        "ApproachAt",
+        "BackOff",
         "CarryToSupport",
+        "Close",
         "GoToRest",
+        "MoveUntilDisplaced",
         "Pick",
         "Place",
         "Release",
         "RetreatViaRest",
-        "RetryViaHome"
+        "RetryViaHome",
+        "Turn"
       ]
     },
     {
@@ -417,11 +567,15 @@
       "outputs": [],
       "source": "steps/end_effector/gripper_control.py",
       "used_by": [
+        "ApproachAt",
+        "BackOff",
+        "Close",
         "GoToRest",
         "Pick",
         "Place",
         "RegraspTurned",
-        "Release"
+        "Release",
+        "Turn"
       ]
     },
     {
@@ -599,6 +753,24 @@
       ]
     },
     {
+      "doc": "How far a moved body is from where it started: the joint value of a drawer (slide, `distance`) or a knob (hinge, `angle`), read from the body's pose instead of the joint, so a stop condition needs no joint service.",
+      "inputs": [
+        "pose",
+        "reference"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "PoseDisplacement",
+      "outputs": [
+        "angle",
+        "distance"
+      ],
+      "source": "utility/pose.py",
+      "used_by": [
+        "MoveUntilDisplaced"
+      ]
+    },
+    {
       "doc": "Project an object's full 3D orientation onto the pure Z-rotation of the base frame, assuming the object is meant to be reached from straight above.",
       "inputs": [
         "pose",
@@ -615,6 +787,27 @@
       "used_by": [
         "TopDownPose"
       ]
+    },
+    {
+      "doc": "The two hand poses of a push: behind the object, and where the hand ends with the object at the goal.",
+      "inputs": [
+        "object_pose",
+        "goal_pose",
+        "reach=0.1",
+        "gap=0.05",
+        "height=0.015",
+        "yaw=0.0",
+        "lean=0.0"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "PushPoses",
+      "outputs": [
+        "end_pose",
+        "start_pose"
+      ],
+      "source": "utility/pose.py",
+      "used_by": []
     },
     {
       "doc": "Collapse a Z rotation to the smallest-magnitude equivalent one under an assumed n-fold polygonal symmetry.",
@@ -639,6 +832,26 @@
       ]
     },
     {
+      "doc": "A pose turned about an axis of another pose: one step of an arc around a knob.",
+      "inputs": [
+        "pose",
+        "about",
+        "angle",
+        "direction=1.0",
+        "axis='z'"
+      ],
+      "kind": "leaf",
+      "level": "UTILITY",
+      "name": "RotateAbout",
+      "outputs": [
+        "pose"
+      ],
+      "source": "utility/pose.py",
+      "used_by": [
+        "MoveUntilDisplaced"
+      ]
+    },
+    {
       "doc": "Tells the scene what the robot works on from now on, at the GUIDE-EX layers.",
       "inputs": [
         "robot",
@@ -654,8 +867,11 @@
       "outputs": [],
       "source": "utility/recording.py",
       "used_by": [
+        "Close",
         "PlaceOn",
-        "PutOn"
+        "Pull",
+        "PutOn",
+        "Turn"
       ]
     },
     {
@@ -742,13 +958,18 @@
       ],
       "source": "utility/pose.py",
       "used_by": [
+        "ApproachAt",
+        "BackOff",
         "CarryToSupport",
+        "Close",
         "GoToRest",
+        "MoveUntilDisplaced",
         "Pick",
         "Place",
         "RegraspTurned",
         "Release",
-        "TopDownPose"
+        "TopDownPose",
+        "Turn"
       ]
     },
     {
@@ -763,12 +984,15 @@
       "outputs": [],
       "source": "utility/wait.py",
       "used_by": [
+        "ApproachAt",
+        "BackOff",
         "CameraHold",
         "GoToRest",
         "Pick",
         "Place",
         "RegraspTurned",
-        "Release"
+        "Release",
+        "SettleAndResume"
       ]
     }
   ]

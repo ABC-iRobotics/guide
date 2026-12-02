@@ -1,0 +1,11 @@
+# Recover a move that stalled against what stops it (an end stop, a contact, a friction load): settle for
+# `seconds`, then resume where the caller says (`resume_target`, a sibling of the stalled child); the caller's
+# later check judges the outcome. The caller names it after the stall it absorbs (`alias`; a name ending in
+# Contact survives solve.without_recoveries) and may set `max_retries`.
+node_type: RecoveryNode
+name: SettleAndResume
+level: SEQUENCE
+dynamic_map: {robot: robot}
+static_args: {seconds: 0.2}
+children:
+  - {ref: WaitForSeconds, alias: Settle, dynamic_map: {timer: robot}, static_args: {seconds: "${....static_args.seconds}"}}

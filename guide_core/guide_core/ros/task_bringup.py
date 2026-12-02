@@ -21,6 +21,7 @@ import signal
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 from pathlib import Path
 
@@ -80,6 +81,7 @@ class TaskBringup:
         self._popen = popen
         self._s3 = s3
         self._launches = []
+        self._stopping = False
 
     def prepare(self, path: str) -> tuple[str, str | None]:
         """What to register, and the package whose bringup can be launched for it (or None)."""
@@ -140,8 +142,11 @@ class TaskBringup:
         if site not in sys.path:
             sys.path.insert(0, site)
 
-    def launch(self, pkg: str, scene_id: int) -> None:
-        """Start the task's MoveIt + solver for one scene: <pkg>/launch/bringup.launch.py."""
+    def launch(self, pkg: str, scene_id: int, on_exit=None) -> None:
+        """Start the task's MoveIt + solver for one scene: <pkg>/launch/bringup.launch.py.
+
+        on_exit(scene_id, returncode) runs, on a watcher thread, if the launch ends before shutdown().
+        """
         cmd = (
             f"exec ros2 launch {shlex.quote(pkg)} bringup.launch.py "
             f"sim_id:={self.sim_id} first_scene:={scene_id} num_env:=1"
@@ -149,9 +154,18 @@ class TaskBringup:
         setup = self.install / "setup.bash"
         if setup.is_file():
             cmd = f"source {shlex.quote(str(setup))} && {cmd}"
-        self._launches.append(self._popen(["bash", "-c", cmd], start_new_session=True))
+        p = self._popen(["bash", "-c", cmd], start_new_session=True)
+        self._launches.append(p)
+        if on_exit:
+            threading.Thread(target=self._watch, args=(p, scene_id, on_exit), daemon=True).start()
+
+    def _watch(self, p, scene_id: int, on_exit) -> None:
+        code = p.wait()
+        if not self._stopping:
+            on_exit(scene_id, code)
 
     def shutdown(self, timeout: float = 30.0) -> None:
+        self._stopping = True
         for p in self._launches:
             if p.poll() is None:
                 with contextlib.suppress(ProcessLookupError):

@@ -1,7 +1,5 @@
 import os
-import signal
-import socket
-import subprocess
+import threading
 import time
 from multiprocessing.managers import BaseManager
 
@@ -22,6 +20,50 @@ class RecorderManagerSingleton:
             self.recorders[task_name] = recorder
         return self.recorders[task_name]
 
+    def claim(self, pid: int) -> bool:
+        """Make GUIDE ``pid`` this server's owner, if its current owner is gone (or is ``pid`` already)."""
+        with _OWNER["lock"]:
+            if _OWNER["pid"] != pid and _alive(_OWNER["pid"]):
+                return False
+            _OWNER["pid"] = pid
+            return True
+
+
+# Server-process state: the GUIDE that owns this server. A server whose owner died without shutting it
+# down (killed) is adopted by the next GUIDE that starts, or exits once unclaimed for IDLE_EXIT_S.
+_OWNER = {"pid": None, "lock": threading.Lock()}
+IDLE_EXIT_S = float(os.environ.get("GUIDE_RECORDER_IDLE_S", 600))
+PORTS = range(50050, 50070)  # where GUIDEs look for a server to adopt, or start one
+
+
+def _alive(pid) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except (TypeError, ProcessLookupError):
+        return False
+    except PermissionError:
+        return True
+
+
+def _serve_for(owner: int) -> None:
+    """Server-process initializer: owned by the GUIDE that started it; exit after IDLE_EXIT_S orphaned."""
+    _OWNER["pid"] = owner
+
+    def watch():
+        orphaned = None
+        while True:
+            time.sleep(10)
+            if _alive(_OWNER["pid"]):
+                orphaned = None
+            elif orphaned is None:
+                orphaned = time.monotonic()
+            elif time.monotonic() - orphaned > IDLE_EXIT_S:
+                print(f"[RecorderServer] unclaimed for {IDLE_EXIT_S:.0f} s, exiting")
+                os._exit(0)
+
+    threading.Thread(target=watch, daemon=True).start()
+
 
 class RecorderBaseManager(BaseManager):
     pass
@@ -35,80 +77,37 @@ RecorderBaseManager.register(
 )
 
 
-def _kill_port_holder(port: int) -> bool:
-    """Kill any process currently listening on the given TCP port. Returns True if a process was killed."""
-    try:
-        result = subprocess.run(["fuser", f"{port}/tcp"], capture_output=True, text=True, timeout=5)
-        pids = result.stdout.strip().split()
-        if not pids:
-            return False
-        my_pid = os.getpid()
-        for pid_str in pids:
-            try:
-                pid = int(pid_str)
-                if pid != my_pid:
-                    os.kill(pid, signal.SIGKILL)
-            except (ValueError, ProcessLookupError, PermissionError):
-                pass
-        # Give the OS a moment to release the socket
-        time.sleep(0.5)
-        return True
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        # fuser not available or timed out – fall through
-        return False
-
-
-def _is_port_free(host: str, port: int) -> bool:
-    """Check whether a TCP port is available for binding."""
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        try:
-            s.bind((host, port))
-            return True
-        except OSError:
-            return False
-
-
 class RecorderServer:
     _manager = None
     _singleton_proxy = None
 
     @classmethod
-    def start_server(
-        cls, address=("127.0.0.1", 50050), authkey=b"isaac_sim_recorder", max_retries: int = 3
-    ):
-        if cls._manager is not None:
+    def start_server(cls, host="127.0.0.1", authkey=b"isaac_sim_recorder"):
+        """Adopt an orphaned recorder server on PORTS, else start one on the first free port, so several GUIDEs
+        run side by side. The port goes to GUIDE_RECORDER_PORT, where get_client (and child processes) find it."""
+        if cls._singleton_proxy is not None:
             return cls._singleton_proxy
-
-        host, port = address
-
-        for attempt in range(max_retries):
-            # If the port is occupied, try to free it
-            if not _is_port_free(host, port):
-                print(
-                    f"[RecorderServer] Port {port} is in use (attempt {attempt + 1}/{max_retries}). Trying to free it..."
-                )
-                _kill_port_holder(port)
-                time.sleep(1.0)
-                if not _is_port_free(host, port):
-                    print(f"[RecorderServer] Port {port} is still occupied after cleanup.")
+        for port in PORTS:
+            try:  # a server is there: adopt it if its GUIDE is gone
+                proxy = cls.get_client((host, port), authkey)
+                if not proxy.claim(os.getpid()):
                     continue
-
-            try:
-                cls._manager = RecorderBaseManager(address=(host, port), authkey=authkey)
-                cls._manager.start()
-                cls._singleton_proxy = cls._manager.RecorderManagerSingleton()
-                print(f"[RecorderServer] Started on {host}:{port}")
-                return cls._singleton_proxy
-            except (OSError, EOFError) as e:
-                print(f"[RecorderServer] Failed to start on {host}:{port}: {e}")
-                cls._manager = None
-                time.sleep(1.0)
-
-        raise RuntimeError(
-            f"[RecorderServer] Could not start after {max_retries} attempts on {host}:{port}. "
-            f"Kill leftover processes manually: fuser -k {port}/tcp"
-        )
+                verb = "Adopted orphaned server"
+            except ConnectionRefusedError:  # nothing there: start ours
+                try:
+                    cls._manager = RecorderBaseManager(address=(host, port), authkey=authkey)
+                    cls._manager.start(_serve_for, (os.getpid(),))
+                except (OSError, EOFError):  # lost the port to another GUIDE starting at the same time
+                    cls._manager = None
+                    continue
+                proxy, verb = cls._manager.RecorderManagerSingleton(), "Started"
+            except Exception:  # a server of an older GUIDE (no claim), or not a recorder server at all
+                continue
+            cls._singleton_proxy = proxy
+            os.environ["GUIDE_RECORDER_PORT"] = str(port)
+            print(f"[RecorderServer] {verb} on {host}:{port}")
+            return proxy
+        raise RuntimeError(f"[RecorderServer] no port free or adoptable in {PORTS.start}..{PORTS.stop - 1}")
 
     @classmethod
     def stop(cls):
@@ -119,7 +118,8 @@ class RecorderServer:
             cls._manager = cls._singleton_proxy = None
 
     @classmethod
-    def get_client(cls, address=("127.0.0.1", 50050), authkey=b"isaac_sim_recorder"):
+    def get_client(cls, address=None, authkey=b"isaac_sim_recorder"):
+        address = address or ("127.0.0.1", int(os.environ.get("GUIDE_RECORDER_PORT", PORTS.start)))  # no server started here (tests): the first port
         class ClientRecorderManager(BaseManager):
             pass
 
