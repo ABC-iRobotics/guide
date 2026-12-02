@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 import json
 import logging
+import os
 import queue
 import shutil
 import tempfile
@@ -275,7 +276,6 @@ class SceneRecorder(Thread):
             self._logger.setLevel(logging.INFO)
             if any(isinstance(h, logging.FileHandler) for h in self._logger.handlers):
                 return
-            import os
 
             log_dir = Path.home() / ".ros" / "log"
             log_dir = log_dir if log_dir.is_dir() else Path.home()
@@ -301,11 +301,11 @@ class SceneRecorder(Thread):
 
             self.LeRobotDataset = LeRobotDataset
             self._logger.info("Successfully imported LeRobotDataset.")
-        except ImportError:
+        except ImportError as e:
             self.LeRobotDataset = None
-            self._logger.warning(
-                "Failed to import LeRobotDataset. Recording will be simulated but not written."
-            )
+            msg = f"Failed to import LeRobotDataset ({e}). Recording will be simulated but not written."
+            self._logger.error(msg)
+            os.write(2, f"[SceneRecorder] ERROR: {msg}\n".encode())  # the file log alone goes unseen
 
         try:
             while not self.stop_flag.is_set():
@@ -643,7 +643,6 @@ class SceneRecorder(Thread):
             return None
 
     def _collect_provenance(self) -> dict:
-        import os
         import subprocess
         import sys
 
