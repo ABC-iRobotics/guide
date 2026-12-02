@@ -17,7 +17,7 @@ from guide_core.scene.extra_features import (
     CARTESIAN, POSE, TWIST, WRENCH, bare, cartesian_robots, check_layout, listed, per_robot, pose_names, tcp_wrench,
 )
 from guide_core.scene.predicates import PREDICATE_PATHS
-from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition
+from guide_core.scene.scene_recorder import DEFAULT_FPS, SceneRecorder, camera_transition, indicators
 from guide_core.types.geometry import Point, Pose, Rotation
 from guide_core.types.randomization import replicator_guide
 from guide_core.types.randomization import (
@@ -210,6 +210,8 @@ class SceneOrchestrator(ABC):
 
     #: dataset.camera_transition, checked (scene_recorder.camera_transition); None: off.
     camera_transition: Optional[dict] = None
+    #: The top-level indicators, checked (scene_recorder.indicators); update_indicators adds its view state.
+    indicators: list = []
     #: config/scene.yaml where the task has one (set by __init__; None for scenes built without it).
     scene_recipe: Optional[Path] = None
     #: The transition under way: the cameras it moves, their mounts, the step of frame 0.
@@ -268,6 +270,8 @@ class SceneOrchestrator(ABC):
             self._config["robots"] = {name: robot_profile.resolve(entry) for name, entry in self._config["robots"].items()}
         # dataset.camera_transition, checked here: a bad section fails the registration.
         self.camera_transition = camera_transition(self._config)
+        # indicators, the same: a prim shown while a joint is past a position.
+        self.indicators = indicators(self._config)
         # dataset.segmentation, the same: an unknown table, name or label, or a bad RGB.
         self.segmentation = segmentation_colors(self._config, self._path)
 
@@ -1504,6 +1508,46 @@ class SceneOrchestrator(ABC):
             for op, value in zip(ops, mount):
                 op.Set(value)
         self._transition = None
+
+    def update_indicators(self) -> None:
+        """Each indicator's prim visible while its joint is >= ``above``, else invisible; USD is
+        written on a change only. Runs in the physics callback, so it never raises: an indicator that
+        fails (no prim, no articulation, unreadable joint) is logged once and switched off."""
+        import omni.usd
+        from isaacsim.core.prims import SingleArticulation
+        from isaacsim.core.simulation_manager import SimulationManager
+        from pxr import UsdGeom
+
+        from guide_core.types.randomization import fixtures
+
+        if SimulationManager.get_physics_sim_view() is None:  # just registered, physics not up: next time
+            return
+        stage = omni.usd.get_context().get_stage()
+        for i, ind in enumerate(self.indicators):
+            if ind.get("dead"):
+                continue
+            try:
+                if "view" not in ind:  # lazily, once physics is up: initialize() needs its sim view
+                    prim = stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['joint']}")
+                    root = fixtures.articulation_root(prim) if prim.IsValid() else None
+                    if root is None or not stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['prim']}").IsValid():
+                        raise ValueError(f"{ind['joint']} is not a joint of an articulation, or {ind['prim']} is no prim")
+                    view = SingleArticulation(prim_path=str(root.GetPath()), name=f"indicator_{self._scene_id}_{i}")
+                    view.initialize()
+                    ind["dof"] = list(view.dof_names).index(prim.GetName())
+                    ind["view"], ind["shown"] = view, None
+                q = ind["view"].get_joint_positions()
+                if q is None:  # view not (or no longer) valid, e.g. physics restarted: rebuild it next time
+                    del ind["view"]
+                    continue
+                shown = bool(np.ravel(q)[ind["dof"]] >= ind["above"])
+                if shown != ind["shown"]:
+                    imageable = UsdGeom.Imageable(stage.GetPrimAtPath(f"/Scene_{self._scene_id}{ind['prim']}"))
+                    imageable.MakeVisible() if shown else imageable.MakeInvisible()
+                    ind["shown"] = shown
+            except Exception as e:
+                ind["dead"] = True
+                self._logger.error(f"indicator {ind['prim']} off: {e!r}")
 
     def _place_cameras(self, u: float) -> None:
         """Each moved camera at fraction ``u`` of its eased way from ``from`` to its mount,
