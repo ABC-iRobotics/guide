@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from pxr import Gf, Sdf, Usd, UsdGeom, Vt
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, Vt
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 BASE, OUT = ASSETS / "peg_transfer.usd", ASSETS / "peg_transfer_openh.usd"
@@ -46,6 +46,14 @@ CLOTH = (0.40, 0.51, 0.30)  # linear rgb of the rig's green cloth
 # shift clear of the shell under the whole MOUNT_JITTER box.
 D435I_IN_LEFT = np.array([[0.99006, -0.11092, -0.08648, 0.00421], [0.12985, 0.9571, 0.25907, 0.05855],
                           [0.05403, -0.26772, 0.96198, 0.04988], [0, 0, 0, 1.0]])
+# The D435i sees the board as the Open-H endoscope's left image did (2026-12-04): it sits where stereo_left sat at
+# the old ECM home (0.17 m off the board, 61 deg down; same pose, so its 54.2 deg view frames the endoscope's
+# 50.5 deg one at 0.92 of the width). Four ECM joints about a fixed RCM cannot place a 6-DoF camera, so the ECM
+# base moves too, translated only (gravity in its base frame unchanged): ECM_SHIFT (world m) with the new home in
+# init.yaml, least squares, 0 residual. The cart's ECM setup joints (J0 m, J1-J3 deg) follow it, its SUJ_ECM_RCM
+# on the moved base.
+ECM_SHIFT = (-0.00159, 0.03417, -0.05713)
+SUJ_ECM = (0.41559, -63.16378, 126.79874, 116.36504)
 
 
 def cad_to_board(x, y):
@@ -110,6 +118,26 @@ def block_meshes():
         xy = np.vstack(pts)
         pieces.append(trimesh.Trimesh(np.vstack([np.c_[xy, np.full(len(xy), z[0])], np.c_[xy, np.full(len(xy), z[1])]])).convex_hull)
     return cluster(m, 2e-4), pieces
+
+
+def move_joint(joint, q):
+    """Set a prismatic (m) or revolute (deg) joint's state and drive target to q, and its child body's local
+    transform to match: body1 in body0 = localPose0 . motion(q) . localPose1^-1 (body0 is body1's USD parent)."""
+    kind = "linear" if joint.IsA(UsdPhysics.PrismaticJoint) else "angular"
+    joint.GetAttribute(f"state:{kind}:physics:position").Set(q)
+    joint.GetAttribute(f"drive:{kind}:physics:targetPosition").Set(q)
+    axis = Gf.Vec3d(*np.eye(3)["XYZ".index(joint.GetAttribute("physics:axis").Get())])
+    j = UsdPhysics.Joint(joint)
+    pose = lambda pos, rot: Gf.Matrix4d(Gf.Rotation(Gf.Quatd(rot)), Gf.Vec3d(pos))
+    motion = Gf.Matrix4d(1).SetTranslate(axis * q) if kind == "linear" else Gf.Matrix4d(Gf.Rotation(axis, q), Gf.Vec3d(0))
+    # USD row vectors: the product reads right to left
+    local = (pose(j.GetLocalPos1Attr().Get(), j.GetLocalRot1Attr().Get()).GetInverse() * motion
+             * pose(j.GetLocalPos0Attr().Get(), j.GetLocalRot0Attr().Get()))
+    body = joint.GetStage().GetPrimAtPath(j.GetBody1Rel().GetTargets()[0])
+    assert body.GetParent().GetPath() == j.GetBody0Rel().GetTargets()[0], joint.GetPath()
+    xf = UsdGeom.Xformable(body)
+    xf.ClearXformOpOrder()
+    xf.AddTransformOp().Set(local)
 
 
 def main():
@@ -185,6 +213,15 @@ def main():
     cam.GetClippingRangeAttr().Set(Gf.Vec2f(0.005, 10))
     left = np.array(stage.GetPrimAtPath(f"{tool}/stereo_left").GetAttribute("xformOp:transform").Get()).T
     cam.AddTransformOp().Set(Gf.Matrix4d((left @ D435I_IN_LEFT).T.tolist()))
+
+    ecm = stage.GetPrimAtPath("/World/ECM").GetAttribute("xformOp:transform")
+    m = ecm.Get()
+    m.SetTranslateOnly(m.ExtractTranslation() + Gf.Vec3d(*ECM_SHIFT))
+    ecm.Set(m)
+    anchor = stage.GetPrimAtPath("/World/ECM/ecm/root_joint").GetAttribute("physics:localPos0")  # the physics anchor
+    anchor.Set(anchor.Get() + Gf.Vec3f(*ECM_SHIFT))
+    for i, q in enumerate(SUJ_ECM):
+        move_joint(stage.GetPrimAtPath(f"/World/Cart/Physics/SUJ_ECM_J{i}"), q)
     layer.Save()
     print(OUT, OUT.stat().st_size // 1024, "KiB; board faces", len(bm.faces), "-> visual",
           len(UsdGeom.Mesh(stage.GetPrimAtPath(f"{P}/Board/Visual")).GetFaceVertexCountsAttr().Get()),

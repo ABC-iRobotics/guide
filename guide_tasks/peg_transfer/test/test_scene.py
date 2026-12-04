@@ -188,12 +188,13 @@ def test_no_mount_error_lets_the_endoscope_into_the_d435i_image():
         assert not front.any() or reach.min() > 1.1, (m, reach.min())
 
 
-def test_the_whole_board_stays_in_both_images_under_the_camera_and_board_jitter():
-    """Every point of the board (its rendered mesh's hull and the 12 peg tops) lies inside the D435i's and the
-    endoscope's square images, 5 % in from the edge, at the ECM's home joints moved within solve_task.ECM_JITTER,
-    (the D435i) its mount within MOUNT_JITTER and the board moved within randomize.yaml's range: at every corner of
-    that 13-axis box and at 1000 draws inside it. The USD carries the ECM at zero joints: the tool link at q is
-    base . FK(q) . FK(0)^-1 . (its authored pose in the base)."""
+def test_the_whole_board_stays_in_the_d435i_image_under_the_camera_and_board_jitter():
+    """Every point of the board (its rendered mesh's hull and the 12 peg tops) lies inside the D435i's square
+    image, 5 % in from the edge, at the ECM's home joints moved within solve_task.ECM_JITTER, its mount within
+    MOUNT_JITTER and the board moved within randomize.yaml's range: at every corner of that 13-axis box and at 1000
+    draws inside it. The USD carries the ECM at zero joints: the tool link at q is
+    base . FK(q) . FK(0)^-1 . (its authored pose in the base). The endoscope's left image is not held to it: since
+    the D435i took its view (2026-12-04, tools/openh_scene.py ECM_SHIFT) it rides 7.7 cm closer and sees part."""
     pytest.importorskip("pxr")
     pytest.importorskip("pinocchio")
     import itertools
@@ -243,19 +244,17 @@ def test_the_whole_board_stays_in_both_images_under_the_camera_and_board_jitter(
     home = np.asarray(config["robots"]["ecm"]["default_joint_states"])
     rng = np.random.default_rng(0)
     unit = np.r_[np.array(list(itertools.product((-1, 1), repeat=13)), float), rng.uniform(-1, 1, (1000, 13))]
-    for name, path, mounted in [("d435i", f"/World{MOUNT}/d435i", True),
-                                ("left", "/World/ECM/ecm/ecm_tool_link/stereo_left", False)]:
-        assert config["cameras"][name]["width"] == config["cameras"][name]["height"]  # square: one half-angle
-        prim = stage.GetPrimAtPath(path)
-        cam = UsdGeom.Camera(prim)
-        assert cam.GetVerticalApertureAttr().Get() == pytest.approx(cam.GetHorizontalApertureAttr().Get())
-        half = cam.GetHorizontalApertureAttr().Get() / 2 / cam.GetFocalLengthAttr().Get()  # tan
-        local = np.array(cache.GetLocalTransformation(prim)[0]).T
-        worst = 0.0
-        for a in unit:
-            mount = mount_pose(a[4:10] * MOUNT_JITTER).to_numpy() if mounted else np.eye(4)
-            camera = base @ fk(home + a[:4] * ECM_JITTER) @ authored @ mount @ local
-            X = np.linalg.solve(camera, board_moved((lo + hi) / 2 + a[10:] * (hi - lo) / 2) @ pts)
-            assert (X[2] < 0).all(), (name, a)  # a USD camera looks down its -z
-            worst = max(worst, np.abs(X[:2] / X[2]).max() / half)
-        assert worst <= 0.95, (name, worst)
+    assert config["cameras"]["d435i"]["width"] == config["cameras"]["d435i"]["height"]  # square: one half-angle
+    prim = stage.GetPrimAtPath(f"/World{MOUNT}/d435i")
+    cam = UsdGeom.Camera(prim)
+    assert cam.GetVerticalApertureAttr().Get() == pytest.approx(cam.GetHorizontalApertureAttr().Get())
+    half = cam.GetHorizontalApertureAttr().Get() / 2 / cam.GetFocalLengthAttr().Get()  # tan
+    local = np.array(cache.GetLocalTransformation(prim)[0]).T
+    worst = 0.0
+    for a in unit:
+        mount = mount_pose(a[4:10] * MOUNT_JITTER).to_numpy()
+        camera = base @ fk(home + a[:4] * ECM_JITTER) @ authored @ mount @ local
+        X = np.linalg.solve(camera, board_moved((lo + hi) / 2 + a[10:] * (hi - lo) / 2) @ pts)
+        assert (X[2] < 0).all(), a  # a USD camera looks down its -z
+        worst = max(worst, np.abs(X[:2] / X[2]).max() / half)
+    assert worst <= 0.95, worst

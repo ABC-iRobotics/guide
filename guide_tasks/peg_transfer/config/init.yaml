@@ -19,7 +19,8 @@ camera_encoding: rgb_h264
 # episode starts: the PSMs tool down (jaws down), tips 4.5 cm either side of the board's centre line and
 # 6.5 cm over its top (IK, tools/openh_scene.py's board, tool yaw held to 0.4 so PSM_START_JITTER stays inside
 # its 0.52 limit: the tool 12 deg off the old home's; mirrored arms: one profile home cannot serve both);
-# the ECM fitted so its left camera sees the board as the Open-H endoscope did (0.17 m off, 61 deg down).
+# the ECM (and its base, tools/openh_scene.py ECM_SHIFT) fitted so the D435i sees the board as the Open-H
+# endoscope did (0.17 m off, 61 deg down): where its left camera sat before 2026-12-04.
 robots:
   psm1:
     profile: psm
@@ -38,7 +39,7 @@ robots:
     in_scene: true
     path: '/ECM/ecm'
     oscbf: {mode: torque}
-    default_joint_states: [-0.0194, -0.2786, 0.0189, -0.2263]
+    default_joint_states: [0.0936, -0.02538, 0.05049, -0.08601]
 
 # The D435i's colour stream, with depth rendered from the same camera: the RealSense depth aligned to colour
 # (the model reads rgb only; depth is recorded for later use); and the endoscope's left image (Open-H's main
