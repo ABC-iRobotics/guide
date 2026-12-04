@@ -30,7 +30,7 @@ BASE, OUT = ASSETS / "peg_transfer.usd", ASSETS / "peg_transfer_openh.usd"
 # board pose (scene frame, its centre; randomize.yaml jitters around it) and the riser under it
 BOARD_XY, BOARD_Z, BOARD_YAW = (0.0, 0.813), 0.789, 103.4
 BOARD_T = 0.0135
-RISER = (0.40, 0.40)  # m, the cloth-covered table top around the board
+RISER = (0.40, 0.64)  # m, the cloth-covered table top around the board: fills the D435i image (test_scene)
 PEG_R, PEG_H = 0.0018, 0.0265  # the lab peg (40 mm) through the 13.5 mm board
 # holes, CAD mm (origin at a top corner, x the long side toward the hexagon): the hexagon is PSM1's side
 HEXAGON = [(76.05, 5.95), (59.2, 20.55), (92.9, 20.55), (59.2, 42.45), (92.9, 42.45), (76.05, 57.05)]

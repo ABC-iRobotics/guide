@@ -194,7 +194,8 @@ def test_the_whole_board_stays_in_the_d435i_image_under_the_camera_and_board_jit
     MOUNT_JITTER and the board moved within randomize.yaml's range: at every corner of that 13-axis box and at 1000
     draws inside it. The USD carries the ECM at zero joints: the tool link at q is
     base . FK(q) . FK(0)^-1 . (its authored pose in the base). The endoscope's left image is not held to it: since
-    the D435i took its view (2026-12-04, tools/openh_scene.py ECM_SHIFT) it rides 7.7 cm closer and sees part."""
+    the D435i took its view (2026-12-04, tools/openh_scene.py ECM_SHIFT) it rides 7.7 cm closer and sees part.
+    The riser (the rig's green cloth) fills the D435i's corners, 5 % in from its edge: no table past it in view."""
     pytest.importorskip("pxr")
     pytest.importorskip("pinocchio")
     import itertools
@@ -250,11 +251,18 @@ def test_the_whole_board_stays_in_the_d435i_image_under_the_camera_and_board_jit
     assert cam.GetVerticalApertureAttr().Get() == pytest.approx(cam.GetHorizontalApertureAttr().Get())
     half = cam.GetHorizontalApertureAttr().Get() / 2 / cam.GetFocalLengthAttr().Get()  # tan
     local = np.array(cache.GetLocalTransformation(prim)[0]).T
-    worst = 0.0
+    R = T("/World/PegTransfer/Riser")
+    size = np.linalg.norm(R[:3, :3], axis=0)  # its unit cube scaled
+    corners = np.array([[x * half, y * half, -1] for x in (-1, 1) for y in (-1, 1)]).T  # the image corners' rays
+    worst = cloth = 0.0
     for a in unit:
         mount = mount_pose(a[4:10] * MOUNT_JITTER).to_numpy()
         camera = base @ fk(home + a[:4] * ECM_JITTER) @ authored @ mount @ local
         X = np.linalg.solve(camera, board_moved((lo + hi) / 2 + a[10:] * (hi - lo) / 2) @ pts)
         assert (X[2] < 0).all(), a  # a USD camera looks down its -z
         worst = max(worst, np.abs(X[:2] / X[2]).max() / half)
+        d = camera[:3, :3] @ corners
+        hit = camera[:3, 3:4] + d * (R[2, 3] + size[2] / 2 - camera[2, 3]) / d[2]  # on the riser's top plane
+        cloth = max(cloth, (np.abs(hit[:2] - R[:2, 3:4]) / (size[:2, None] / 2)).max())
     assert worst <= 0.95, worst
+    assert cloth <= 0.95, cloth
